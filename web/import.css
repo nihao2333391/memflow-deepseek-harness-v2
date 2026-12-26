@@ -1,0 +1,26 @@
+header .project{display:block;overflow:hidden;text-overflow:ellipsis;max-width:26vw;white-space:nowrap}
+.welcome{padding:42px 36px 35px;border-radius:18px;background:linear-gradient(113deg,#f0f5ff,#f2faf8);border:1px solid #dce7f9;margin:18px 0 26px}
+.welcome h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px;margin:12px 0}
+.welcome p,.trail p,.guide li,.hint,.localform p{line-height:1.8;color:#516480}
+.eyebrow{color:#2b54ac;font-size:13px;font-weight:650;letter-spacing:.05em}
+.welcome .actions{margin-top:22px;flex-wrap:wrap}
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:8px}
+.trail b{font-size:15px;color:#203e73}
+.trail p{font-size:14px;margin-top:6px}
+.localbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 20px;font-size:13px;color:#536681}
+.hint,.location{background:#f3f7ff;border-radius:9px;padding:12px 16px;overflow-wrap:anywhere;margin-bottom:22px}
+.localform label{display:block;margin:15px 0;color:#34496c;font-weight:600}
+.localform input,.localform select{font:inherit;font-weight:400;display:block;width:100%;margin-top:8px;background:white;border:1px solid #d6deec;border-radius:8px;padding:10px 12px;color:#223a5d}
+.localform input::file-selector-button{background:#edf3ff;color:#2f52aa;border:0;border-radius:6px;padding:7px 12px;margin-right:12px;cursor:pointer}
+.datepair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide li{margin:8px 0}
+.sourceRow{margin:12px 0;border-bottom:1px solid #dae3ed;overflow-wrap:anywhere}
+.sourceRow pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.trail{grid-template-columns:1fr;gap:8px}.welcome{padding:22px 18px}header .brand span{display:none}header{gap:5px}.datepair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.permissions{display:grid;gap:10px;padding:12px 0;line-height:1.55}
+.permissions label{display:block;cursor:pointer}
+.permissions input{accent-color:#315bec}
+header .project{border-radius:0}
+#watchInfo{overflow-wrap:anywhere}
+@media(max-width:640px){header .project{flex:1;max-width:none;text-align:left}header .refresh{display:flex}}

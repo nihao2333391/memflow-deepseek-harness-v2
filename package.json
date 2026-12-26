@@ -1,0 +1,40 @@
+{
+  "name": "memflow-wechat",
+  "version": "2.0.0-rc.1",
+  "private": true,
+  "type": "module",
+  "description": "接力 · 微信项目工作台，导入群聊、核对任务并追溯依据。",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs",
+    "./locale/*.json": "./locale/*.json",
+    "./client": "./client.js"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "immediately": true
+    }
+  },
+  "files": [
+    "index.mjs",
+    "cordis.patch.yml",
+    "locale",
+    "skills",
+    "plugin",
+    "relay",
+    "web",
+    "examples",
+    "contracts",
+    "docs",
+    "*.cmd",
+    "*.py",
+    "*.md",
+    "*.txt",
+    "client.js",
+    "host.mjs"
+  ]
+}

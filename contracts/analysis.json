@@ -1,0 +1,122 @@
+{
+  "type": "object",
+  "properties": {
+    "query": {
+      "type": "string"
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task_id": {
+            "type": "integer"
+          },
+          "title": {
+            "type": "string"
+          },
+          "area": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "进度",
+              "建议",
+              "自报",
+              "反馈",
+              "交付",
+              "分工",
+              "期限",
+              "验收",
+              "决定",
+              "更正",
+              "个人承诺",
+              "疑问",
+              "材料"
+            ]
+          },
+          "fact": {
+            "type": "string"
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "actors": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "owner": {
+            "type": "string"
+          },
+          "due": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "remember": {
+            "type": "boolean"
+          },
+          "used_memory": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "task_id",
+          "title",
+          "area",
+          "kind",
+          "fact",
+          "refs",
+          "actors",
+          "owner",
+          "due",
+          "action",
+          "remember",
+          "used_memory"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "media": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "decision": {
+            "type": "string",
+            "enum": [
+              "skip",
+              "short",
+              "ask"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "decision",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "query",
+    "events",
+    "media"
+  ],
+  "additionalProperties": false
+}

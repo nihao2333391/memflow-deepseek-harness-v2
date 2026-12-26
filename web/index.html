@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接力 · 微信项目</title><link rel="icon" href="./mark.svg"><link rel="stylesheet" href="./style.css">
+<link rel="stylesheet" href="./import.css"></head><body data-plugin="true" data-mode="compact">
+<header><button id="menu" aria-label="打开目录" data-act="menu">☰</button>
+<div class="brand"><img src="./mark.svg" width="31" height="31" alt=""><strong>接力</strong><span>MemFlow</span></div>
+<button data-act="projects" class="project" title="切换项目">微信项目</button><div class="spacer"></div>
+<button class="health" data-nav="sync" id="health">连接中</button>
+<div class="mode-choice" role="group" aria-label="显示模式"><button data-act="simple" aria-pressed="true">简洁</button><button data-act="detail" aria-pressed="false">详细</button></div>
+<button class="refresh" aria-label="刷新项目" data-act="refresh" title="刷新项目">刷新</button>
+
+<button class="primary" data-act="sync" id="sync" aria-label="分析">分析</button></header>
+<div id="quick"></div><div id="layout">
+<aside><nav id="nav"></nav><div class="tree-head"><span>项目任务树</span><span id="count"></span></div>
+<label class="search"><span id="glass"></span><input type="search" id="search" placeholder="搜索任务、成员或内容" aria-label="搜索任务"></label>
+<div id="tree"></div>
+<footer><button data-nav="sync" id="settings"></button></footer></aside>
+<main id="main"><p>正在读取本机项目…</p></main>
+</div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script src="./overview.js"></script><script src="./import.js"></script><script src="./app.js"></script></body></html>

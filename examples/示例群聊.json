@@ -1,0 +1,300 @@
+{
+  "account": "demo-me",
+  "conversation": {
+    "username": "hack-demo@chatroom",
+    "name": "AI 校园黑客松"
+  },
+  "messages": [
+    {
+      "serverIdStr": "9001",
+      "createTime": 1767542460,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "建议小禾整理报名表，先确认参赛名单"
+    },
+    {
+      "serverIdStr": "9002",
+      "createTime": 1767542520,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已登记参赛设备，投屏效果待测"
+    },
+    {
+      "serverIdStr": "9003",
+      "createTime": 1767542580,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "初步选定跨团队交接场景，待访谈核实"
+    },
+    {
+      "serverIdStr": "9004",
+      "createTime": 1767542640,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已收集资料库协作账号，邀请待核"
+    },
+    {
+      "serverIdStr": "9005",
+      "createTime": 1767629100,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "text",
+      "content": "我来做报名表，今天先核对参赛名单"
+    },
+    {
+      "serverIdStr": "9006",
+      "createTime": 1767629160,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已整理双赛道适配方案，兼容性待核"
+    },
+    {
+      "serverIdStr": "9007",
+      "createTime": 1767629220,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已验证消息导入原型，真实联调待验"
+    },
+    {
+      "serverIdStr": "9008",
+      "createTime": 1767629280,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "访谈已完成，需补充临时交接流程"
+    },
+    {
+      "serverIdStr": "9009",
+      "createTime": 1767629340,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已发出资料库邀请，访问权限待核"
+    },
+    {
+      "serverIdStr": "9010",
+      "createTime": 1767715800,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "file",
+      "content": "我已提交报名表，请同伴核对使用授权",
+      "offlineMedia": [
+        "附件/报名表.txt"
+      ]
+    },
+    {
+      "serverIdStr": "9011",
+      "createTime": 1767715860,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已分享信息归纳与存储方案，实施待核"
+    },
+    {
+      "serverIdStr": "9012",
+      "createTime": 1767715920,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已分享首页原型，浏览顺序待讨论"
+    },
+    {
+      "serverIdStr": "9013",
+      "createTime": 1767715980,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已列出演示大纲，开场先展示交接问题"
+    },
+    {
+      "serverIdStr": "9014",
+      "createTime": 1767802440,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "报名表只可用于内部演示，公开授权待核"
+    },
+    {
+      "serverIdStr": "9015",
+      "createTime": 1767802500,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "拟请小禾细化场景并同步交接信息，分工待核"
+    },
+    {
+      "serverIdStr": "9016",
+      "createTime": 1767802560,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "text",
+      "content": "我已发出产品定位讨论稿，等待大家反馈"
+    },
+    {
+      "serverIdStr": "9017",
+      "createTime": 1767802620,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已复现断网场景，恢复后的数据待核对"
+    },
+    {
+      "serverIdStr": "9018",
+      "createTime": 1767802680,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已整理产品故事笔记，演示时长待核"
+    },
+    {
+      "serverIdStr": "9019",
+      "createTime": 1767889140,
+      "senderUsername": "demo-me",
+      "senderDisplayName": "小禾",
+      "isSent": true,
+      "renderType": "text",
+      "content": "我负责冲突检测，正在细化人工裁决交互"
+    },
+    {
+      "serverIdStr": "9020",
+      "createTime": 1767889200,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "拟请小禾继续修改界面并核对效果，分工待核"
+    },
+    {
+      "serverIdStr": "9021",
+      "createTime": 1767889260,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "拟请小禾同步参考截图和分层原型，职责待核"
+    },
+    {
+      "serverIdStr": "9022",
+      "createTime": 1767889320,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已确定内部演示顺序，需等待联调报告才能录屏"
+    },
+    {
+      "serverIdStr": "9023",
+      "createTime": 1767889380,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已开放纪要目录，原始文件权限待核"
+    },
+    {
+      "serverIdStr": "9024",
+      "createTime": 1767975840,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已提交离线原型，云端纠错同步待评估"
+    },
+    {
+      "serverIdStr": "9025",
+      "createTime": 1767975900,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "拟请小禾完善误判任务的同步方案，职责待核"
+    },
+    {
+      "serverIdStr": "9026",
+      "createTime": 1767975960,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已预约研修室，答辩讨论时段待核"
+    },
+    {
+      "serverIdStr": "9027",
+      "createTime": 1767976020,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已提交联调报告，演示录屏需要此报告"
+    },
+    {
+      "serverIdStr": "9028",
+      "createTime": 1768062480,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "离线重试结果已记录，异常提示待复查"
+    },
+    {
+      "serverIdStr": "9029",
+      "createTime": 1768062540,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "答辩页仍在修改，收尾范围待核"
+    },
+    {
+      "serverIdStr": "9030",
+      "createTime": 1768062600,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "已分享演示提纲，建议先讲用户痛点"
+    },
+    {
+      "serverIdStr": "9031",
+      "createTime": 1768062660,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "内置助手已可见，功能与联调验收待核"
+    },
+    {
+      "serverIdStr": "9032",
+      "createTime": 1768062720,
+      "senderUsername": "demo-lin",
+      "senderDisplayName": "小林",
+      "isSent": false,
+      "renderType": "text",
+      "content": "会议纪要已归档，协作目录待复查"
+    }
+  ]
+}

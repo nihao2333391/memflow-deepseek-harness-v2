@@ -1,0 +1,234 @@
+{
+  "type": "object",
+  "properties": {
+    "lines": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "tasks": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name",
+          "tasks",
+          "events",
+          "reason"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "facts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "task": {
+            "type": "integer"
+          },
+          "item": {
+            "type": "string"
+          },
+          "action": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "refs": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          },
+          "happened": {
+            "type": "string"
+          },
+          "effective": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "交付",
+              "材料",
+              "进度",
+              "退回",
+              "通过",
+              "限定",
+              "自报",
+              "讨论",
+              "待核",
+              "改派",
+              "接手"
+            ]
+          },
+          "version": {
+            "type": "string"
+          },
+          "result": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "impacts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "line": {
+                  "type": "string"
+                },
+                "phrase": {
+                  "type": "string"
+                },
+                "short": {
+                  "type": "string"
+                },
+                "evidence": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                },
+                "requires": {
+                  "type": "integer"
+                },
+                "condition": {
+                  "type": "string"
+                },
+                "needs": {
+                  "type": "string",
+                  "enum": [
+                    "",
+                    "提交",
+                    "通过"
+                  ]
+                }
+              },
+              "required": [
+                "line",
+                "phrase",
+                "short",
+                "evidence",
+                "requires",
+                "condition",
+                "needs"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "task",
+          "item",
+          "action",
+          "events",
+          "refs",
+          "happened",
+          "effective",
+          "kind",
+          "version",
+          "result",
+          "detail",
+          "impacts"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "ignored": {
+      "type": "array",
+      "items": {
+        "type": "integer"
+      }
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "merge",
+              "split",
+              "retire"
+            ]
+          },
+          "before": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "after": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "tasks": {
+                  "type": "array",
+                  "items": {
+                    "type": "integer"
+                  }
+                }
+              },
+              "required": [
+                "name",
+                "tasks"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "reason": {
+            "type": "string"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            }
+          }
+        },
+        "required": [
+          "kind",
+          "before",
+          "after",
+          "reason",
+          "events"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "lines",
+    "facts",
+    "ignored",
+    "proposals"
+  ],
+  "additionalProperties": false
+}

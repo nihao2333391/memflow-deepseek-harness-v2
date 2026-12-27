@@ -5,7 +5,7 @@ function welcome(){
  return `<section class="welcome"><div class="eyebrow">接力  /  微信项目</div>
  <h1>从一段群聊，理清下一步</h1>
  <p>先用虚构的黑客松试一遍，或选一份自己的微信导出文件。<br>接力将记录保存在本机。你确认分析范围后，才会向模型发送文字。</p>
- <div class="actions">${data.local.catalog.length?btn('projects','继续已有项目',0,'outline'):''}${btn('demo','立即体验',0,'primary')}${btn('upload','接入自己的微信群',0,'outline')}${btn('guide','怎样从微信导出？')}</div></section>
+ <div class="actions">${data.local.catalog.length?btn('projects','继续已有项目',0,'outline'):''}${btn('replay','黑客松演示回放',0,'primary')}${btn('demo','立即体验',0,'outline')}${btn('upload','接入自己的微信群',0,'outline')}${btn('guide','怎样从微信导出？')}</div></section>
  <section class="trail"><div><b>01　选群与日期</b><p>打开 JSON 或 ZIP，核对群标识和本人身份。</p></div>
  <div><b>02　查阅本机记录</b><p>按日期合并正文。附件另存，缺失项可补齐。</p></div>
  <div><b>03　按需分析</b><p>在任务书中核对依据，决定要接手哪些事。</p></div></section>
@@ -62,6 +62,10 @@ async function activate(key){
  location.reload()
 }
 const localOps={
+ replay(){
+  const surface=document.body.dataset.entrypoint==='thread'?'thread':'main'
+  location.assign('./replay.html?surface='+surface)
+ },
  async pause(){await api('pause',{});toast('已请求暂停，已发出的请求可能仍会计费')},
  resetDemo(){modal('重置虚构示例','仅重置示例中的操作，保留本人导入的项目。'+btn('resetNow','确认重置',0,'primary'))},
  async resetNow(){const r=await api('reset-demo',{});activate(r.key)},
@@ -116,7 +120,7 @@ const localOps={
   const catalog=s.local.catalog
   modal('项目与设置',`<p>工作台与 DSH 查询使用相同的当前项目。</p>
   ${catalog.length?`<div class="localform"><label>群、群标识和账号<select id="catalog">${options(catalog.map(x=>[x.key,x.label+' · '+x.dates+' · '+x.group+' · '+x.me]),requested||s.local.key)}</select></label></div>${btn('switch','打开所选项目',0,'primary')}`:''}
-  ${btn('settings','本机与设置',0,'outline')} ${btn('demo','打开虚构示例')} ${s.local.key==='demo2'?btn('resetDemo','重置虚构示例'):''} ${btn('upload','导入群聊')}`)
+  ${btn('replay','黑客松演示回放',0,'outline')} ${btn('settings','本机与设置',0,'outline')} ${btn('demo','打开虚构示例')} ${s.local.key==='demo2'?btn('resetDemo','重置虚构示例'):''} ${btn('upload','导入群聊')}`)
  },
  async switch(){const r=await api('switch',{key:$('#catalog').value});activate(r.key)},
  async messages(page){

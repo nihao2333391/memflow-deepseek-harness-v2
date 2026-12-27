@@ -20,7 +20,7 @@ from relay.store import URL,BASE,digest,atomic
 
 NAME='memflow-wechat'
 PROGRAM=BASE/'program'
-VERSION='2.0.0-rc.1'
+VERSION='2.0.0-rc.2'
 DSH=Path(os.getenv('DSH_HOME') or Path.home()/'.dsh')
 PROFILE=DSH/'profiles'/'desktop'/'package.json'
 HTTP=urllib.request.build_opener(urllib.request.ProxyHandler({}),urllib.request.HTTPHandler())
@@ -115,7 +115,7 @@ def known(directory):
     try:
         cfg=json.loads((directory/'package.json').read_bytes())
         return (cfg.get('name')==NAME and cfg.get('main')=='./index.mjs'
-                and cfg.get('version') in ('1.0.0','2.0.0',VERSION) and (directory/'relay/sources/importer.py').is_file()
+                and cfg.get('version') in ('1.0.0','2.0.0','2.0.0-rc.1',VERSION) and (directory/'relay/sources/importer.py').is_file()
                 and (directory/'skills/wechat-export-guide/SKILL.md').is_file())
     except (ValueError,OSError):
         return False
@@ -140,7 +140,8 @@ def copy_program(target):
                 dest=target/src.relative_to(ROOT)
                 dest.parent.mkdir(parents=True,exist_ok=True)
                 shutil.copyfile(src,dest)
-    if not known(target) or any(not (target/f).is_file() for f in ('host.mjs','client.js','index.mjs','web/index.html','examples/示例群聊.zip')):
+    if not known(target) or any(not (target/f).is_file() for f in ('host.mjs','client.js','index.mjs','web/index.html',
+            'web/replay.html','web/replay.css','web/replay.js','examples/示例群聊.zip')):
         raise ValueError('程序缺少文件，请重新解压')
     subprocess.run([sys.executable,'-B','-X','utf8','-c',
                     'import relay.service.__main__, relay.materials, relay.sources.watch'],
@@ -276,7 +277,7 @@ def main():
     action=parser.parse_args().action
     if sys.version_info<(3,11):
         raise ValueError('请安装 Python 3.11 或更高版本，或使用 DSH 内置 Python')
-    print('接力 · 微信项目 2.0.0-rc.1   |   Python',sys.version.split()[0])
+    print('接力 · 微信项目',VERSION,'  |   Python',sys.version.split()[0])
     print('本机数据目录',BASE)
     print('模型分析', '已检测到配置' if status()['ready'] else '可稍后按《先读我》配置。当前可离线导入和查看示例')
     if action=='install':

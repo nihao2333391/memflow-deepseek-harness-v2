@@ -249,8 +249,9 @@ class Handler(BaseHTTPRequestHandler):
                 h.get('Sec-Fetch-Site')=='cross-site' and u.path.startswith('/api/')):
             return self.send({},403)
         if u.path=='/api/health':
-            return self.send(dict(app='memflow-wechat',version='2.0.0-rc.1',instance=digest(str(BASE),str(ROOT))))
-        if u.path in ('/','/app.js','/overview.js','/import.js','/style.css','/import.css','/mark.svg'):
+            return self.send(dict(app='memflow-wechat',version='2.0.0-rc.2',instance=digest(str(BASE),str(ROOT))))
+        if u.path in ('/','/app.js','/overview.js','/import.js','/style.css','/import.css','/mark.svg',
+                      '/replay.html','/replay.js','/replay.css'):
             f=ROOT/'web'/(u.path[1:] or 'index.html')
             mime={'.js':'text/javascript','.css':'text/css','.html':'text/html','.svg':'image/svg+xml'}
             return self.send(f.read_bytes(),mime=mime[f.suffix]+'; charset=utf-8')

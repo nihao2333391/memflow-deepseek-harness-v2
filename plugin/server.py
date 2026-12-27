@@ -85,7 +85,7 @@ def invoke(name,a):
 def dispatch(method,p):
     if method=='initialize':
         return {'protocolVersion':p.get('protocolVersion','2025-06-18'),'capabilities':{'tools':{},'resources':{}},
-                'serverInfo':{'name':'mfwechat','version':'2.0.0-rc.1'}}
+                'serverInfo':{'name':'mfwechat','version':'2.0.0-rc.2'}}
     if method=='ping':
         return {}
     if method=='tools/list':

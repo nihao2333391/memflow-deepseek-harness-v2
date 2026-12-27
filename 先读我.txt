@@ -1,4 +1,11 @@
-接力 MemFlow for DeepSeek Harness　|　Windows 候选版 2.0.0-rc.1
+接力 MemFlow for DeepSeek Harness　|　Windows 候选版 2.0.0-rc.2
+
+组委会演示
+
+在线体验黑客松示例　https://nihao2333391.github.io/memflow-deepseek-harness-v2/
+下载 Windows 插件和校验文件　https://github.com/nihao2333391/memflow-deepseek-harness-v2/releases/tag/v2.0.0-rc.2
+
+在接力主工作台或对话右侧的「接力待办」，点「黑客松演示回放」。已有项目时点顶部项目名即可找到入口。跟着小禾的三条群消息看事件判断，打开任务书并核对归属，再点「详细」查看工作线。演示使用 32 条虚构消息，预先准备好两批处理结果。模型与 MemoraX 均停用，退出或重播即清空演示操作，保留原项目。
 
 一、打开插件
 

@@ -56,7 +56,7 @@ export function attach(ctx,root,python) {
     const r=await fetch('http://127.0.0.1:'+port+'/api/health',{redirect:'error',signal:AbortSignal.timeout(900)}).catch(()=>null)
     if(!r) return false
     const info=await r.json()
-    if(info.instance!==instance || info.version!=='2.0.0-rc.1') throw Error('version')
+    if(info.instance!==instance || info.version!=='2.0.0-rc.2') throw Error('version')
     return true
   }
   async function ensure(){

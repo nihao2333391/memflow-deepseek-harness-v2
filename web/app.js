@@ -156,7 +156,7 @@ function dashboard(){
  const head=`<div class="page-intro"><div><h1>我的待办</h1><p class="sub">${list.length?list.length+' 项个人行动':'当前没有需要你跟进的行动'}${notices.length?'，其中 '+notices.length+' 项需要核对':''}</p></div>
  ${archive.length?btn('archive',sectionFilter==='archive'?'返回待办':'已结束 '+archive.length):''}</div>`
  if(sectionFilter==='archive')return head+art('已结束的个人行动',archive.map(actionRow).join('')||empty('暂无已结束的行动'))
- return head+(list.length?categories.map(([k,name])=>{
+ return head+(panel?.intro?.()||'')+(list.length?categories.map(([k,name])=>{
   const items=list.filter(a=>a.bucket===k)
   return `<section class="todo-group ${k}"><div class="group-title">${icon(groupIcon[k])}<h2>${name}</h2><span>${items.length}</span></div>
   <div class="entries">${items.map(actionRow).join('')}</div></section>`
@@ -297,7 +297,7 @@ async function load(force=false){
  }
  const next=await api(detailed||view==='task'?'state':'state?mode=compact',null,force)
  if(seq!==serial||next.unchanged)return true
- const requested=new URLSearchParams(location.search).get('project')
+ const requested=!panel&&new URLSearchParams(location.search).get('project')
  if(requested&&next.local.key!==requested){
    data=next;sidebar();$('#main').innerHTML=empty('该链接指向另一个项目。请切换到对应项目后再核对任务。')+btn('projects','切换项目',0,'outline');return true
  }
@@ -309,7 +309,7 @@ async function load(force=false){
  data=next;extra=list;render();lastKey=key
  if(view==='sync')checkWatch(false).catch(()=>{})
  const here=new URL(location.href)
- if(here.searchParams.get('analyze')===data.local.key){
+ if(!panel&&here.searchParams.get('analyze')===data.local.key){
   here.searchParams.delete('analyze');history.replaceState(null,'',here)
   localOps.sync().catch(e=>toast(e.message))
  }

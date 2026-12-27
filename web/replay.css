@@ -1,0 +1,84 @@
+/* Only loaded with the synthetic project. The regular workbench is untouched. */
+body[data-replay] #health, body[data-replay] #sync, body[data-replay] footer,
+body[data-replay] [data-act="relations"], body[data-replay] [data-act="newPersonal"],
+body[data-replay] [data-act="correct"], body[data-replay] [data-act="move"],
+body[data-replay] [data-act="reject"], body[data-replay] [data-act="accept"],
+body[data-replay] button[data-overview="calendar"], body[data-intro] .mode-choice,
+body[data-intro] .refresh, body[data-intro] #menu, body[data-intro] #quick,
+body[data-intro] [data-act="rpRestart"] {display:none}
+body[data-intro] #layout {display:block}
+body[data-intro] aside {display:none}
+body[data-intro] main {height:100%;padding:clamp(22px,5vh,56px) 5vw;background:linear-gradient(160deg,#fbfcff,white 90%)}
+body[data-intro] .project {max-width:none}
+body[data-replay] .rp-end {font-size:13px;white-space:nowrap}
+.rp-download {display:inline-block;text-decoration:none;white-space:nowrap;font-size:13px;background:#2456cf;color:white;border-radius:8px;padding:8px 14px;font-weight:600}
+.rp-download:hover,.rp-download:focus-visible {background:#163fa5}
+body[data-replay] .project {color:#2b4d7a}
+.rp-entry {max-width:1010px;margin:auto}
+.rp-stages,.rp-stages span,.rp-heading,.rp-tip,.rp-tip>div:last-child,.rp-cta,.rp-event>div,.rp-byline {display:flex;align-items:center}
+.rp-stages {gap:20px;color:#77889e}
+.rp-stages span {gap:7px;font-weight:600;font-size:13px}
+.rp-stages span+span::before {content:"";width:38px;height:1px;background:#dce2ee;margin-right:12px}
+.rp-stages i {font:600 12px/23px system-ui;background:#eaf0f7;color:#667a96;border-radius:50%;width:23px;text-align:center}
+.rp-stages .rp-now {color:#2151ce}
+.rp-stages .rp-now i {background:#295bd4;color:white}
+.rp-columns {display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(26px,6vw,80px);align-items:center;margin:clamp(32px,8vh,86px) 0 40px}
+.rp-story h1 {font-size:clamp(28px,3.2vw,41px);line-height:1.38;letter-spacing:-.035em;margin:14px 0 20px}
+.rp-label {font-size:14px;font-weight:650;letter-spacing:.035em;color:#2851ba}
+.rp-desc {font-size:16px;line-height:1.9;color:#425876}
+.rp-note {font-size:12px;color:#60738c;line-height:1.8}
+.rp-cta {gap:8px;margin:25px 0 14px;flex-wrap:wrap}
+.rp-cta .primary {padding:12px 19px;font-weight:600}
+.rp-evidence {background:white;border:1px solid #dbe3ef;border-radius:17px;box-shadow:0 10px 50px #1c41820b;overflow:hidden}
+.rp-heading,.rp-byline,.rp-tip {justify-content:space-between;gap:12px}
+.rp-heading {padding:16px 22px;border-bottom:1px solid #e4eaf2}
+.rp-heading b {font-size:15px}
+.rp-heading span {font-size:12px;color:#546985;white-space:nowrap}
+.rp-speech {display:flex;align-items:flex-start;gap:12px;padding:18px 22px 0}
+.rp-face {display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:11px;background:#dce8ff;color:#2756b0;font-weight:600}
+.rp-mine {background:#d9f5ed;color:#066b53}
+.rp-speech div {flex:1}
+.rp-byline b {font-size:14px}
+.rp-speech p {padding:10px 13px;background:#f4f7fc;border-radius:4px 12px 12px 12px;font-size:14px;color:#223c5c;line-height:1.7;margin-top:6px}
+.rp-mine+div p {background:#f0f9f6}
+.rp-bottom {width:100%;font-size:13px;color:#2855bf;padding:15px;margin-top:7px;border-radius:0}
+.rp-event {position:relative;padding:14px 21px}
+.rp-event+.rp-event {border-top:1px solid #edf0f6}
+.rp-event>div {gap:8px}
+.rp-event h3 {margin:6px 0 2px}
+.rp-event p {font-size:13px;line-height:1.6;color:#4a607e}
+.rp-event .link {position:absolute;top:10px;right:15px;font-size:12px}
+.rp-tip {border-radius:12px;background:#f1f6ff;border:1px solid #d8e6fc;margin:20px 0 24px;padding:16px 18px;color:#223f78;flex-wrap:wrap}
+.rp-tip p {margin-top:4px;font-size:13px;color:#476186;line-height:1.7}
+.rp-tip>div:last-child {gap:10px}
+.rp-tip button {font-size:13px}
+@media(max-width:800px) {
+ .rp-columns {grid-template-columns:1fr;gap:22px;margin:27px 0 35px}
+ .rp-story h1 {font-size:29px;margin:8px 0 12px}
+ .rp-story h1 br {display:none}
+ .rp-stages {gap:9px}
+ .rp-stages span+span::before {width:12px;margin-right:1px}
+ .rp-stages span {font-size:12px;gap:4px}
+ .rp-desc {font-size:14px}
+ .rp-note {line-height:1.6}
+ .rp-story .rp-cta {margin:16px 0 10px}
+ .rp-speech {gap:8px;padding:12px 13px 0}
+ .rp-face {width:28px;height:28px;font-size:13px}
+ .rp-heading,.rp-event {padding:12px 14px}
+ .rp-event .link {right:7px;top:8px}
+ body[data-replay] .rp-end {font-size:12px;padding:6px}
+ body[data-replay] .brand strong,body[data-replay] .refresh {display:none}
+}
+@media(max-width:520px) {
+ body[data-replay] .brand,body[data-replay] .spacer,body[data-replay][data-phase="3"] [data-act="rpRestart"] {display:none}
+ body[data-replay][data-intro] .brand, body[data-replay][data-intro] .brand strong {display:flex}
+ body[data-replay][data-intro] .project {padding-left:10px}
+ .rp-download {padding:6px;font-size:12px}
+ .rp-download span:nth-child(2) {display:none}
+ body[data-replay] .project {padding-left:2px;min-width:0;max-width:none;font-size:12px}
+ body[data-replay] .mode-choice button {padding:5px 7px}
+ .rp-story h1 {font-size:25px}
+ .rp-story h1 br {display:block}
+ .rp-stages span+span::before {width:6px}
+ .rp-tip {padding:13px}
+}

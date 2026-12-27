@@ -1,0 +1,1390 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>接力 MemFlow · AI校园黑客松</title><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMzMTVlZGQiLz48ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNOSAxNGw2LTYgNiA2LTYgNiIgc3Ryb2tlPSIjYWVjYWZmIi8+PHBhdGggZD0iTTE1IDIybDYgNiA2LTYtNi02IiBzdHJva2U9IndoaXRlIi8+PC9nPjwvc3ZnPgo="><style>*{box-sizing:border-box}
+#key{padding:10px;border-radius:7px;border:1px solid #ccd6e7;width:100%;margin-top:8px}
+.original{display:block;max-width:100%;height:auto;max-height:440px;object-fit:contain;margin:16px auto;border-radius:8px}
+.inner label{display:block;margin-top:13px}
+.inner #err{color:#a33911}
+:root{--ink:#162942;--sub:#526582;--muted:#637590;--line:#e1e7f0;--blue:#2856d6;--pale:#eaf0ff;--green:#08795a;--amber:#95500d;--paper:#f6f8fb;--pad:clamp(26px,4vw,76px);font:14px/1.6 "Segoe UI","Microsoft YaHei UI",system-ui,sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+body,h1,h2,h3,p,ul{margin:0}body{overflow:hidden}button,input,select,textarea{font:inherit;color:inherit}button{border:0;cursor:pointer;background:none;padding:7px 11px;border-radius:8px;line-height:1.45;display:inline-flex;align-items:center;justify-content:center;gap:7px}button:hover{background:#eef2f9;color:#204ac0}button:disabled{opacity:.6;cursor:wait}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid #80a3fb;outline-offset:2px}button svg,.ic{display:inline-block;vertical-align:middle;width:17px;height:17px;flex-shrink:0}header,.brand,.row,.inline,.tree-head,.search,.meta,.actions,.top{display:flex;align-items:center;gap:10px}
+header{height:67px;padding:0 24px;gap:15px;border-bottom:1px solid var(--line)}.brand{gap:8px}.brand strong{font-size:20px;letter-spacing:.05em}.brand span{font-size:16px;font-weight:600;color:#486080}.project{margin-left:12px;border-left:1px solid var(--line);padding-left:24px;font-size:15px;font-weight:600}.spacer{flex:1}
+.primary{background:#315edd;color:white;box-shadow:0 2px 3px #315edd18;font-weight:600;padding:9px 15px}.primary:hover{background:#214fcf;color:white}.tool,.outline{color:#304465;border:1px solid #dce3ef;background:white}.tool{font-size:13px}.health{font-size:13px;color:var(--muted);padding:5px}.dot{width:8px;height:8px;border-radius:50%;background:#d88a24;display:inline-block;flex-shrink:0}.ok{background:#14a375}.blue{background:#4878f7}.dim{background:#a3afc0}
+#layout{display:grid;grid-template-columns:282px 1fr;height:calc(100dvh - 67px)}
+aside{background:var(--paper);border-right:1px solid var(--line);display:flex;flex-direction:column;min-height:0;overflow:hidden}nav{padding:20px 15px 12px}nav button,footer button,#tree button{width:100%;justify-content:flex-start;text-align:left;font-weight:500;color:#354d6e}nav button{height:40px;gap:11px;margin:1px 0}nav b,.count{margin-left:auto;font-size:12px;font-weight:600;background:#e7ecf4;color:#516785;padding:1px 7px;border-radius:6px}nav .active b{background:white;color:var(--blue)}.active,.active:hover,#tree button.active{background:#e3ebff;color:#204dcf;font-weight:600}.tree-head{letter-spacing:.04em;padding:14px 23px 8px;border-top:1px solid var(--line);color:var(--muted);font-size:12px;font-weight:600;justify-content:space-between}.search{padding:6px 10px;margin:0 15px 10px;gap:6px;color:var(--muted);background:white;border:1px solid var(--line);border-radius:8px}.search input{min-width:0;width:100%;background:none;border:0;font-size:13px}.search:focus-within{border-color:var(--blue)}#tree{overflow-y:auto;flex:1;padding:0 14px 28px;scrollbar-width:thin}#tree summary{cursor:pointer;color:var(--sub);font-size:13px;padding:8px 5px;font-weight:600}#tree button{padding:8px 5px 8px 18px;gap:9px;font-size:13px}#tree button span:nth-child(2){white-space:nowrap;text-overflow:ellipsis;overflow:hidden}#tree .dot{width:7px;height:7px}footer{padding:10px 15px;border-top:1px solid var(--line)}footer small{margin-left:auto}
+main{overflow-y:auto;padding:34px var(--pad) 68px;min-width:0;scrollbar-gutter:stable}main>.content{max-width:1080px;margin:0 auto}
+.top{color:var(--muted);font-size:13px;justify-content:space-between;margin-bottom:13px;flex-wrap:wrap}.top button{padding:3px 0}.top button:hover{background:transparent}
+h1{font-size:clamp(23px,2vw,30px);line-height:1.5;letter-spacing:-.02em;overflow-wrap:anywhere}h2{font-size:17px;line-height:1.5}h3{font-size:15px;line-height:1.65}small,.small{font-size:12px;color:var(--muted)}.sub{color:var(--sub);overflow-wrap:anywhere}.meta{font-size:13px;color:var(--muted);flex-wrap:wrap;gap:9px 22px;margin-top:9px}.meta span,.inline{display:inline-flex;gap:7px;align-items:center}.tag{font-size:12px;border-radius:5px;background:#edf2fa;color:#435e83;padding:3px 8px;white-space:nowrap;font-weight:500}.warn{color:var(--amber);background:#fff2dc}.good{color:var(--green);background:#e5f6ee}.info{color:var(--blue);background:var(--pale)}
+.focus{margin:26px 0 30px;padding:22px 24px;border-radius:13px;background:linear-gradient(112deg,#edf3ff,#f5f8ff);border:1px solid #d6e2ff}.focus>div:first-child{font-size:13px;font-weight:600;color:#264fc3}.focus h2{margin:10px 0 6px;font-size:19px}.focus p{line-height:1.8;color:#435b82}.actions{flex-wrap:wrap;margin-top:16px}.actions button{font-size:13px}.link{color:var(--blue);padding:5px 7px;font-size:13px}
+section{margin-top:27px}section>.row{justify-content:space-between;margin-bottom:12px}.row{flex-wrap:wrap}.row>span:first-child{flex-shrink:0}.row.gap{gap:15px}.apart{justify-content:space-between}
+.list{border-top:1px solid var(--line)}.item{padding:17px 1px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.item p{line-height:1.85;margin:6px 0;color:#354c6d}.item .actions{margin-top:9px;gap:6px}.item .tag{font-size:12px}.item .link{padding:4px 6px}.item .row .link:first-child{padding-left:0}.card{display:flex;gap:14px;width:100%;padding:17px 9px;border-bottom:1px solid var(--line);border-radius:0;align-items:flex-start;text-align:left;justify-content:flex-start}.card:hover{background:#f7faff}.card h3{margin-bottom:6px}.card p{font-size:14px;color:var(--sub);line-height:1.65}.card .badge{height:36px;width:36px;background:var(--pale);color:var(--blue);display:grid;place-items:center;border-radius:10px;flex-shrink:0}.card .main{flex:1;min-width:0;overflow-wrap:anywhere}.card small{font-size:12px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.grid .card{border:1px solid var(--line);border-radius:10px;padding:15px;align-items:center}.grid h3{white-space:nowrap;text-overflow:ellipsis;overflow:hidden;font-size:14px}
+.empty{padding:30px 8px;background:#f8faff;color:var(--sub);text-align:center;border-radius:10px;line-height:2}.sync-block{padding:18px 20px;border:1px solid var(--line);border-radius:12px;margin:16px 0}.sync-block p{margin-top:9px}.sync-block button{margin-top:10px}.progress{height:5px;background:#e9edf5;border-radius:5px;width:100%;margin-top:15px;overflow:hidden}progress{width:100%;accent-color:var(--blue);height:8px}dialog{padding:0;border:none;border-radius:16px;box-shadow:0 20px 80px #14254433;max-height:84dvh;color:var(--ink);width:min(630px,94vw)}dialog::backdrop{background:#14254455}dialog .head{position:sticky;top:0;z-index:1;background:white;padding:15px 23px;border-bottom:1px solid var(--line)}.inner{padding:20px 24px 26px;overflow-wrap:anywhere}pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--sub);padding:13px;background:var(--paper);border-radius:9px;max-height:350px;overflow:auto}
+textarea,select{display:block;margin:9px 0 15px;border-radius:8px;padding:10px;border:1px solid #ccd6e7;background:white;width:100%}textarea{resize:vertical;min-height:96px}#toast{pointer-events:none;position:fixed;left:50%;transform:translateX(-50%);bottom:24px;max-width:90vw;color:white;background:#162942;border-radius:9px;padding:10px 22px;display:none;z-index:5}#toast.show{display:block}#menu{display:none}
+@media(max-width:950px){#layout{grid-template-columns:235px 1fr}.brand span,.health{display:none}header{gap:10px;padding:0 16px}.project{padding-left:12px;margin:0}main{padding:25px 23px 60px}.grid{grid-template-columns:1fr}}
+@media(max-width:720px){header{height:57px;padding:0 10px;gap:7px}header button{font-size:12px;padding:6px}.brand strong{font-size:17px}.brand img{width:26px}.project{font-size:12px;padding-left:8px}.primary{padding:8px 10px}.tool{display:none}#menu{display:block}#layout{display:block;height:calc(100dvh - 57px)}aside{display:none;position:fixed;left:0;top:57px;bottom:0;width:min(88vw,305px);z-index:3;box-shadow:0 30px 80px #16294230}body.menu aside{display:flex}main{height:100%;padding:22px 16px 60px;scrollbar-gutter:auto}.focus{padding:17px;margin:20px 0}.focus h2{font-size:17px}.card{padding:15px 2px;gap:10px}.card .badge{width:29px;height:29px}.top{font-size:12px}.item .row{gap:6px}}
+/* 个人清单与项目任务书共用字体和颜色，层次由对齐和树线表达。 */
+.mode-choice{display:flex;flex-shrink:0;gap:2px;padding:3px;border-radius:10px;background:#eef2f8;border:1px solid #e3e9f1}
+.mode-choice button{padding:5px 14px;font-size:13px;font-weight:600;color:var(--sub);border-radius:7px}
+.mode-choice button[aria-pressed=true]{color:#224fc6;background:white;box-shadow:0 1px 3px #23385f22}
+[data-mode=compact] #layout{display:block}
+[data-mode=compact] #menu,[data-mode=compact] aside{display:none}
+[data-mode=compact] main{height:100%;background:#fafbfd;padding-top:clamp(24px,4.1vh,48px)}
+[data-mode=compact] main>.content{max-width:900px}
+.page-intro{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:25px}
+.page-intro p{margin-top:6px;color:var(--muted)}
+.todo-group{margin:23px 0 30px}
+.group-title{display:flex;align-items:center;gap:8px;color:var(--ink);margin:0 0 12px}
+.group-title .ic{color:var(--blue);width:19px;height:19px}
+.decide .group-title .ic{color:#ab6509}
+.wait .group-title .ic{color:#08795a}
+.group-title span{font-size:13px;color:var(--muted);font-weight:600}
+.entries{border:1px solid var(--line);border-radius:12px;background:white}
+.todo{position:relative;display:flex;align-items:center;gap:20px;padding:16px 0}
+.entries .todo{padding-inline:22px}
+.entries .todo:first-child{border-radius:12px 12px 0 0}
+.entries .todo:last-child{border-radius:0 0 12px 12px}
+.entries .todo:only-child{border-radius:12px}
+.todo+.todo{border-top:1px solid #e8edf4}
+.todo-open{flex:1;flex-direction:column;align-items:flex-start;min-width:0;gap:4px;text-align:left;padding:0;overflow-wrap:anywhere}
+.todo-open strong{font-size:16px;line-height:1.55;letter-spacing:.008em}
+.todo-open::after{position:absolute;content:"";inset:0;cursor:pointer;border-radius:7px}
+.todo-open:hover{background:none;color:var(--blue)}
+.todo:has(.todo-open:hover){background:#f7faff}
+.todo-open:focus-visible{outline:none}
+.todo-open:focus-visible::after{outline:2px solid #80a3fb;outline-offset:1px}
+.todo>.outline{position:relative;z-index:1;flex:none}
+.todo .outline{padding:7px 16px;color:#284fb8;border-color:#cddbf9;font-size:13px;font-weight:600}
+.lineage,.crumbs{display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:#617594;font-size:12px}
+.crumbs{margin-bottom:13px;gap:7px;font-size:13px}
+.crumbs .link{padding:0}
+.slash{color:#a6b4c9}
+.footnote{text-align:right;color:var(--muted);font-size:12px}
+.guide{color:var(--muted);font-size:13px;padding:14px 0;border-bottom:1px solid var(--line)}
+.branch{margin-top:22px}
+.branch h2{margin-bottom:5px}
+.branch ul{list-style:none;padding:0 0 0 19px;margin:0 0 0 7px;position:relative}
+.branch li{position:relative;padding:3px 0}
+.branch li:before{content:'';position:absolute;left:-19px;top:0;height:100%;width:1px;background:#cfdaec}
+.branch li:last-child:before{height:25px}
+.branch li:after{content:'';position:absolute;top:25px;left:-19px;width:14px;height:1px;background:#cfdaec}
+.node{width:100%;padding:9px 10px;justify-content:space-between;align-items:flex-start;text-align:left}
+.node strong{font-size:14px;font-weight:500;overflow-wrap:anywhere}
+.node>div,.node>span{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.node>span{flex-shrink:0;color:#7386a2}
+.subtotal{font-size:12px;color:var(--muted)}
+.depends{color:var(--muted);font-size:12px;padding-left:11px}
+.depends .link,.edge .link{padding:2px 4px;text-align:left;overflow-wrap:anywhere}
+#tree .children{margin-left:9px;padding-left:6px;border-left:1px solid #d5dfed}
+#tree .children .leaf{padding:7px 6px}
+#tree .children summary{padding:0;display:flex;align-items:center}
+#tree .children summary:before{content:'▸';color:var(--muted);padding:3px 1px}
+#tree .children details[open]>summary:before{content:'▾'}
+#tree .children details .leaf{min-width:0}
+#tree summary .leaf{flex:1}
+#tree summary .leaf span:first-child{display:none}
+.ref{padding:3px 6px;font-size:12px;color:var(--blue);white-space:nowrap}
+.ref svg{width:14px;height:14px}
+.edge{border-top:1px solid var(--line);padding:14px 0}
+.edge p,.rollup{font-size:13px;color:var(--sub);margin-top:4px}
+.rollup{margin:8px 0}
+.fold{margin:18px 0;border-top:1px solid var(--line);padding-top:16px}
+.fold summary{cursor:pointer;font-weight:600}
+.fold[open]>summary{margin-bottom:16px}
+.inner h3{margin-bottom:10px}
+.inner label:has(#due)+.small{margin-top:10px;display:block;line-height:1.65}
+.inner #due{display:block;width:100%;border:1px solid #ccd6e7;border-radius:8px;padding:9px 10px;margin-top:9px}
+@media(max-width:900px){
+ .brand span,.health{display:none}
+ .todo{gap:10px}.mine-line{flex-basis:100%;flex-wrap:wrap}
+}
+@media(max-width:720px){
+ .mode-choice{gap:0;padding:2px}
+ .mode-choice button{font-size:12px;padding:5px 9px}
+ #sync{padding:8px}#sync span{display:none}
+ .page-intro{margin-bottom:21px}
+ .entries .todo{padding-inline:15px}
+ .todo{align-items:flex-start;gap:10px;padding:14px 0}
+ .todo-open strong{font-size:15px}
+ .todo .outline{padding:6px 10px}
+ .lineage{gap:1px 5px}
+ .fact{grid-template-columns:1fr auto;gap:5px}
+ .fact dd{grid-area:2/1/3/3}
+ .node{padding:8px 0 8px 2px}
+ .node>span .ic{display:none}
+ .branch ul{padding-left:15px}
+ .branch li:before,.branch li:after{left:-15px}
+ .branch li:after{width:10px}
+ .branch li:last-child:before{height:22px}
+ .branch li:after{top:22px}
+ .personal-bar{padding:13px}
+ .meta{gap:4px 12px}
+ .meta .link{padding:4px 0}
+}
+@media(max-width:420px){.project{display:none}}
+
+/* 在插件、独立工作台中使用同一份任务书。 */
+[hidden]{display:none!important}
+#quick{display:none}
+.brand{white-space:nowrap;flex:none}
+.brand>svg,.brand img{width:30px;height:30px;flex:none}
+.refresh{padding:7px;color:var(--sub)}
+[data-plugin] #sync,[data-plugin] .health,[data-plugin] aside footer{display:none}
+[data-plugin] .project{padding-left:14px;margin-left:0}
+.reader{max-width:770px;margin:0 auto 48px;overflow-wrap:anywhere}
+.reader .crumbs{color:var(--muted);margin-bottom:29px;line-height:1.6}
+.reader-kicker{display:flex;gap:9px;align-items:center;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.reader-kicker .tag{margin-left:4px}
+.reader h1{font-size:clamp(24px,2vw,31px);line-height:1.42;margin:10px 0 14px;letter-spacing:.015em}
+.purpose{font-size:16px;line-height:1.95;max-width:42em;color:#354967;text-wrap:pretty}
+.instructions{margin-top:26px}
+.instructions h2{font-size:17px}
+.instructions ol{margin:13px 0 0;padding:0;counter-reset:step}
+.instructions li{list-style:none;display:flex;align-items:baseline;gap:13px;font-size:15px;line-height:1.85;margin:10px 0;color:#253e5b}
+.instructions li:before{counter-increment:step;content:counter(step);color:#224fc2;background:#edf3ff;font-size:13px;font-weight:600;text-align:center;border-radius:50%;width:24px;line-height:24px;flex:none}
+.task-actions{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:22px 0}
+.task-actions + .task-actions{margin-top:-10px}
+.task-actions button{min-height:39px;padding:9px 16px;font-size:14px}
+.task-actions strong{font-size:14px;flex:1;min-width:140px}
+.actual{margin:22px 0 0;line-height:1.8;color:var(--sub)}
+.actual strong{margin-right:14px;color:var(--ink)}
+.alert,.due-notice{color:#8f4807;background:#fff6e6;border-left:3px solid #e7a032;display:flex;align-items:center;gap:9px;margin:12px 0;padding:9px 14px;border-radius:0 5px 5px 0}
+.due-notice{font-size:13px}
+.drawer{border-top:1px solid var(--line)}
+.drawer:last-of-type{border-bottom:1px solid var(--line)}
+.drawer>summary{display:flex;gap:10px;align-items:center;cursor:pointer;padding:15px 2px;font-size:14px;font-weight:600;list-style:none;color:#344966}
+.drawer>summary::-webkit-details-marker{display:none}
+.drawer>summary .ic{width:15px;height:15px;color:var(--muted);transition:transform .18s ease}
+.drawer[open]>summary .ic{transform:rotate(90deg)}
+.drawer[open]>summary,.drawer>summary:hover{color:var(--blue)}
+.drawer>summary small{margin-left:auto;font-weight:400}
+.drawer-body{padding:0 4px 14px 26px}
+.drawer-body>p{margin:6px 0;line-height:1.9}
+.drawer-body>p>b{color:var(--sub);margin-right:12px}
+.drawer .item{padding-top:8px;margin:0 0 14px}
+.drawer section{margin-top:0}
+.source-use{color:#3156a9;line-height:1.7;display:block}
+.reader-end{display:flex;justify-content:space-between;margin:12px 0}
+.reader-end button{color:var(--sub)}
+.edit-note{margin:17px 0;border-block:1px solid var(--line);padding:12px 0}
+.edit-note summary{cursor:pointer;color:var(--sub);font-size:14px}
+.edit-note[open] summary{color:var(--blue)}
+#dialog .actions .primary{min-height:40px}
+#dialog .actions .link{padding-inline:4px}
+#dialog .inner{overflow-wrap:anywhere}
+#dialog:has(.review-body){width:min(500px,94vw)}
+.review-body h3{font-size:18px;margin-top:4px}
+.review-body h4,.review-body legend{font-size:14px;font-weight:600;margin:18px 0 5px;padding:0}
+.review-body p{line-height:1.65;font-size:14px;color:#384e6e}
+.review-body blockquote{margin:7px 0;padding:10px 13px;border-left:3px solid #bdcffb;background:#f5f8ff;border-radius:0 7px 7px 0}
+.review-body blockquote p{font-size:13px;margin-top:5px;white-space:pre-line}
+.review-body small{color:var(--muted)}
+.review-body summary{font-size:13px;color:var(--blue);cursor:pointer;padding:5px 0}
+.review-body fieldset{margin:16px 0 0;display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;min-width:0}
+.review-body fieldset label{display:flex;align-items:center;gap:7px;flex:1;margin:4px 0 0;padding:10px;border:1px solid var(--line);border-radius:8px;font-size:14px;cursor:pointer;white-space:nowrap}
+.review-body input[type=radio]{margin:0;width:16px;height:16px;accent-color:var(--blue)}
+.review-body label:has(:checked){background:#edf3ff;border-color:#7c9ff6;color:#234eba}
+.review-body .primary:disabled{cursor:default;opacity:.45}
+@media(max-width:480px){
+ #dialog .head{padding:13px 15px}
+ #dialog .head h2{font-size:16px}
+ #dialog .inner{padding:14px 16px 18px}
+ .review-body fieldset label{font-size:13px;padding:9px 7px}
+ .review-body h3{font-size:16px}
+ .review-body h4{margin-top:12px}
+}
+#dialog #err:not(:empty){padding:8px 4px;background:#fff6e6}
+@media(max-width:720px){
+ [data-mode=detail] #quick{height:43px;border-bottom:1px solid var(--line);display:flex;padding:0 13px;gap:14px}
+ #quick button{border-radius:0;padding:0 5px;color:var(--sub);font-size:13px}
+ #quick .here{color:var(--blue);border-bottom:2px solid var(--blue);font-weight:600}
+ [data-mode=detail] #layout{height:calc(100dvh - 100px)}
+ .reader .crumbs{font-size:12px;line-height:1.6;margin:0 0 18px}
+ .reader-kicker{font-size:12px}
+ .reader h1{font-size:22px;margin-top:9px}
+ .purpose{font-size:15px;line-height:1.85}
+ .instructions{margin-top:19px}
+ .instructions h2{font-size:16px}
+ .instructions li{font-size:14px;gap:9px;margin:9px 0}
+ .instructions li:before{font-size:12px;width:21px;line-height:21px}
+ .drawer-body{padding-left:3px;padding-right:2px}
+ .task-actions button{font-size:13px;padding:8px 12px}
+ .task-actions{margin:18px 0 22px}
+ [data-plugin] .project{display:block;line-height:1.2;font-size:13px;padding-left:0;border-left:0;white-space:nowrap}
+ [data-plugin] .brand strong{display:none}
+ .brand>svg{width:25px;height:25px}
+}
+@media(max-width:450px){
+ header{gap:5px;padding:0 8px}
+ .brand{gap:5px}
+ [data-plugin] .project{font-size:12px}
+ #quick button{font-size:13px}
+ #menu{padding:5px}
+ .tag{white-space:normal;overflow-wrap:anywhere}
+ .row>span:first-child{flex-shrink:1}
+ .item .actions button{max-width:100%}
+ .branch ul ul{padding-left:9px}
+}
+@media(max-width:360px){
+ .brand strong,.brand>svg{display:none}
+ .mode-choice button{padding:4px 7px}
+ #quick{gap:6px!important}
+ .reader .link{font-size:12px}
+ .drawer>summary{gap:7px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+
+/* 项目全景：时间列共享同一个滚动区，摘要、日期和工作线名称保持可见。 */
+[data-view=overview] aside :is(.tree-head,.search){display:none}
+[data-view=overview] #main{padding:clamp(15px,3vh,34px) clamp(16px,3vw,50px) 8px;height:100%;min-height:0}
+[data-view=overview] #layout{grid-template-rows:minmax(0,1fr)}
+.ov-view{height:100%;display:flex;flex-direction:column;--name:155px;--day:86px;--accent:#315edd;--note:#a0520b}
+.ov-days-4{--days:4}
+.ov-days-7{--days:7}
+.ov-top{flex:none;max-height:60%;overflow:auto;scrollbar-width:thin}
+.ov-flex,.ov-controls,.ov-tools,.ov-legend,.ov-bottom,.ov-calendar,.ov-switch{display:flex;align-items:center;gap:10px}
+.ov-flex,.ov-bottom{justify-content:space-between}
+.ov-top h1,.ov-book h1{font-size:25px;line-height:1.35;margin:0;font-weight:650;letter-spacing:.015em}
+.ov-view button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.ov-controls .outline{background:white;font-size:13px}
+.ov-calendar{justify-content:flex-end;margin:10px 0;font-size:13px}
+.ov-calendar input{font:inherit;padding:5px 7px;border:1px solid var(--line);border-radius:6px;color:var(--ink);background:white}
+.ov-summary{color:#203e69;font-size:16px;line-height:1.75;margin:16px 0 13px;border-left:3px solid #6388ed;padding-left:13px;overflow-wrap:anywhere}
+.ov-brief,.ov-scrolled .ov-full{display:none}
+.ov-scrolled .ov-brief{display:block}
+.ov-scrolled .ov-summary{margin:6px 0;font-size:14px}
+.ov-tools{gap:8px;margin:0 0 12px;font-size:13px}
+.ov-switch{gap:1px;border-radius:8px;background:#f0f3f9;padding:3px}
+.ov-switch button{color:var(--sub);padding:4px 13px;border-radius:6px}
+.ov-switch [aria-pressed=true]{background:#fff;color:#1c429f;box-shadow:0 1px 3px #1b3b681c;font-weight:600}
+.ov-legend{color:var(--sub);font-size:12px;gap:6px}
+.ov-legend i,.ov-mark i{height:8px;width:8px;border-radius:50%;background:var(--accent);display:block;flex:none}
+.ov-legend .ov-diamond,.ov-risk i{border-radius:1px;background:#c47720;transform:rotate(45deg)}
+.ov-legend .ov-diamond{margin-left:9px}
+.ov-grid{flex:1;min-height:0;overflow:auto;border-block:1px solid var(--line);scrollbar-width:thin;outline-offset:-2px;overflow-anchor:none}
+.ov-row{display:grid;grid-template-columns:var(--name) repeat(var(--days),minmax(0,1fr));min-width:calc(var(--name) + var(--days)*var(--day));border-bottom:1px solid #e9edf5;min-height:72px}
+.ov-row:last-child{border:0}
+.ov-grid .ov-quiet{min-height:44px}
+.ov-grid .ov-quiet .ov-name{padding-block:5px;gap:1px}
+.ov-row:not(.ov-quiet) .ov-name{justify-content:flex-start}
+.ov-name{position:sticky;left:0;z-index:1;background:white;align-items:flex-start;flex-direction:column;text-align:left;padding:12px 10px 12px 2px;gap:3px;border-radius:0;box-shadow:1px 0 0 #e9edf5;overflow-wrap:anywhere}
+.ov-name strong{font-size:15px;font-weight:600}
+.ov-name span{font-size:12px;color:var(--sub)}
+.ov-name[aria-expanded=true]{background:#f3f7ff;color:var(--blue)}
+.ov-cell{display:flex;flex-direction:column;justify-content:center;position:relative;min-width:0;padding:5px 2px}
+.ov-cell:before{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:#dfe6f2}
+.ov-cell:nth-child(odd){background:#f9fbfe}
+.ov-mark{background:#edf3ff;color:#2149a8;gap:4px;padding:5px 4px;border-radius:7px;position:relative;font-size:12px;line-height:1.45;font-weight:500;margin:2px 0;overflow-wrap:anywhere}
+.ov-mark span{min-width:0;text-wrap:balance}
+.ov-name span,.ov-summary p{text-wrap:pretty}
+.ov-view .ov-risk{font-weight:600}
+.ov-risk,.ov-risk:hover{background:#fff2df;color:var(--note)}
+.ov-current{box-shadow:inset 0 0 0 1.5px currentColor}
+.ov-detail,.ov-proposal{position:sticky;left:0;width:100%;background:#f7f9fe;border-bottom:1px solid var(--line);padding:12px 18px;font-size:14px;overflow-wrap:anywhere}
+.ov-detail summary,.ov-proposal summary{font-weight:500;cursor:pointer;padding:6px 0;color:#274c8d}
+.ov-change{padding:9px 0}
+.ov-change+.ov-change{border-top:1px solid var(--line)}
+.ov-change blockquote{margin:5px 0 12px;padding:10px;background:white;white-space:pre-wrap}
+.ov-relation{color:var(--note);margin-top:5px}
+.ov-change small,.ov-bottom,.ov-book small{font-size:12px;color:var(--sub)}
+.ov-task{display:flex;justify-content:space-between;width:100%;padding:7px 0;color:var(--blue);font-size:13px;text-align:left}
+.ov-reasons{max-height:160px;overflow:auto;margin-bottom:8px}
+.ov-bottom button,.ov-tools .link{font-size:13px}
+.ov-banner:not(:empty){color:#765123;font-size:12px;margin:0 0 8px}
+.ov-book p,.ov-proposal p{margin:11px 0;line-height:1.75}
+.ov-book h1{margin-top:15px}
+.ov-book small{display:block;margin-top:10px}
+@media(max-width:720px){
+ [data-mode=detail] #quick{justify-content:space-between;gap:2px}
+ [data-mode=detail] #quick button{white-space:nowrap;padding-inline:3px}
+ [data-view=overview] #main{padding:14px 12px 3px}
+ .ov-view{--name:86px;--day:57px}
+ .ov-top h1{font-size:19px}
+ .ov-flex,.ov-controls{gap:5px}
+ .ov-controls .outline,.ov-controls .link,.ov-view .link{padding:5px;font-size:12px}
+ .ov-summary{font-size:14px;line-height:1.6;margin:10px 0;padding-left:8px}
+ .ov-scrolled .ov-summary{font-size:13px}
+ .ov-tools{gap:4px;margin-bottom:8px}
+ .ov-switch button{font-size:12px;padding:4px 7px}
+ .ov-legend{font-size:11px;gap:4px}
+ .ov-legend .ov-diamond{margin-left:4px}
+ .ov-legend i,.ov-mark i{width:6px;height:6px}
+ .ov-row{min-height:63px}
+ .ov-name{padding:7px 5px 7px 0}
+ .ov-name strong{font-size:13px}
+ .ov-name span{font-size:11px}
+ .ov-cell{padding:4px 1px}
+ .ov-mark{flex-direction:column;padding:4px 2px;gap:2px;font-size:12px;line-height:1.4}
+ .ov-detail,.ov-proposal{font-size:13px;padding:8px 10px}
+ .ov-bottom{font-size:11px}
+}
+@media(max-width:360px){
+ .ov-view{--name:74px;--day:53px}
+ .ov-switch button{padding:3px 5px}
+ [data-mode=detail] #quick{padding-inline:7px}
+}
+</style>
+<style>header .project{display:block;overflow:hidden;text-overflow:ellipsis;max-width:26vw;white-space:nowrap}
+.welcome{padding:42px 36px 35px;border-radius:18px;background:linear-gradient(113deg,#f0f5ff,#f2faf8);border:1px solid #dce7f9;margin:18px 0 26px}
+.welcome h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.6px;margin:12px 0}
+.welcome p,.trail p,.guide li,.hint,.localform p{line-height:1.8;color:#516480}
+.eyebrow{color:#2b54ac;font-size:13px;font-weight:650;letter-spacing:.05em}
+.welcome .actions{margin-top:22px;flex-wrap:wrap}
+.trail{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;padding:8px}
+.trail b{font-size:15px;color:#203e73}
+.trail p{font-size:14px;margin-top:6px}
+.localbar{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:10px 0 20px;font-size:13px;color:#536681}
+.hint,.location{background:#f3f7ff;border-radius:9px;padding:12px 16px;overflow-wrap:anywhere;margin-bottom:22px}
+.localform label{display:block;margin:15px 0;color:#34496c;font-weight:600}
+.localform input,.localform select{font:inherit;font-weight:400;display:block;width:100%;margin-top:8px;background:white;border:1px solid #d6deec;border-radius:8px;padding:10px 12px;color:#223a5d}
+.localform input::file-selector-button{background:#edf3ff;color:#2f52aa;border:0;border-radius:6px;padding:7px 12px;margin-right:12px;cursor:pointer}
+.datepair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.guide li{margin:8px 0}
+.sourceRow{margin:12px 0;border-bottom:1px solid #dae3ed;overflow-wrap:anywhere}
+.sourceRow pre{white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.trail{grid-template-columns:1fr;gap:8px}.welcome{padding:22px 18px}header .brand span{display:none}header{gap:5px}.datepair{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+
+.permissions{display:grid;gap:10px;padding:12px 0;line-height:1.55}
+.permissions label{display:block;cursor:pointer}
+.permissions input{accent-color:#315bec}
+header .project{border-radius:0}
+#watchInfo{overflow-wrap:anywhere}
+@media(max-width:640px){header .project{flex:1;max-width:none;text-align:left}header .refresh{display:flex}}
+</style><style>/* Only loaded with the synthetic project. The regular workbench is untouched. */
+body[data-replay] #health, body[data-replay] #sync, body[data-replay] footer,
+body[data-replay] [data-act="relations"], body[data-replay] [data-act="newPersonal"],
+body[data-replay] [data-act="correct"], body[data-replay] [data-act="move"],
+body[data-replay] [data-act="reject"], body[data-replay] [data-act="accept"],
+body[data-replay] button[data-overview="calendar"], body[data-intro] .mode-choice,
+body[data-intro] .refresh, body[data-intro] #menu, body[data-intro] #quick,
+body[data-intro] [data-act="rpRestart"] {display:none}
+body[data-intro] #layout {display:block}
+body[data-intro] aside {display:none}
+body[data-intro] main {height:100%;padding:clamp(22px,5vh,56px) 5vw;background:linear-gradient(160deg,#fbfcff,white 90%)}
+body[data-intro] .project {max-width:none}
+body[data-replay] .rp-end {font-size:13px;white-space:nowrap}
+.rp-download {display:inline-block;text-decoration:none;white-space:nowrap;font-size:13px;background:#2456cf;color:white;border-radius:8px;padding:8px 14px;font-weight:600}
+.rp-download:hover,.rp-download:focus-visible {background:#163fa5}
+body[data-replay] .project {color:#2b4d7a}
+.rp-entry {max-width:1010px;margin:auto}
+.rp-stages,.rp-stages span,.rp-heading,.rp-tip,.rp-tip>div:last-child,.rp-cta,.rp-event>div,.rp-byline {display:flex;align-items:center}
+.rp-stages {gap:20px;color:#77889e}
+.rp-stages span {gap:7px;font-weight:600;font-size:13px}
+.rp-stages span+span::before {content:"";width:38px;height:1px;background:#dce2ee;margin-right:12px}
+.rp-stages i {font:600 12px/23px system-ui;background:#eaf0f7;color:#667a96;border-radius:50%;width:23px;text-align:center}
+.rp-stages .rp-now {color:#2151ce}
+.rp-stages .rp-now i {background:#295bd4;color:white}
+.rp-columns {display:grid;grid-template-columns:1fr 1.04fr;gap:clamp(26px,6vw,80px);align-items:center;margin:clamp(32px,8vh,86px) 0 40px}
+.rp-story h1 {font-size:clamp(28px,3.2vw,41px);line-height:1.38;letter-spacing:-.035em;margin:14px 0 20px}
+.rp-label {font-size:14px;font-weight:650;letter-spacing:.035em;color:#2851ba}
+.rp-desc {font-size:16px;line-height:1.9;color:#425876}
+.rp-note {font-size:12px;color:#60738c;line-height:1.8}
+.rp-cta {gap:8px;margin:25px 0 14px;flex-wrap:wrap}
+.rp-cta .primary {padding:12px 19px;font-weight:600}
+.rp-evidence {background:white;border:1px solid #dbe3ef;border-radius:17px;box-shadow:0 10px 50px #1c41820b;overflow:hidden}
+.rp-heading,.rp-byline,.rp-tip {justify-content:space-between;gap:12px}
+.rp-heading {padding:16px 22px;border-bottom:1px solid #e4eaf2}
+.rp-heading b {font-size:15px}
+.rp-heading span {font-size:12px;color:#546985;white-space:nowrap}
+.rp-speech {display:flex;align-items:flex-start;gap:12px;padding:18px 22px 0}
+.rp-face {display:grid;place-items:center;width:34px;height:34px;flex-shrink:0;border-radius:11px;background:#dce8ff;color:#2756b0;font-weight:600}
+.rp-mine {background:#d9f5ed;color:#066b53}
+.rp-speech div {flex:1}
+.rp-byline b {font-size:14px}
+.rp-speech p {padding:10px 13px;background:#f4f7fc;border-radius:4px 12px 12px 12px;font-size:14px;color:#223c5c;line-height:1.7;margin-top:6px}
+.rp-mine+div p {background:#f0f9f6}
+.rp-bottom {width:100%;font-size:13px;color:#2855bf;padding:15px;margin-top:7px;border-radius:0}
+.rp-event {position:relative;padding:14px 21px}
+.rp-event+.rp-event {border-top:1px solid #edf0f6}
+.rp-event>div {gap:8px}
+.rp-event h3 {margin:6px 0 2px}
+.rp-event p {font-size:13px;line-height:1.6;color:#4a607e}
+.rp-event .link {position:absolute;top:10px;right:15px;font-size:12px}
+.rp-tip {border-radius:12px;background:#f1f6ff;border:1px solid #d8e6fc;margin:20px 0 24px;padding:16px 18px;color:#223f78;flex-wrap:wrap}
+.rp-tip p {margin-top:4px;font-size:13px;color:#476186;line-height:1.7}
+.rp-tip>div:last-child {gap:10px}
+.rp-tip button {font-size:13px}
+@media(max-width:800px) {
+ .rp-columns {grid-template-columns:1fr;gap:22px;margin:27px 0 35px}
+ .rp-story h1 {font-size:29px;margin:8px 0 12px}
+ .rp-story h1 br {display:none}
+ .rp-stages {gap:9px}
+ .rp-stages span+span::before {width:12px;margin-right:1px}
+ .rp-stages span {font-size:12px;gap:4px}
+ .rp-desc {font-size:14px}
+ .rp-note {line-height:1.6}
+ .rp-story .rp-cta {margin:16px 0 10px}
+ .rp-speech {gap:8px;padding:12px 13px 0}
+ .rp-face {width:28px;height:28px;font-size:13px}
+ .rp-heading,.rp-event {padding:12px 14px}
+ .rp-event .link {right:7px;top:8px}
+ body[data-replay] .rp-end {font-size:12px;padding:6px}
+ body[data-replay] .brand strong,body[data-replay] .refresh {display:none}
+}
+@media(max-width:520px) {
+ body[data-replay] .brand,body[data-replay] .spacer,body[data-replay][data-phase="3"] [data-act="rpRestart"] {display:none}
+ body[data-replay][data-intro] .brand, body[data-replay][data-intro] .brand strong {display:flex}
+ body[data-replay][data-intro] .project {padding-left:10px}
+ .rp-download {padding:6px;font-size:12px}
+ .rp-download span:nth-child(2) {display:none}
+ body[data-replay] .project {padding-left:2px;min-width:0;max-width:none;font-size:12px}
+ body[data-replay] .mode-choice button {padding:5px 7px}
+ .rp-story h1 {font-size:25px}
+ .rp-story h1 br {display:block}
+ .rp-stages span+span::before {width:6px}
+ .rp-tip {padding:13px}
+}
+</style></head><body data-plugin="true" data-replay="standalone" data-mode="compact">
+<header><button id="menu" aria-label="打开目录" data-act="menu">☰</button>
+<div class="brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAzNiAzNiI+PHJlY3Qgd2lkdGg9IjM2IiBoZWlnaHQ9IjM2IiByeD0iMTAiIGZpbGw9IiMzMTVlZGQiLz48ZyBmaWxsPSJub25lIiBzdHJva2Utd2lkdGg9IjMuMyIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIj48cGF0aCBkPSJNOSAxNGw2LTYgNiA2LTYgNiIgc3Ryb2tlPSIjYWVjYWZmIi8+PHBhdGggZD0iTTE1IDIybDYgNiA2LTYtNi02IiBzdHJva2U9IndoaXRlIi8+PC9nPjwvc3ZnPgo=" width="31" height="31" alt=""><strong>接力</strong><span>MemFlow</span></div>
+<button data-act="projects" class="project" title="切换项目">微信项目</button><div class="spacer"></div>
+<button class="health" data-nav="sync" id="health">连接中</button>
+<div class="mode-choice" role="group" aria-label="显示模式"><button data-act="simple" aria-pressed="true">简洁</button><button data-act="detail" aria-pressed="false">详细</button></div>
+<button class="refresh" aria-label="刷新项目" data-act="refresh" title="刷新项目">刷新</button>
+
+<button class="primary" data-act="sync" id="sync" aria-label="分析">分析</button></header>
+<div id="quick"></div><div id="layout">
+<aside><nav id="nav"></nav><div class="tree-head"><span>项目任务树</span><span id="count"></span></div>
+<label class="search"><span id="glass"></span><input type="search" id="search" placeholder="搜索任务、成员或内容" aria-label="搜索任务"></label>
+<div id="tree"></div>
+<footer><button data-nav="sync" id="settings"></button></footer></aside>
+<main id="main"><p>正在读取本机项目…</p></main>
+</div>
+<dialog id="dialog"></dialog><div id="toast" role="status"></div>
+<script>'use strict'
+const overviewPane=(()=>{
+  const span=()=>document.body.dataset.entrypoint==='thread'?4:7
+  let date='',order='business',model=null,selectedLine=null,node='',info=null,book=null
+  let showCalendar=false,showReasons=false,top=0,left=0,focus='',request=0
+  const control=(op,text,value='',css='',attrs='')=>
+    `<button data-act="overview" data-overview="${op}" data-value="${esc(value)}" class="${css}" ${attrs}>${text}</button>`
+  const period=day=>day.slice(5).replace('-','/')
+  function remember(){
+    const grid=$('.ov-grid')
+    if(!grid)return
+    top=grid.scrollTop; left=grid.scrollLeft
+    const el=document.activeElement
+    if(el?.dataset.overview)focus=[el.dataset.overview,el.dataset.value].join(':')
+  }
+  function clearDetail(){
+    selectedLine=null;node='';info=null;book=null;request++
+  }
+  function query(extra={}){
+    const params=new URLSearchParams({days:String(span()),...extra})
+    if(date)params.set('as_of',date)
+    return api('overview?'+params)
+  }
+  async function reload(seq,force){
+    const main=$('#main')
+    const changed=!model||model.historical!==Boolean(date)||date&&model.as_of!==date
+    if(changed||!$('.ov-grid')){
+      sidebar()
+      main.innerHTML=empty('正在读取项目全景…')
+    }
+    try{
+      const result=await query(!force&&!changed?{revision:model.revision}:{})
+      if(seq!==serial||view!=='overview')return false
+      if(result.unchanged)return true
+      if(!changed)remember()
+      if(model&&model.revision!==result.revision){
+        const wasOpen=info||book
+        clearDetail()
+        if(wasOpen&&!changed)toast('资料已更新，请重新展开核对')
+      }
+      data.token=result.token||data.token
+      model=result
+      lastKey='overview:'+result.revision
+      sidebar()
+      paint()
+      return true
+    }catch(error){
+      if(seq!==serial||view!=='overview')return false
+      // Never expose another day's values as an offline fallback.
+      const restricted=/权限|绑定|受限|授权/.test(error.message)
+      if(restricted||changed||!model){
+        clearDetail();model=null
+        main.innerHTML=empty(esc(error.message))+btn('refresh','重新连接',0,'outline')+nav('project','查看任务树')
+      }else{
+        paint()
+        $('.ov-banner').textContent='读取失败，保留截至 '+model.as_of+' 的上次结果'
+      }
+      return false
+    }
+  }
+  function lineDetail(row){
+    const links=row.tasks.map(t=>control('task',esc(t.title)+icon('chevron'),t.id,'ov-task')).join('')
+    return `<div class="ov-detail"><b>${esc(row.name)} · ${esc(row.status)}</b>${links||empty('关联任务待核对')}</div>`
+  }
+  function source(e){
+    return `<details><summary>${esc(e.text)} <small>${esc(e.decision)}</small></summary>`+
+      (e.correction?`<p>原判断（已更正）　${esc(e.correction.previous)}</p><small>更正于 ${esc(e.correction.at)}</small>`:'')+
+      e.sources.map(m=>`<blockquote><small>${esc(m.time.replace('T',' '))} · 消息 #${m.id}</small><p>${esc(m.text)}</p>${m.material?`<p>${esc(m.material)}</p>`:''}</blockquote>`).join('')+'</details>'
+  }
+  function nodeDetail(){
+    if(!info)return ''
+    return `<div class="ov-detail"><div class="ov-flex"><strong>${esc(info.date)} · 变化依据</strong>${control('close','收起')}</div>`+
+      info.changes.map(c=>`<div class="ov-change"><p>${esc(c.text)} ${esc(c.version)}</p>
+        <small>${c.happened?'发生于 '+esc(c.happened)+' · ':''}团队得知 ${esc(c.known.slice(0,10))}
+        ${c.parsed?' · 接力记录 '+esc(c.parsed.slice(0,10)):''}${c.effective?' · 生效 '+esc(c.effective):''}</small>
+        ${c.events.map(source).join('')}
+        ${c.condition?`<p class="ov-relation">影响依据 · ${esc(c.condition)}</p>`:''}
+        ${c.proof.map(source).join('')}
+        ${control('task',esc(c.title)+icon('chevron'),c.task,'ov-task')}</div>`).join('')+
+        (info.date!==model.as_of?control('date','回看当天的项目全景',info.date,'link'):'')+'</div>'
+  }
+  function rowHtml(line){
+    const opened=selectedLine===line.id
+    const cells=model.dates.map(d=>{
+      const nodes=line.nodes.filter(n=>n.date===d)
+      return '<div class="ov-cell">'+nodes.map(n=>{
+        const text=span()===4?n.short:n.phrase
+        return control('node',`<i aria-hidden="true"></i><span>${esc(text)}</span>`,n.id,
+          'ov-mark'+(n.risk?' ov-risk':'')+(node===n.id?' ov-current':''),
+          `title="${esc(d+' · '+n.phrase)}" aria-label="${esc(line.name+'，'+d+'，'+n.phrase+(n.risk?'，影响交付':''))}" aria-expanded="${node===n.id}"`)
+      }).join('')+'</div>'
+    }).join('')
+    const name=control('line',`<strong>${esc(line.name)}</strong><span>${esc(line.status)}</span>`,line.id,
+                      'ov-name',`aria-expanded="${opened}"`)
+    return `<div class="ov-row${line.nodes.length?'':' ov-quiet'}">${name}${cells}</div>`+(opened?lineDetail(line):
+      (line.nodes.some(n=>n.id===node)?nodeDetail():''))
+  }
+  function proposal(p){
+    const show=o=>Object.entries(o).map(([n,ids])=>`${esc(n)}（${ids.map(i=>'#'+i).join('、')}）`).join('、')
+    return `<details class="ov-proposal"><summary>${esc({merge:'合并',split:'拆分',retire:'撤下'}[p.kind])} · ${esc(Object.keys(p.before).join('、'))}</summary>
+      <p>原工作线　${show(p.before)}</p><p>调整后　${show(p.after)||'从当前列表撤下，任务和责任保留'}</p>
+      <p>${esc(p.reason)}</p>${p.evidence.map(e=>`<p>依据　${esc(e)}</p>`).join('')}
+      ${(p.open||[]).map(t=>`<p>未结事项　${esc(t)}</p>`).join('')}
+      ${model.can_manage?control('approve','确认调整',p.id,'primary')+control('reject','驳回',p.id,'outline'):'<small>待项目负责人确认</small>'}</details>`
+  }
+  function paint(){
+    const main=$('#main')
+    if(book){
+      const names={goal:'目标',result:'成果',roles:'分工',progress:'进展',next:'下一步',deadline:'期限',acceptance:'验收',requirements:'要求',priority:'顺序',blocked:'等待',decision:'需决定'}
+      main.innerHTML=`<article class="content ov-book">${control('back','‹ 返回项目全景','','link')}<small>截至 ${esc(date)} · 只读</small>
+        <h1>${esc(book.title)}</h1><p>${esc(book.gap)}</p>`+
+        Object.entries(book.fields).map(([k,v])=>`<p><b>${esc(names[k]||k)}</b>　${esc(v)}</p>`).join('')+
+        book.facts.concat(book.relations).map(f=>`<p>${esc(f)}</p>`).join('')+'</article>'
+      main.scrollTop=0
+      return
+    }
+    const m=model
+    const rows=m.lines.slice()
+    if(order==='status')rows.sort((a,b)=>a.status.localeCompare(b.status,'zh'))
+    const calendar=showCalendar?`<div class="ov-calendar"><label>回看至 <input type="date" id="ov-date" value="${m.as_of}"></label>${control('pick','查看','','primary')}</div>`:''
+    const periodText=date?'截至 '+period(date):span()===4?'最近四天':'最近七天'
+    const reasons=showReasons?'<div class="ov-reasons">'+m.summary.reasons.map(r=>
+      control('reason',esc(period(r.date)+'　'+r.text)+icon('chevron'),r.node,'ov-task')).join('')+'</div>':''
+    const status=order==='status'
+    main.innerHTML=`<div class="content ov-view ov-days-${span()}${top>0?' ov-scrolled':''}">
+      <div class="ov-top">
+        <div class="ov-flex"><h1>项目全景</h1><div class="ov-controls">
+        ${date?control('latest','回到最新','','link'):''}
+        ${control('calendar',icon('clock')+esc(periodText),'','outline',`aria-expanded="${showCalendar}"`)}
+        </div></div>${calendar}
+        <div class="ov-summary"><p class="ov-full">${esc(m.summary.full)}</p><p class="ov-brief">${esc(m.summary.brief)}</p></div>
+        <div class="ov-flex ov-tools"><div class="ov-switch">
+        ${control('order','业务','business','',`aria-pressed="${!status}"`)}
+        ${control('order','状态','status','',`aria-pressed="${status}"`)}</div>
+        <div class="ov-legend"><i></i>工作变化<i class="ov-diamond"></i>影响交付</div>
+        ${m.summary.reasons.length?control('why',showReasons?'收起依据':'判断依据','','link'):''}</div>
+        ${reasons}<div class="ov-banner" role="status">${esc(m.gaps.join(' · '))}</div>
+      </div>
+      <div class="ov-grid" aria-label="工作线列表" tabindex="0">
+        ${rows.map(rowHtml).join('')||empty('这段时间暂无可查看的工作变化。')}
+        ${m.proposals.map(proposal).join('')}
+      </div><div class="ov-bottom"><span>${rows.length} 条工作线${date?' · 历史只读':''}</span>
+      ${control('top','回到顶部','','link')}</div>
+    </div>`
+    const grid=$('.ov-grid')
+    const box=$('.ov-view')
+    const scrolled=()=>box.classList.toggle('ov-scrolled',grid.scrollTop>0)
+    grid.addEventListener('scroll',scrolled,{passive:true})
+    grid.scrollTop=top;grid.scrollLeft=left;scrolled()
+    if(focus)Array.from(main.querySelectorAll('[data-overview]')).find(
+      b=>b.dataset.overview+':'+b.dataset.value===focus)?.focus({preventScroll:true})
+  }
+  async function show(day){
+    clearDetail()
+    date=day;showCalendar=false;showReasons=false;top=0;left=0;focus=''
+    return load(true)
+  }
+  async function click(b,retry=true){
+    const op=b.dataset.overview,v=b.dataset.value
+    remember()
+    if($('#dialog').open)$('#dialog').close()
+    if(op==='calendar')showCalendar=!showCalendar
+    if(op==='why')showReasons=!showReasons
+    if(op==='order')order=v
+    if(op==='top'){top=0;left=0}
+    if(op==='close')clearDetail()
+    if(op==='back')book=null
+    if(op==='latest')return show('')
+    if(op==='date')return show(v)
+    if(op==='pick'){
+      const day=$('#ov-date').value
+      if(!day||day>new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,10)){
+        toast('请选择有效的回看日期');return
+      }
+      return show(day)
+    }
+    if(op==='line'){
+      const open=selectedLine===Number(v)
+      clearDetail();selectedLine=open?null:Number(v)
+    }
+    if(op==='approve'||op==='reject'){
+      const p=model.proposals.find(x=>x.id===Number(v))
+      if(!p||!model.can_manage||date)return
+      const action={op:'review_line',proposal_id:p.id,decision:op,base_revision:p.base_revision,
+        operation_id:Array.from(crypto.getRandomValues(new Uint32Array(4))).join('-')}
+      await api('action',action)
+      return load(true)
+    }
+    if(op==='node'||op==='task'||op==='reason'){
+      if(op==='task'&&!date){
+        rememberList();go('task/'+Number(v));return
+      }
+      if(op==='node'&&node===v){clearDetail();paint();return}
+      const ticket=++request,rev=model.revision
+      try{
+        const next=await query({revision:rev,...(op==='task'?{task:v}:{node:v})})
+        if(ticket!==request||view!=='overview'||model.revision!==rev)return
+        if(op==='task')book=next.detail
+        else{
+          selectedLine=null;info=next.detail;node=v
+          showReasons=false
+          if(op==='reason'&&!model.lines.some(l=>l.nodes.some(n=>n.id===v))){
+            modal('判断依据',nodeDetail());info=null;node='';return
+          }
+        }
+      }catch(e){
+        if(ticket!==request||view!=='overview')return
+        const previous=date
+        clearDetail()
+        const next=request
+        const ok=await load(true)
+        if(ok&&retry&&op!=='task'&&view==='overview'&&date===previous&&request<=next+1&&
+           model.revision!==rev&&model.lines.some(l=>l.nodes.some(n=>n.id===v))){
+          return click(b,false)
+        }
+        throw e
+      }
+    }
+    paint()
+    if(['node','line','reason'].includes(op)){
+      const detail=$('.ov-detail'),grid=$('.ov-grid')
+      if(detail&&grid){
+        const y=detail.getBoundingClientRect().top-grid.getBoundingClientRect().top
+        if(y>grid.clientHeight-95||y<0)grid.scrollTop+=y-66
+      }
+    }
+  }
+  return {load:reload,remember,click}
+})()
+</script><script type="application/json" id="replay-data">{"state":{"status":{"total":32,"analyzed":32,"gaps":0,"attachments":1,"media":0,"project":"AI 校园黑客松","latest":"2026-12-27 00:32:00","access_revision":"e10808d43975dc4007310533","checked":"2026-12-27T12:24:22","source":"本机导入","paused":false,"schedule":0,"enabled":true,"last_analysis":"2026-12-27T12:24:22","bound":true,"revision":2,"memory_configured":false,"memory_enabled":false,"memory":{},"personal_revision":7,"book_revision":1,"notice_day":"2026-12-27","books_pending":0},"tasks":[{"id":14,"title":"完善误判任务的云端同步方案","area":"参赛产品开发","summary":"拟请小禾完善误判任务的同步方案，职责待核","owner":"","status":"待核实","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":25,"fingerprint":"0cc037d8b165ef3938c0528a","task":14,"kind":"分工","fact":"拟请小禾完善误判任务的同步方案，职责待核","refs":[25],"actors":["我"],"proposal":{"action":"完善误判任务的云端同步方案","owner":"","due":"","status":"待核实"},"decision":"待确认","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":1,"participants":["我"],"feedback":[],"parent":6,"children":[],"before":[],"after":[],"related":[],"links":[{"task":14,"target":6,"kind":"parent","reason":"属于打通项目记忆流程","evidence":[25],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"完善误判任务的云端同步方案","events":[25]},"progress":{"text":"拟请小禾完善误判任务的同步方案，职责待核","events":[25]},"next":{"text":"完善误判任务的云端同步方案","events":[25]},"requirements":{"text":"拟请小禾完善误判任务的同步方案，职责待核","events":[25]},"roles":{"text":"拟请小禾完善误判任务的同步方案，职责待核","events":[25]}},"mine":true,"personal":[6],"book_current":true,"action":"完善误判任务的云端同步方案","path":["参赛产品开发","打通项目记忆流程"],"ancestors":[6],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"完善误判任务的云端同步方案","steps":["拟请小禾完善误判任务的同步方案，职责待核"],"priority":"","progress":"","notice":""}},{"id":13,"title":"调研任务管理界面设计","area":"产品规划","summary":"拟请小禾同步参考截图和分层原型，职责待核","owner":"","status":"待核实","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":21,"fingerprint":"155d107adb09d73eb36a9b07","task":13,"kind":"分工","fact":"拟请小禾同步参考截图和分层原型，职责待核","refs":[21],"actors":["我"],"proposal":{"action":"同步参考截图和分层原型并把关简洁度","owner":"","due":"","status":"待核实"},"decision":"待确认","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":1,"participants":["我"],"feedback":[],"parent":7,"children":[],"before":[],"after":[],"related":[],"links":[{"task":13,"target":7,"kind":"parent","reason":"属于设计插件与网页产品形态","evidence":[21],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"调研任务管理界面设计","events":[21]},"progress":{"text":"拟请小禾同步参考截图和分层原型，职责待核","events":[21]},"next":{"text":"同步参考截图和分层原型并把关简洁度","events":[21]},"requirements":{"text":"拟请小禾同步参考截图和分层原型，职责待核","events":[21]},"roles":{"text":"拟请小禾同步参考截图和分层原型，职责待核","events":[21]}},"mine":true,"personal":[5],"book_current":true,"action":"同步参考截图和分层原型并把关简洁度","path":["产品规划","明确参赛产品定位","设计插件与网页产品形态"],"ancestors":[3,7],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"调研任务管理界面设计","steps":["拟请小禾同步参考截图和分层原型，职责待核"],"priority":"","progress":"","notice":""}},{"id":12,"title":"实现冲突检测与人工裁决","area":"参赛产品开发","summary":"我负责冲突检测，正在细化人工裁决交互","owner":"我","status":"进行中","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":19,"fingerprint":"1518af289b16e948ca401653","task":12,"kind":"自报","fact":"我负责冲突检测，正在细化人工裁决交互","refs":[19],"actors":["我"],"proposal":{"action":"细化冲突提示与人工裁决交互","owner":"我","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":["我"],"feedback":[],"parent":6,"children":[],"before":[],"after":[],"related":[],"links":[{"task":12,"target":6,"kind":"parent","reason":"属于打通项目记忆流程","evidence":[19],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"实现冲突检测与人工裁决","events":[19]},"progress":{"text":"我负责冲突检测，正在细化人工裁决交互","events":[19]},"next":{"text":"细化冲突提示与人工裁决交互","events":[19]},"requirements":{"text":"我负责冲突检测，正在细化人工裁决交互","events":[19]}},"mine":true,"personal":[2],"book_current":true,"action":"细化冲突提示与人工裁决交互","path":["参赛产品开发","打通项目记忆流程"],"ancestors":[6],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"实现冲突检测与人工裁决","steps":["我负责冲突检测，正在细化人工裁决交互"],"priority":"","progress":"我负责冲突检测，正在细化人工裁决交互","notice":""}},{"id":11,"title":"核对演示环境","area":"联调验证","summary":"离线重试结果已记录，异常提示待复查","owner":"","status":"待验收","due":"","ver":4,"updated":"2026-12-27T12:24:22","events":[{"id":28,"fingerprint":"2c5ef84f9fac20dff78868a1","task":11,"kind":"进度","fact":"离线重试结果已记录，异常提示待复查","refs":[28],"actors":[],"proposal":{"action":"核对演示环境","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":4,"recall":"","memory":""},{"id":27,"fingerprint":"fcf22f987662ddab98f15a0b","task":11,"kind":"交付","fact":"已提交联调报告，演示录屏需要此报告","refs":[27],"actors":[],"proposal":{"action":"核对演示环境","owner":"","due":"","status":"待验收"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":17,"fingerprint":"48e3478669bacdd60a24b1cc","task":11,"kind":"进度","fact":"已复现断网场景，恢复后的数据待核对","refs":[17],"actors":[],"proposal":{"action":"核对演示环境","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[],"before":[],"after":[8],"related":[],"links":[{"task":8,"target":11,"kind":"requires","reason":"录屏需要联调报告","evidence":[22],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"核对演示环境","events":[17]},"progress":{"text":"离线重试结果已记录，异常提示待复查","events":[28]},"next":{"text":"离线重试结果已记录，异常提示待复查","events":[28]},"requirements":{"text":"已复现断网场景，恢复后的数据待核对","events":[17]},"result":{"text":"已提交联调报告，演示录屏需要此报告","events":[27]}},"mine":false,"personal":[],"book_current":true,"action":"离线重试结果已记录，异常提示待复查","path":["联调验证"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"核对演示环境","steps":["已复现断网场景，恢复后的数据待核对"],"priority":"","progress":"离线重试结果已记录，异常提示待复查","notice":""}},{"id":10,"title":"准备产品定位讨论稿","area":"产品规划","summary":"我已发出产品定位讨论稿，等待大家反馈","owner":"我","status":"待验收","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":16,"fingerprint":"4dc160add5d286909d9da434","task":10,"kind":"交付","fact":"我已发出产品定位讨论稿，等待大家反馈","refs":[16],"actors":["我"],"proposal":{"action":"等待团队反馈产品定位讨论稿","owner":"我","due":"","status":"待验收"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":["我"],"feedback":[],"parent":3,"children":[],"before":[],"after":[],"related":[],"links":[{"task":10,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[16],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"准备产品定位讨论稿","events":[16]},"progress":{"text":"我已发出产品定位讨论稿，等待大家反馈","events":[16]},"next":{"text":"等待团队反馈产品定位讨论稿","events":[16]},"requirements":{"text":"我已发出产品定位讨论稿，等待大家反馈","events":[16]},"result":{"text":"我已发出产品定位讨论稿，等待大家反馈","events":[16]}},"mine":true,"personal":[7],"book_current":true,"action":"等待团队反馈产品定位讨论稿","path":["产品规划","明确参赛产品定位"],"ancestors":[3],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"准备产品定位讨论稿","steps":["我已发出产品定位讨论稿，等待大家反馈"],"priority":"","progress":"我已发出产品定位讨论稿，等待大家反馈","notice":""}},{"id":9,"title":"细化产品服务与工作流程","area":"产品规划","summary":"拟请小禾细化场景并同步交接信息，分工待核","owner":"","status":"待核实","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":15,"fingerprint":"b2bc77b3f6e11d6b87e35c04","task":9,"kind":"分工","fact":"拟请小禾细化场景并同步交接信息，分工待核","refs":[15],"actors":["我"],"proposal":{"action":"核对场景细化和交接信息同步职责","owner":"","due":"","status":"待核实"},"decision":"待确认","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":1,"participants":["我"],"feedback":[],"parent":3,"children":[],"before":[],"after":[],"related":[],"links":[{"task":9,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[15],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"细化产品服务与工作流程","events":[15]},"progress":{"text":"拟请小禾细化场景并同步交接信息，分工待核","events":[15]},"next":{"text":"核对场景细化和交接信息同步职责","events":[15]},"requirements":{"text":"拟请小禾细化场景并同步交接信息，分工待核","events":[15]},"roles":{"text":"拟请小禾细化场景并同步交接信息，分工待核","events":[15]}},"mine":true,"personal":[3],"book_current":true,"action":"核对场景细化和交接信息同步职责","path":["产品规划","明确参赛产品定位"],"ancestors":[3],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"细化产品服务与工作流程","steps":["拟请小禾细化场景并同步交接信息，分工待核"],"priority":"","progress":"","notice":""}},{"id":8,"title":"准备演示文稿","area":"赛事交付","summary":"已分享演示提纲，建议先讲用户痛点","owner":"","status":"进行中","due":"","ver":6,"updated":"2026-12-27T12:24:22","events":[{"id":30,"fingerprint":"72d1b51bafdcebf3653595d9","task":8,"kind":"进度","fact":"已分享演示提纲，建议先讲用户痛点","refs":[30],"actors":[],"proposal":{"action":"准备演示文稿","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":6,"recall":"","memory":""},{"id":29,"fingerprint":"163e918de704ba6a6d719400","task":8,"kind":"进度","fact":"答辩页仍在修改，收尾范围待核","refs":[29],"actors":[],"proposal":{"action":"准备演示文稿","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":5,"recall":"","memory":""},{"id":22,"fingerprint":"f1616b568b090a6a14bb1fff","task":8,"kind":"进度","fact":"已确定内部演示顺序，需等待联调报告才能录屏","refs":[22],"actors":[],"proposal":{"action":"准备演示文稿","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":4,"recall":"","memory":""},{"id":18,"fingerprint":"9c6473993d02e84a43e41d62","task":8,"kind":"进度","fact":"已整理产品故事笔记，演示时长待核","refs":[18],"actors":[],"proposal":{"action":"准备演示文稿","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":13,"fingerprint":"4decc0a7a1de6af174764ec0","task":8,"kind":"进度","fact":"已列出演示大纲，开场先展示交接问题","refs":[13],"actors":[],"proposal":{"action":"准备演示文稿","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[],"before":[11],"after":[],"related":[],"links":[{"task":8,"target":11,"kind":"requires","reason":"录屏需要联调报告","evidence":[22],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"准备演示文稿","events":[13]},"progress":{"text":"已分享演示提纲，建议先讲用户痛点","events":[30]},"next":{"text":"已分享演示提纲，建议先讲用户痛点","events":[30]},"requirements":{"text":"已列出演示大纲，开场先展示交接问题","events":[13]}},"mine":false,"personal":[],"book_current":true,"action":"已分享演示提纲，建议先讲用户痛点","path":["赛事交付"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"准备演示文稿","steps":["已列出演示大纲，开场先展示交接问题"],"priority":"","progress":"已分享演示提纲，建议先讲用户痛点","notice":""}},{"id":7,"title":"设计插件与网页产品形态","area":"产品规划","summary":"已分享首页原型，浏览顺序待讨论","owner":"","status":"进行中","due":"","ver":3,"updated":"2026-12-27T12:24:22","events":[{"id":20,"fingerprint":"8c79b33e44aa788d52dc0e61","task":7,"kind":"分工","fact":"拟请小禾继续修改界面并核对效果，分工待核","refs":[20],"actors":["我"],"proposal":{"action":"核对职责范围 · 继续修改界面并核对展示效果","owner":"","due":"","status":"待核实"},"decision":"待确认","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":12,"fingerprint":"1b4605169d5892b0f797876d","task":7,"kind":"进度","fact":"已分享首页原型，浏览顺序待讨论","refs":[12],"actors":[],"proposal":{"action":"核对职责范围 · 继续修改界面并核对展示效果","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":1,"participants":["我"],"feedback":[],"parent":3,"children":[13],"before":[],"after":[],"related":[],"links":[{"task":7,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[12],"origin":"agent"},{"task":13,"target":7,"kind":"parent","reason":"属于设计插件与网页产品形态","evidence":[21],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"设计插件与网页产品形态","events":[12]},"progress":{"text":"拟请小禾继续修改界面并核对效果，分工待核","events":[20]},"next":{"text":"核对职责范围 · 继续修改界面并核对展示效果","events":[20]},"requirements":{"text":"已分享首页原型，浏览顺序待讨论","events":[12]},"roles":{"text":"拟请小禾继续修改界面并核对效果，分工待核","events":[20]}},"mine":true,"personal":[4],"book_current":true,"action":"核对职责范围 · 继续修改界面并核对展示效果","path":["产品规划","明确参赛产品定位"],"ancestors":[3],"rollup":{"children":1,"completed":0,"pending":1},"reading":{"goal":"设计插件与网页产品形态","steps":["已分享首页原型，浏览顺序待讨论"],"priority":"","progress":"","notice":""}},{"id":6,"title":"打通项目记忆流程","area":"参赛产品开发","summary":"内置助手已可见，功能与联调验收待核","owner":"","status":"待验收","due":"","ver":5,"updated":"2026-12-27T12:24:22","events":[{"id":31,"fingerprint":"85adbd83f9f46ca5c02e2b94","task":6,"kind":"进度","fact":"内置助手已可见，功能与联调验收待核","refs":[31],"actors":[],"proposal":{"action":"打通项目记忆流程","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":5,"recall":"","memory":""},{"id":24,"fingerprint":"0052296dfdd4af4875bcc93b","task":6,"kind":"交付","fact":"已提交离线原型，云端纠错同步待评估","refs":[24],"actors":[],"proposal":{"action":"打通项目记忆流程","owner":"","due":"","status":"待验收"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":4,"recall":"","memory":""},{"id":11,"fingerprint":"51a5d4332d825c6df663c78c","task":6,"kind":"进度","fact":"已分享信息归纳与存储方案，实施待核","refs":[11],"actors":[],"proposal":{"action":"打通项目记忆流程","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":7,"fingerprint":"53e4cb895bbaad2f7ebe04e7","task":6,"kind":"进度","fact":"已验证消息导入原型，真实联调待验","refs":[7],"actors":[],"proposal":{"action":"打通项目记忆流程","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[12,14],"before":[],"after":[],"related":[],"links":[{"task":12,"target":6,"kind":"parent","reason":"属于打通项目记忆流程","evidence":[19],"origin":"agent"},{"task":14,"target":6,"kind":"parent","reason":"属于打通项目记忆流程","evidence":[25],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"打通项目记忆流程","events":[7]},"progress":{"text":"内置助手已可见，功能与联调验收待核","events":[31]},"next":{"text":"内置助手已可见，功能与联调验收待核","events":[31]},"requirements":{"text":"已验证消息导入原型，真实联调待验","events":[7]},"result":{"text":"已提交离线原型，云端纠错同步待评估","events":[24]}},"mine":false,"personal":[],"book_current":true,"action":"内置助手已可见，功能与联调验收待核","path":["参赛产品开发"],"ancestors":[],"rollup":{"children":2,"completed":0,"pending":1},"reading":{"goal":"打通项目记忆流程","steps":["已验证消息导入原型，真实联调待验"],"priority":"","progress":"内置助手已可见，功能与联调验收待核","notice":""}},{"id":5,"title":"核对双赛道要求","area":"赛题研究","summary":"已整理双赛道适配方案，兼容性待核","owner":"","status":"进行中","due":"","ver":2,"updated":"2026-12-27T12:24:22","events":[{"id":6,"fingerprint":"0cca1e4dac43dcd266f6bfd1","task":5,"kind":"进度","fact":"已整理双赛道适配方案，兼容性待核","refs":[6],"actors":[],"proposal":{"action":"核对双赛道要求","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[],"before":[],"after":[],"related":[],"links":[],"shared":[],"book":{"goal":{"text":"核对双赛道要求","events":[6]},"progress":{"text":"已整理双赛道适配方案，兼容性待核","events":[6]},"next":{"text":"已整理双赛道适配方案，兼容性待核","events":[6]},"requirements":{"text":"已整理双赛道适配方案，兼容性待核","events":[6]}},"mine":false,"personal":[],"book_current":true,"action":"已整理双赛道适配方案，兼容性待核","path":["赛题研究"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"核对双赛道要求","steps":["已整理双赛道适配方案，兼容性待核"],"priority":"","progress":"已整理双赛道适配方案，兼容性待核","notice":""}},{"id":4,"title":"核对资料库访问权限","area":"项目协作","summary":"会议纪要已归档，协作目录待复查","owner":"","status":"进行中","due":"","ver":5,"updated":"2026-12-27T12:24:22","events":[{"id":32,"fingerprint":"e48d3be8853ed852fd5910f7","task":4,"kind":"进度","fact":"会议纪要已归档，协作目录待复查","refs":[32],"actors":[],"proposal":{"action":"核对资料库访问权限","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":5,"recall":"","memory":""},{"id":23,"fingerprint":"774b1c11c3ccbcb543b8cc9a","task":4,"kind":"进度","fact":"已开放纪要目录，原始文件权限待核","refs":[23],"actors":[],"proposal":{"action":"核对资料库访问权限","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":4,"recall":"","memory":""},{"id":9,"fingerprint":"b72cf220f8f29862422e929d","task":4,"kind":"进度","fact":"已发出资料库邀请，访问权限待核","refs":[9],"actors":[],"proposal":{"action":"核对资料库访问权限","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":4,"fingerprint":"3f8cceb4c11962a89eb03944","task":4,"kind":"进度","fact":"已收集资料库协作账号，邀请待核","refs":[4],"actors":[],"proposal":{"action":"核对资料库访问权限","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[],"before":[],"after":[],"related":[],"links":[],"shared":[],"book":{"goal":{"text":"核对资料库访问权限","events":[4]},"progress":{"text":"会议纪要已归档，协作目录待复查","events":[32]},"next":{"text":"会议纪要已归档，协作目录待复查","events":[32]},"requirements":{"text":"已收集资料库协作账号，邀请待核","events":[4]}},"mine":false,"personal":[],"book_current":true,"action":"会议纪要已归档，协作目录待复查","path":["项目协作"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"核对资料库访问权限","steps":["已收集资料库协作账号，邀请待核"],"priority":"","progress":"会议纪要已归档，协作目录待复查","notice":""}},{"id":3,"title":"明确参赛产品定位","area":"产品规划","summary":"访谈已完成，需补充临时交接流程","owner":"","status":"进行中","due":"","ver":3,"updated":"2026-12-27T12:24:22","events":[{"id":8,"fingerprint":"a8125a247d9dc81603be90bb","task":3,"kind":"进度","fact":"访谈已完成，需补充临时交接流程","refs":[8],"actors":[],"proposal":{"action":"明确参赛产品定位","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":3,"fingerprint":"14764a206df84b1272f8e56b","task":3,"kind":"进度","fact":"初步选定跨团队交接场景，待访谈核实","refs":[3],"actors":[],"proposal":{"action":"明确参赛产品定位","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[7,9,10],"before":[],"after":[],"related":[],"links":[{"task":7,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[12],"origin":"agent"},{"task":9,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[15],"origin":"agent"},{"task":10,"target":3,"kind":"parent","reason":"属于明确参赛产品定位","evidence":[16],"origin":"agent"}],"shared":[],"book":{"goal":{"text":"明确参赛产品定位","events":[3]},"progress":{"text":"访谈已完成，需补充临时交接流程","events":[8]},"next":{"text":"访谈已完成，需补充临时交接流程","events":[8]},"requirements":{"text":"初步选定跨团队交接场景，待访谈核实","events":[3]}},"mine":false,"personal":[],"book_current":true,"action":"访谈已完成，需补充临时交接流程","path":["产品规划"],"ancestors":[],"rollup":{"children":3,"completed":0,"pending":2},"reading":{"goal":"明确参赛产品定位","steps":["初步选定跨团队交接场景，待访谈核实"],"priority":"","progress":"访谈已完成，需补充临时交接流程","notice":""}},{"id":2,"title":"核实场地和设备","area":"参赛准备","summary":"已预约研修室，答辩讨论时段待核","owner":"","status":"进行中","due":"","ver":3,"updated":"2026-12-27T12:24:22","events":[{"id":26,"fingerprint":"2a9a7a597a8badb894e75e4d","task":2,"kind":"进度","fact":"已预约研修室，答辩讨论时段待核","refs":[26],"actors":[],"proposal":{"action":"核实场地和设备","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":2,"fingerprint":"4094697f66c7b52276d43455","task":2,"kind":"进度","fact":"已登记参赛设备，投屏效果待测","refs":[2],"actors":[],"proposal":{"action":"核实场地和设备","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":[],"feedback":[],"parent":null,"children":[],"before":[],"after":[],"related":[],"links":[],"shared":[],"book":{"goal":{"text":"核实场地和设备","events":[2]},"progress":{"text":"已预约研修室，答辩讨论时段待核","events":[26]},"next":{"text":"已预约研修室，答辩讨论时段待核","events":[26]},"requirements":{"text":"已登记参赛设备，投屏效果待测","events":[2]}},"mine":false,"personal":[],"book_current":true,"action":"已预约研修室，答辩讨论时段待核","path":["参赛准备"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"核实场地和设备","steps":["已登记参赛设备，投屏效果待测"],"priority":"","progress":"已预约研修室，答辩讨论时段待核","notice":""}},{"id":1,"title":"提交报名表","area":"黑客松报名","summary":"报名表只可用于内部演示，公开授权待核","owner":"我","status":"待验收","due":"","ver":5,"updated":"2026-12-27T12:24:22","events":[{"id":14,"fingerprint":"1ab01fa2142169436acb1297","task":1,"kind":"进度","fact":"报名表只可用于内部演示，公开授权待核","refs":[14],"actors":[],"proposal":{"action":"等待同伴核对报名表与演示授权","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":5,"recall":"","memory":""},{"id":10,"fingerprint":"92770dad444fc04db9e821db","task":1,"kind":"交付","fact":"我已提交报名表，请同伴核对使用授权","refs":[10],"actors":["我"],"proposal":{"action":"等待同伴核对报名表与演示授权","owner":"我","due":"","status":"待验收"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":4,"recall":"","memory":""},{"id":5,"fingerprint":"e51c70ad9a7afcdfc2faf46c","task":1,"kind":"进度","fact":"我来做报名表，今天先核对参赛名单","refs":[5],"actors":["我"],"proposal":{"action":"等待同伴核对报名表与演示授权","owner":"我","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":3,"recall":"","memory":""},{"id":1,"fingerprint":"41c4dda4a525f4deb09929c8","task":1,"kind":"建议","fact":"建议小禾整理报名表，先确认参赛名单","refs":[1],"actors":[],"proposal":{"action":"等待同伴核对报名表与演示授权","owner":"","due":"","status":"进行中"},"decision":"已记录","created":"2026-12-27T12:24:22","revision":2,"recall":"","memory":""}],"pending":0,"participants":["我"],"feedback":[],"parent":null,"children":[],"before":[],"after":[],"related":[],"links":[],"shared":[],"book":{"goal":{"text":"提交报名表","events":[1]},"progress":{"text":"报名表只可用于内部演示，公开授权待核","events":[14]},"next":{"text":"等待同伴核对报名表与演示授权","events":[10]},"requirements":{"text":"建议小禾整理报名表，先确认参赛名单","events":[1]},"result":{"text":"我已提交报名表，请同伴核对使用授权","events":[10]}},"mine":true,"personal":[1],"book_current":true,"action":"等待同伴核对报名表与演示授权","path":["黑客松报名"],"ancestors":[],"rollup":{"children":0,"completed":0,"pending":0},"reading":{"goal":"提交报名表","steps":["建议小禾整理报名表，先确认参赛名单","我已提交报名表，请同伴核对使用授权"],"priority":"","progress":"","notice":""}}],"actions":[{"id":2,"task":12,"scope":"执行","cycle":1,"bucket":"do","title":"细化冲突提示与人工裁决交互","reason":"我负责冲突检测，正在细化人工裁决交互","evidence":[19],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"实现冲突检测与人工裁决","path":["参赛产品开发","打通项目记忆流程"],"task_ver":2,"refs":[19]},{"id":6,"task":14,"scope":"执行","cycle":1,"bucket":"decide","title":"完善误判任务的云端同步方案","reason":"群昵称「小禾」与纪要对应，请核对后再决定是否承接。","evidence":[25],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"完善误判任务的云端同步方案","path":["参赛产品开发","打通项目记忆流程"],"task_ver":2,"refs":[25]},{"id":5,"task":13,"scope":"执行","cycle":1,"bucket":"decide","title":"同步参考截图和分层原型并把关简洁度","reason":"群昵称「小禾」与纪要对应，请核对后再决定是否承接。","evidence":[21],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"调研任务管理界面设计","path":["产品规划","明确参赛产品定位","设计插件与网页产品形态"],"task_ver":2,"refs":[21]},{"id":4,"task":7,"scope":"执行","cycle":1,"bucket":"decide","title":"核对职责范围 · 继续修改界面并核对展示效果","reason":"群昵称「小禾」与纪要对应，请核对后再决定是否承接。","evidence":[20],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"设计插件与网页产品形态","path":["产品规划","明确参赛产品定位"],"task_ver":3,"refs":[20]},{"id":3,"task":9,"scope":"执行","cycle":1,"bucket":"decide","title":"核对场景细化和交接信息同步职责","reason":"群昵称「小禾」与纪要对应，请核对后再决定是否承接。","evidence":[15],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"细化产品服务与工作流程","path":["产品规划","明确参赛产品定位"],"task_ver":2,"refs":[15]},{"id":7,"task":10,"scope":"执行","cycle":1,"bucket":"wait","title":"等待团队反馈产品定位讨论稿","reason":"我已发出产品定位讨论稿，等待大家反馈","evidence":[16],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"准备产品定位讨论稿","path":["产品规划","明确参赛产品定位"],"task_ver":2,"refs":[16]},{"id":1,"task":1,"scope":"执行","cycle":1,"bucket":"wait","title":"等待同伴核对报名表与演示授权","reason":"我已提交报名表，请同伴核对使用授权","evidence":[10],"origin":"agent","ver":1,"updated":"2026-12-27T12:24:22","due":"","task_title":"提交报名表","path":["黑客松报名"],"task_ver":5,"refs":[10]}],"local":{"key":"demo-replay"}},"messages":[{"id":1,"name":"小林","body":"建议小禾整理报名表，先确认参赛名单","kind":"text","material":"","state":"","time":"2026-12-21 00:01:00","reply":null},{"id":2,"name":"小林","body":"已登记参赛设备，投屏效果待测","kind":"text","material":"","state":"","time":"2026-12-21 00:02:00","reply":null},{"id":3,"name":"小林","body":"初步选定跨团队交接场景，待访谈核实","kind":"text","material":"","state":"","time":"2026-12-21 00:03:00","reply":null},{"id":4,"name":"小林","body":"已收集资料库协作账号，邀请待核","kind":"text","material":"","state":"","time":"2026-12-21 00:04:00","reply":null},{"id":5,"name":"小禾","body":"我来做报名表，今天先核对参赛名单","kind":"text","material":"","state":"","time":"2026-12-22 00:05:00","reply":null},{"id":6,"name":"小林","body":"已整理双赛道适配方案，兼容性待核","kind":"text","material":"","state":"","time":"2026-12-22 00:06:00","reply":null},{"id":7,"name":"小林","body":"已验证消息导入原型，真实联调待验","kind":"text","material":"","state":"","time":"2026-12-22 00:07:00","reply":null},{"id":8,"name":"小林","body":"访谈已完成，需补充临时交接流程","kind":"text","material":"","state":"","time":"2026-12-22 00:08:00","reply":null},{"id":9,"name":"小林","body":"已发出资料库邀请，访问权限待核","kind":"text","material":"","state":"","time":"2026-12-22 00:09:00","reply":null},{"id":10,"name":"小禾","body":"我已提交报名表，请同伴核对使用授权","kind":"file","material":"","state":"已归档","time":"2026-12-23 00:10:00","reply":null},{"id":11,"name":"小林","body":"已分享信息归纳与存储方案，实施待核","kind":"text","material":"","state":"","time":"2026-12-23 00:11:00","reply":null},{"id":12,"name":"小林","body":"已分享首页原型，浏览顺序待讨论","kind":"text","material":"","state":"","time":"2026-12-23 00:12:00","reply":null},{"id":13,"name":"小林","body":"已列出演示大纲，开场先展示交接问题","kind":"text","material":"","state":"","time":"2026-12-23 00:13:00","reply":null},{"id":14,"name":"小林","body":"报名表只可用于内部演示，公开授权待核","kind":"text","material":"","state":"","time":"2026-12-24 00:14:00","reply":null},{"id":15,"name":"小林","body":"拟请小禾细化场景并同步交接信息，分工待核","kind":"text","material":"","state":"","time":"2026-12-24 00:15:00","reply":null},{"id":16,"name":"小禾","body":"我已发出产品定位讨论稿，等待大家反馈","kind":"text","material":"","state":"","time":"2026-12-24 00:16:00","reply":null},{"id":17,"name":"小林","body":"已复现断网场景，恢复后的数据待核对","kind":"text","material":"","state":"","time":"2026-12-24 00:17:00","reply":null},{"id":18,"name":"小林","body":"已整理产品故事笔记，演示时长待核","kind":"text","material":"","state":"","time":"2026-12-24 00:18:00","reply":null},{"id":19,"name":"小禾","body":"我负责冲突检测，正在细化人工裁决交互","kind":"text","material":"","state":"","time":"2026-12-25 00:19:00","reply":null},{"id":20,"name":"小林","body":"拟请小禾继续修改界面并核对效果，分工待核","kind":"text","material":"","state":"","time":"2026-12-25 00:20:00","reply":null},{"id":21,"name":"小林","body":"拟请小禾同步参考截图和分层原型，职责待核","kind":"text","material":"","state":"","time":"2026-12-25 00:21:00","reply":null},{"id":22,"name":"小林","body":"已确定内部演示顺序，需等待联调报告才能录屏","kind":"text","material":"","state":"","time":"2026-12-25 00:22:00","reply":null},{"id":23,"name":"小林","body":"已开放纪要目录，原始文件权限待核","kind":"text","material":"","state":"","time":"2026-12-25 00:23:00","reply":null},{"id":24,"name":"小林","body":"已提交离线原型，云端纠错同步待评估","kind":"text","material":"","state":"","time":"2026-12-26 00:24:00","reply":null},{"id":25,"name":"小林","body":"拟请小禾完善误判任务的同步方案，职责待核","kind":"text","material":"","state":"","time":"2026-12-26 00:25:00","reply":null},{"id":26,"name":"小林","body":"已预约研修室，答辩讨论时段待核","kind":"text","material":"","state":"","time":"2026-12-26 00:26:00","reply":null},{"id":27,"name":"小林","body":"已提交联调报告，演示录屏需要此报告","kind":"text","material":"","state":"","time":"2026-12-26 00:27:00","reply":null},{"id":28,"name":"小林","body":"离线重试结果已记录，异常提示待复查","kind":"text","material":"","state":"","time":"2026-12-27 00:28:00","reply":null},{"id":29,"name":"小林","body":"答辩页仍在修改，收尾范围待核","kind":"text","material":"","state":"","time":"2026-12-27 00:29:00","reply":null},{"id":30,"name":"小林","body":"已分享演示提纲，建议先讲用户痛点","kind":"text","material":"","state":"","time":"2026-12-27 00:30:00","reply":null},{"id":31,"name":"小林","body":"内置助手已可见，功能与联调验收待核","kind":"text","material":"","state":"","time":"2026-12-27 00:31:00","reply":null},{"id":32,"name":"小林","body":"会议纪要已归档，协作目录待复查","kind":"text","material":"","state":"","time":"2026-12-27 00:32:00","reply":null}],"reviews":{"6":{"task":14,"ver":2,"action_ver":1,"events":[{"id":25,"fact":"拟请小禾完善误判任务的同步方案，职责待核","refs":[25]}],"messages":[{"id":25,"name":"小林","time":"2026-12-26 00:25:00","kind":"text","text":"拟请小禾完善误判任务的同步方案，职责待核"}]},"5":{"task":13,"ver":2,"action_ver":1,"events":[{"id":21,"fact":"拟请小禾同步参考截图和分层原型，职责待核","refs":[21]}],"messages":[{"id":21,"name":"小林","time":"2026-12-25 00:21:00","kind":"text","text":"拟请小禾同步参考截图和分层原型，职责待核"}]},"4":{"task":7,"ver":3,"action_ver":1,"events":[{"id":20,"fact":"拟请小禾继续修改界面并核对效果，分工待核","refs":[20]}],"messages":[{"id":20,"name":"小林","time":"2026-12-25 00:20:00","kind":"text","text":"拟请小禾继续修改界面并核对效果，分工待核"}]},"3":{"task":9,"ver":2,"action_ver":1,"events":[{"id":15,"fact":"拟请小禾细化场景并同步交接信息，分工待核","refs":[15]}],"messages":[{"id":15,"name":"小林","time":"2026-12-24 00:15:00","kind":"text","text":"拟请小禾细化场景并同步交接信息，分工待核"}]}},"boards":{"4":{"project":"AI 校园黑客松","revision":"fa1065943931876295a88af0","as_of":"2026-12-27","dates":["2026-12-24","2026-12-25","2026-12-26","2026-12-27"],"historical":false,"coverage":"2026-12-21","gaps":[],"summary":{"full":"项目协作 · 会议纪要已归档，协作目录待复查。参赛产品开发 · 内置助手已可见，功能与联调验收待核。","brief":"项目协作 · 会议纪要已归档，协作目录待复查。","reasons":[{"text":"项目协作 · 会议纪要已归档，协作目录待复查","node":"76beb1f793826730029fb614","date":"2026-12-27","risk":false},{"text":"参赛产品开发 · 内置助手已可见，功能与联调验收待核","node":"149ca9f31ff2667efe2c7aa7","date":"2026-12-27","risk":false},{"text":"赛事交付 · 已分享演示提纲，建议先讲用户痛点","node":"97606c983067fb5df27aebeb","date":"2026-12-27","risk":false},{"text":"赛事交付 · 答辩页仍在修改，收尾范围待核","node":"96694487905b1945fca9cc36","date":"2026-12-27","risk":false},{"text":"联调验证 · 离线重试结果已记录，异常提示待复查","node":"90f31cd61f9690be6a97806b","date":"2026-12-27","risk":false},{"text":"联调验证 · 已提交联调报告，演示录屏需要此报告","node":"b69180d9f1f1581352aae4b3","date":"2026-12-26","risk":false},{"text":"参赛产品开发 · 已提交离线原型，云端纠错同步待评估","node":"f9fb1e2162eba4b92aa4a9d1","date":"2026-12-26","risk":false},{"text":"参赛准备 · 已预约研修室，答辩讨论时段待核","node":"e4d72c329ceb7d51e9cd4104","date":"2026-12-26","risk":false},{"text":"项目协作 · 已开放纪要目录，原始文件权限待核","node":"8230474e02ec7c944c90c0ca","date":"2026-12-25","risk":false},{"text":"赛事交付 · 已确定内部演示顺序，需等待联调报告才能录屏","node":"e291322ac9821e25c9624d38","date":"2026-12-25","risk":false},{"text":"参赛产品开发 · 自报我负责冲突检测，正在细化人工裁决交互","node":"95a03dbbf6a8d04ebe59c394","date":"2026-12-25","risk":false},{"text":"产品规划 · 我已发出产品定位讨论稿，等待大家反馈","node":"f66058eb949ce5a59966c309","date":"2026-12-24","risk":false},{"text":"赛事交付 · 已整理产品故事笔记，演示时长待核","node":"c1ad46c47d534015b1cd3782","date":"2026-12-24","risk":false},{"text":"联调验证 · 已复现断网场景，恢复后的数据待核对","node":"7737f84527da8783663de365","date":"2026-12-24","risk":false},{"text":"黑客松报名 · 报名表只可用于内部演示，公开授权待核","node":"803ec883dba93f2229b2d13b","date":"2026-12-24","risk":false},{"text":"黑客松报名 · 我已提交报名表，请同伴核对使用授权","node":"de4cb87d57825cc5f31d8c02","date":"2026-12-23","risk":false},{"text":"赛事交付 · 已列出演示大纲，开场先展示交接问题","node":"3584b9f6d68a09691bc194c9","date":"2026-12-23","risk":false},{"text":"产品规划 · 已分享首页原型，浏览顺序待讨论","node":"2604af3ce3e24ee2af0adf29","date":"2026-12-23","risk":false},{"text":"参赛产品开发 · 已分享信息归纳与存储方案，实施待核","node":"0492f9b07e65af4430224afc","date":"2026-12-23","risk":false},{"text":"项目协作 · 已发出资料库邀请，访问权限待核","node":"454d3ee1c876c554d4aa7d96","date":"2026-12-22","risk":false},{"text":"产品规划 · 访谈已完成，需补充临时交接流程","node":"f06455415b8140b3370992ce","date":"2026-12-22","risk":false},{"text":"参赛产品开发 · 已验证消息导入原型，真实联调待验","node":"aa0f863dc35fff6376c5403d","date":"2026-12-22","risk":false},{"text":"赛题研究 · 已整理双赛道适配方案，兼容性待核","node":"ecbd3f61bfd2cb9299e02e19","date":"2026-12-22","risk":false},{"text":"黑客松报名 · 我来做报名表，今天先核对参赛名单","node":"ff98416a1b099b745a76a02e","date":"2026-12-22","risk":false},{"text":"项目协作 · 已收集资料库协作账号，邀请待核","node":"5d183ca3c1eb4ad12656d97b","date":"2026-12-21","risk":false},{"text":"产品规划 · 初步选定跨团队交接场景，待访谈核实","node":"c765c86ff78cb4ddfbb4e9bc","date":"2026-12-21","risk":false},{"text":"参赛准备 · 已登记参赛设备，投屏效果待测","node":"bfe0a470743b85097677e226","date":"2026-12-21","risk":false},{"text":"黑客松报名 · 建议我整理报名表，先确认参赛名单","node":"e13eb4784afc447bf9f74b4e","date":"2026-12-21","risk":false}],"partial":false},"lines":[{"id":1,"name":"黑客松报名","status":"报名表只可用于内部演示，公开授权待核","nodes":[{"id":"803ec883dba93f2229b2d13b","date":"2026-12-24","phrase":"报名表只可用于内部演示，公开授权待核","short":"报名表只可用于内部演示，公开授权待核","risk":false,"topic":"8ad9407fab4a39bd4aee855c","facts":["85901822b8092c5660431479"]}],"tasks":[{"id":1,"title":"提交报名表"}]},{"id":2,"name":"参赛准备","status":"已预约研修室，答辩讨论时段待核","nodes":[{"id":"e4d72c329ceb7d51e9cd4104","date":"2026-12-26","phrase":"已预约研修室，答辩讨论时段待核","short":"已预约研修室，答辩讨论时段待核","risk":false,"topic":"ef2c76b7caa31738332cb1e5","facts":["906918aeab0ffbc3146f0a45"]}],"tasks":[{"id":2,"title":"核实场地和设备"}]},{"id":3,"name":"赛题研究","status":"已整理双赛道适配方案，兼容性待核","nodes":[],"tasks":[{"id":5,"title":"核对双赛道要求"}]},{"id":4,"name":"参赛产品开发","status":"内置助手已可见，功能与联调验收待核","nodes":[{"id":"95a03dbbf6a8d04ebe59c394","date":"2026-12-25","phrase":"自报我负责冲突检测，正在细化人工裁决交互","short":"自报我负责冲突检测，正在细化人工裁决交互","risk":false,"topic":"7ad70ce78f36d03b3df6262b","facts":["06fd2743172d1c0445b8509f"]},{"id":"f9fb1e2162eba4b92aa4a9d1","date":"2026-12-26","phrase":"已提交离线原型，云端纠错同步待评估","short":"已提交离线原型，云端纠错同步待评估","risk":false,"topic":"ec6903f786b58ce97398c84e","facts":["f60218ecf5edf04c34f81da5"]},{"id":"a0d0d9e4c88ccedb45041489","date":"2026-12-26","phrase":"拟请我完善误判任务的同步方案，职责待核","short":"拟请我完善误判任务的同步方案，职责待核","risk":false,"topic":"11eec5753891d752dd9cd176","facts":["bdc13958ca3e898e66b16d07"]},{"id":"149ca9f31ff2667efe2c7aa7","date":"2026-12-27","phrase":"内置助手已可见，功能与联调验收待核","short":"内置助手已可见，功能与联调验收待核","risk":false,"topic":"abec945d2d8c2f15c8940b01","facts":["38ca513868b76636f435bb1a"]}],"tasks":[{"id":6,"title":"打通项目记忆流程"},{"id":12,"title":"实现冲突检测与人工裁决"},{"id":14,"title":"完善误判任务的云端同步方案"}]},{"id":5,"name":"产品规划","status":"已提交，待验收","nodes":[{"id":"15f524097430aac257d4e08c","date":"2026-12-24","phrase":"拟请我细化场景并同步交接信息，分工待核","short":"拟请我细化场景并同步交接信息，分工待核","risk":false,"topic":"19dc1757cd016106c797d55f","facts":["a928ea1a9a405922a791d7fc"]},{"id":"f66058eb949ce5a59966c309","date":"2026-12-24","phrase":"我已发出产品定位讨论稿，等待大家反馈","short":"我已发出产品定位讨论稿，等待大家反馈","risk":false,"topic":"3ee7a212525f952cfa423c21","facts":["edaec0e40de860da982d712b"]},{"id":"917240c0f49369e5360f47d7","date":"2026-12-25","phrase":"拟请我继续修改界面并核对效果，分工待核","short":"拟请我继续修改界面并核对效果，分工待核","risk":false,"topic":"0d75e5b776084355528016bd","facts":["40b41d1d702a05717ad650a2"]},{"id":"afcedb9cfa8f517f0b5cc0cb","date":"2026-12-25","phrase":"拟请我同步参考截图和分层原型，职责待核","short":"拟请我同步参考截图和分层原型，职责待核","risk":false,"topic":"ee2e222f18d0de141c66487d","facts":["6f36f77c54db42235b47f1c0"]}],"tasks":[{"id":3,"title":"明确参赛产品定位"},{"id":7,"title":"设计插件与网页产品形态"},{"id":9,"title":"细化产品服务与工作流程"},{"id":10,"title":"准备产品定位讨论稿"},{"id":13,"title":"调研任务管理界面设计"}]},{"id":6,"name":"赛事交付","status":"前置条件已满足","nodes":[{"id":"c1ad46c47d534015b1cd3782","date":"2026-12-24","phrase":"已整理产品故事笔记，演示时长待核","short":"已整理产品故事笔记，演示时长待核","risk":false,"topic":"631d71b7ac6369cb66f0945e","facts":["d8a4970a2ab27efad1c12024"]},{"id":"e291322ac9821e25c9624d38","date":"2026-12-25","phrase":"已确定内部演示顺序，需等待联调报告才能录屏","short":"已确定内部演示顺序，需等待联调报告才能录屏","risk":false,"topic":"026219e20f237cc9a6b286c1","facts":["f23553619d7c48c89ca48dc9"]},{"id":"96694487905b1945fca9cc36","date":"2026-12-27","phrase":"答辩页仍在修改，收尾范围待核","short":"答辩页仍在修改，收尾范围待核","risk":false,"topic":"6616a019ea88f72345740529","facts":["e22990abe9373d456d247eb0"]},{"id":"97606c983067fb5df27aebeb","date":"2026-12-27","phrase":"已分享演示提纲，建议先讲用户痛点","short":"已分享演示提纲，建议先讲用户痛点","risk":false,"topic":"e4744ece21dae9faf5f34d4c","facts":["936e98a90e680873d61ebc9f"]},{"id":"e780869ed47dcacb41d4d8a1","date":"2026-12-27","phrase":"联调报告已提交，录屏条件待核","short":"录屏条件待核","risk":false,"topic":"d5ffd65b603e5151a5008648","facts":["4e41505c5eba03690ad0bb9f"]}],"tasks":[{"id":8,"title":"准备演示文稿"}]},{"id":7,"name":"项目协作","status":"会议纪要已归档，协作目录待复查","nodes":[{"id":"8230474e02ec7c944c90c0ca","date":"2026-12-25","phrase":"已开放纪要目录，原始文件权限待核","short":"已开放纪要目录，原始文件权限待核","risk":false,"topic":"d5454b308caceb3f35b8bb13","facts":["4efccbc62827696c68760d4a"]},{"id":"76beb1f793826730029fb614","date":"2026-12-27","phrase":"会议纪要已归档，协作目录待复查","short":"会议纪要已归档，协作目录待复查","risk":false,"topic":"de33b79ce3c9d8d61b667f16","facts":["27f84f4c198a8e3e9055a402"]}],"tasks":[{"id":4,"title":"核对资料库访问权限"}]},{"id":8,"name":"联调验证","status":"离线重试结果已记录，异常提示待复查","nodes":[{"id":"7737f84527da8783663de365","date":"2026-12-24","phrase":"已复现断网场景，恢复后的数据待核对","short":"已复现断网场景，恢复后的数据待核对","risk":false,"topic":"05af49bbffada55c589f8703","facts":["46c7facce7643e8c0293fd13"]},{"id":"b69180d9f1f1581352aae4b3","date":"2026-12-26","phrase":"已提交联调报告，演示录屏需要此报告","short":"已提交联调报告，演示录屏需要此报告","risk":false,"topic":"8f913f650b864640c0e76dbc","facts":["4e41505c5eba03690ad0bb9f"]},{"id":"90f31cd61f9690be6a97806b","date":"2026-12-27","phrase":"离线重试结果已记录，异常提示待复查","short":"离线重试结果已记录，异常提示待复查","risk":false,"topic":"aeb3b73bbcd1bd044151f737","facts":["354cee46f595ada49bbca903"]}],"tasks":[{"id":11,"title":"核对演示环境"}]}],"detail":null,"proposals":[],"can_manage":false,"nodes":{"0492f9b07e65af4430224afc":{"date":"2026-12-23","changes":[{"text":"已分享信息归纳与存储方案，实施待核","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-23T00:11:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":11,"text":"已分享信息归纳与存储方案，实施待核","decision":"已记录","correction":null,"sources":[{"id":11,"time":"2026-12-23T00:11:00","text":"已分享信息归纳与存储方案，实施待核","material":"","state":""}]}],"proof":[]}]},"149ca9f31ff2667efe2c7aa7":{"date":"2026-12-27","changes":[{"text":"内置助手已可见，功能与联调验收待核","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-27T00:31:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":31,"text":"内置助手已可见，功能与联调验收待核","decision":"已记录","correction":null,"sources":[{"id":31,"time":"2026-12-27T00:31:00","text":"内置助手已可见，功能与联调验收待核","material":"","state":""}]}],"proof":[]}]},"15f524097430aac257d4e08c":{"date":"2026-12-24","changes":[{"text":"拟请我细化场景并同步交接信息，分工待核","task":9,"title":"细化产品服务与工作流程","happened":"","known":"2026-12-24T00:15:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":15,"text":"拟请小禾细化场景并同步交接信息，分工待核","decision":"待确认","correction":null,"sources":[{"id":15,"time":"2026-12-24T00:15:00","text":"拟请小禾细化场景并同步交接信息，分工待核","material":"","state":""}]}],"proof":[]}]},"2604af3ce3e24ee2af0adf29":{"date":"2026-12-23","changes":[{"text":"已分享首页原型，浏览顺序待讨论","task":7,"title":"设计插件与网页产品形态","happened":"","known":"2026-12-23T00:12:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":12,"text":"已分享首页原型，浏览顺序待讨论","decision":"已记录","correction":null,"sources":[{"id":12,"time":"2026-12-23T00:12:00","text":"已分享首页原型，浏览顺序待讨论","material":"","state":""}]}],"proof":[]}]},"3584b9f6d68a09691bc194c9":{"date":"2026-12-23","changes":[{"text":"已列出演示大纲，开场先展示交接问题","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-23T00:13:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":13,"text":"已列出演示大纲，开场先展示交接问题","decision":"已记录","correction":null,"sources":[{"id":13,"time":"2026-12-23T00:13:00","text":"已列出演示大纲，开场先展示交接问题","material":"","state":""}]}],"proof":[]}]},"454d3ee1c876c554d4aa7d96":{"date":"2026-12-22","changes":[{"text":"已发出资料库邀请，访问权限待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-22T00:09:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":9,"text":"已发出资料库邀请，访问权限待核","decision":"已记录","correction":null,"sources":[{"id":9,"time":"2026-12-22T00:09:00","text":"已发出资料库邀请，访问权限待核","material":"","state":""}]}],"proof":[]}]},"5d183ca3c1eb4ad12656d97b":{"date":"2026-12-21","changes":[{"text":"已收集资料库协作账号，邀请待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-21T00:04:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":4,"text":"已收集资料库协作账号，邀请待核","decision":"已记录","correction":null,"sources":[{"id":4,"time":"2026-12-21T00:04:00","text":"已收集资料库协作账号，邀请待核","material":"","state":""}]}],"proof":[]}]},"76beb1f793826730029fb614":{"date":"2026-12-27","changes":[{"text":"会议纪要已归档，协作目录待复查","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-27T00:32:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":32,"text":"会议纪要已归档，协作目录待复查","decision":"已记录","correction":null,"sources":[{"id":32,"time":"2026-12-27T00:32:00","text":"会议纪要已归档，协作目录待复查","material":"","state":""}]}],"proof":[]}]},"7737f84527da8783663de365":{"date":"2026-12-24","changes":[{"text":"已复现断网场景，恢复后的数据待核对","task":11,"title":"核对演示环境","happened":"","known":"2026-12-24T00:17:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":17,"text":"已复现断网场景，恢复后的数据待核对","decision":"已记录","correction":null,"sources":[{"id":17,"time":"2026-12-24T00:17:00","text":"已复现断网场景，恢复后的数据待核对","material":"","state":""}]}],"proof":[]}]},"803ec883dba93f2229b2d13b":{"date":"2026-12-24","changes":[{"text":"报名表只可用于内部演示，公开授权待核","task":1,"title":"提交报名表","happened":"","known":"2026-12-24T00:14:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":14,"text":"报名表只可用于内部演示，公开授权待核","decision":"已记录","correction":null,"sources":[{"id":14,"time":"2026-12-24T00:14:00","text":"报名表只可用于内部演示，公开授权待核","material":"","state":""}]}],"proof":[]}]},"8230474e02ec7c944c90c0ca":{"date":"2026-12-25","changes":[{"text":"已开放纪要目录，原始文件权限待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-25T00:23:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":23,"text":"已开放纪要目录，原始文件权限待核","decision":"已记录","correction":null,"sources":[{"id":23,"time":"2026-12-25T00:23:00","text":"已开放纪要目录，原始文件权限待核","material":"","state":""}]}],"proof":[]}]},"90f31cd61f9690be6a97806b":{"date":"2026-12-27","changes":[{"text":"离线重试结果已记录，异常提示待复查","task":11,"title":"核对演示环境","happened":"","known":"2026-12-27T00:28:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":28,"text":"离线重试结果已记录，异常提示待复查","decision":"已记录","correction":null,"sources":[{"id":28,"time":"2026-12-27T00:28:00","text":"离线重试结果已记录，异常提示待复查","material":"","state":""}]}],"proof":[]}]},"917240c0f49369e5360f47d7":{"date":"2026-12-25","changes":[{"text":"拟请我继续修改界面并核对效果，分工待核","task":7,"title":"设计插件与网页产品形态","happened":"","known":"2026-12-25T00:20:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":20,"text":"拟请小禾继续修改界面并核对效果，分工待核","decision":"待确认","correction":null,"sources":[{"id":20,"time":"2026-12-25T00:20:00","text":"拟请小禾继续修改界面并核对效果，分工待核","material":"","state":""}]}],"proof":[]}]},"95a03dbbf6a8d04ebe59c394":{"date":"2026-12-25","changes":[{"text":"我负责冲突检测，正在细化人工裁决交互","task":12,"title":"实现冲突检测与人工裁决","happened":"","known":"2026-12-25T00:19:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":19,"text":"我负责冲突检测，正在细化人工裁决交互","decision":"已记录","correction":null,"sources":[{"id":19,"time":"2026-12-25T00:19:00","text":"我负责冲突检测，正在细化人工裁决交互","material":"","state":""}]}],"proof":[]}]},"96694487905b1945fca9cc36":{"date":"2026-12-27","changes":[{"text":"答辩页仍在修改，收尾范围待核","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-27T00:29:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":29,"text":"答辩页仍在修改，收尾范围待核","decision":"已记录","correction":null,"sources":[{"id":29,"time":"2026-12-27T00:29:00","text":"答辩页仍在修改，收尾范围待核","material":"","state":""}]}],"proof":[]}]},"97606c983067fb5df27aebeb":{"date":"2026-12-27","changes":[{"text":"已分享演示提纲，建议先讲用户痛点","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-27T00:30:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":30,"text":"已分享演示提纲，建议先讲用户痛点","decision":"已记录","correction":null,"sources":[{"id":30,"time":"2026-12-27T00:30:00","text":"已分享演示提纲，建议先讲用户痛点","material":"","state":""}]}],"proof":[]}]},"a0d0d9e4c88ccedb45041489":{"date":"2026-12-26","changes":[{"text":"拟请我完善误判任务的同步方案，职责待核","task":14,"title":"完善误判任务的云端同步方案","happened":"","known":"2026-12-26T00:25:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":25,"text":"拟请小禾完善误判任务的同步方案，职责待核","decision":"待确认","correction":null,"sources":[{"id":25,"time":"2026-12-26T00:25:00","text":"拟请小禾完善误判任务的同步方案，职责待核","material":"","state":""}]}],"proof":[]}]},"aa0f863dc35fff6376c5403d":{"date":"2026-12-22","changes":[{"text":"已验证消息导入原型，真实联调待验","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-22T00:07:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":7,"text":"已验证消息导入原型，真实联调待验","decision":"已记录","correction":null,"sources":[{"id":7,"time":"2026-12-22T00:07:00","text":"已验证消息导入原型，真实联调待验","material":"","state":""}]}],"proof":[]}]},"afcedb9cfa8f517f0b5cc0cb":{"date":"2026-12-25","changes":[{"text":"拟请我同步参考截图和分层原型，职责待核","task":13,"title":"调研任务管理界面设计","happened":"","known":"2026-12-25T00:21:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":21,"text":"拟请小禾同步参考截图和分层原型，职责待核","decision":"待确认","correction":null,"sources":[{"id":21,"time":"2026-12-25T00:21:00","text":"拟请小禾同步参考截图和分层原型，职责待核","material":"","state":""}]}],"proof":[]}]},"b69180d9f1f1581352aae4b3":{"date":"2026-12-26","changes":[{"text":"已提交联调报告，演示录屏需要此报告","task":11,"title":"核对演示环境","happened":"","known":"2026-12-26T00:27:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}],"proof":[]}]},"bfe0a470743b85097677e226":{"date":"2026-12-21","changes":[{"text":"已登记参赛设备，投屏效果待测","task":2,"title":"核实场地和设备","happened":"","known":"2026-12-21T00:02:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":2,"text":"已登记参赛设备，投屏效果待测","decision":"已记录","correction":null,"sources":[{"id":2,"time":"2026-12-21T00:02:00","text":"已登记参赛设备，投屏效果待测","material":"","state":""}]}],"proof":[]}]},"c1ad46c47d534015b1cd3782":{"date":"2026-12-24","changes":[{"text":"已整理产品故事笔记，演示时长待核","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-24T00:18:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":18,"text":"已整理产品故事笔记，演示时长待核","decision":"已记录","correction":null,"sources":[{"id":18,"time":"2026-12-24T00:18:00","text":"已整理产品故事笔记，演示时长待核","material":"","state":""}]}],"proof":[]}]},"c765c86ff78cb4ddfbb4e9bc":{"date":"2026-12-21","changes":[{"text":"初步选定跨团队交接场景，待访谈核实","task":3,"title":"明确参赛产品定位","happened":"","known":"2026-12-21T00:03:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":3,"text":"初步选定跨团队交接场景，待访谈核实","decision":"已记录","correction":null,"sources":[{"id":3,"time":"2026-12-21T00:03:00","text":"初步选定跨团队交接场景，待访谈核实","material":"","state":""}]}],"proof":[]}]},"de4cb87d57825cc5f31d8c02":{"date":"2026-12-23","changes":[{"text":"我已提交报名表，请同伴核对使用授权","task":1,"title":"提交报名表","happened":"","known":"2026-12-23T00:10:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":10,"text":"我已提交报名表，请同伴核对使用授权","decision":"已记录","correction":null,"sources":[{"id":10,"time":"2026-12-23T00:10:00","text":"我已提交报名表，请同伴核对使用授权","material":"","state":"已归档"}]}],"proof":[]}]},"e13eb4784afc447bf9f74b4e":{"date":"2026-12-21","changes":[{"text":"建议小禾整理报名表，先确认参赛名单","task":1,"title":"提交报名表","happened":"","known":"2026-12-21T00:01:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":1,"text":"建议小禾整理报名表，先确认参赛名单","decision":"已记录","correction":null,"sources":[{"id":1,"time":"2026-12-21T00:01:00","text":"建议小禾整理报名表，先确认参赛名单","material":"","state":""}]}],"proof":[]}]},"e291322ac9821e25c9624d38":{"date":"2026-12-25","changes":[{"text":"已确定内部演示顺序，需等待联调报告才能录屏","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-25T00:22:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":22,"text":"已确定内部演示顺序，需等待联调报告才能录屏","decision":"已记录","correction":null,"sources":[{"id":22,"time":"2026-12-25T00:22:00","text":"已确定内部演示顺序，需等待联调报告才能录屏","material":"","state":""}]}],"proof":[]}]},"e4d72c329ceb7d51e9cd4104":{"date":"2026-12-26","changes":[{"text":"已预约研修室，答辩讨论时段待核","task":2,"title":"核实场地和设备","happened":"","known":"2026-12-26T00:26:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":26,"text":"已预约研修室，答辩讨论时段待核","decision":"已记录","correction":null,"sources":[{"id":26,"time":"2026-12-26T00:26:00","text":"已预约研修室，答辩讨论时段待核","material":"","state":""}]}],"proof":[]}]},"e780869ed47dcacb41d4d8a1":{"date":"2026-12-27","changes":[{"text":"已提交联调报告，演示录屏需要此报告","task":11,"title":"核对演示环境","happened":"","known":"2026-12-26T00:27:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"录屏需要联调报告","version":"","events":[{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}],"proof":[{"event":22,"text":"已确定内部演示顺序，需等待联调报告才能录屏","decision":"已记录","correction":null,"sources":[{"id":22,"time":"2026-12-25T00:22:00","text":"已确定内部演示顺序，需等待联调报告才能录屏","material":"","state":""}]},{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}]}]},"ecbd3f61bfd2cb9299e02e19":{"date":"2026-12-22","changes":[{"text":"已整理双赛道适配方案，兼容性待核","task":5,"title":"核对双赛道要求","happened":"","known":"2026-12-22T00:06:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":6,"text":"已整理双赛道适配方案，兼容性待核","decision":"已记录","correction":null,"sources":[{"id":6,"time":"2026-12-22T00:06:00","text":"已整理双赛道适配方案，兼容性待核","material":"","state":""}]}],"proof":[]}]},"f06455415b8140b3370992ce":{"date":"2026-12-22","changes":[{"text":"访谈已完成，需补充临时交接流程","task":3,"title":"明确参赛产品定位","happened":"","known":"2026-12-22T00:08:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":8,"text":"访谈已完成，需补充临时交接流程","decision":"已记录","correction":null,"sources":[{"id":8,"time":"2026-12-22T00:08:00","text":"访谈已完成，需补充临时交接流程","material":"","state":""}]}],"proof":[]}]},"f66058eb949ce5a59966c309":{"date":"2026-12-24","changes":[{"text":"我已发出产品定位讨论稿，等待大家反馈","task":10,"title":"准备产品定位讨论稿","happened":"","known":"2026-12-24T00:16:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":16,"text":"我已发出产品定位讨论稿，等待大家反馈","decision":"已记录","correction":null,"sources":[{"id":16,"time":"2026-12-24T00:16:00","text":"我已发出产品定位讨论稿，等待大家反馈","material":"","state":""}]}],"proof":[]}]},"f9fb1e2162eba4b92aa4a9d1":{"date":"2026-12-26","changes":[{"text":"已提交离线原型，云端纠错同步待评估","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-26T00:24:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":24,"text":"已提交离线原型，云端纠错同步待评估","decision":"已记录","correction":null,"sources":[{"id":24,"time":"2026-12-26T00:24:00","text":"已提交离线原型，云端纠错同步待评估","material":"","state":""}]}],"proof":[]}]},"ff98416a1b099b745a76a02e":{"date":"2026-12-22","changes":[{"text":"我来做报名表，今天先核对参赛名单","task":1,"title":"提交报名表","happened":"","known":"2026-12-22T00:05:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":5,"text":"我来做报名表，今天先核对参赛名单","decision":"已记录","correction":null,"sources":[{"id":5,"time":"2026-12-22T00:05:00","text":"我来做报名表，今天先核对参赛名单","material":"","state":""}]}],"proof":[]}]}}},"7":{"project":"AI 校园黑客松","revision":"8fc92b60f130f1c31b375420","as_of":"2026-12-27","dates":["2026-12-21","2026-12-22","2026-12-23","2026-12-24","2026-12-25","2026-12-26","2026-12-27"],"historical":false,"coverage":"2026-12-21","gaps":[],"summary":{"full":"项目协作 · 会议纪要已归档，协作目录待复查。参赛产品开发 · 内置助手已可见，功能与联调验收待核。","brief":"项目协作 · 会议纪要已归档，协作目录待复查。","reasons":[{"text":"项目协作 · 会议纪要已归档，协作目录待复查","node":"76beb1f793826730029fb614","date":"2026-12-27","risk":false},{"text":"参赛产品开发 · 内置助手已可见，功能与联调验收待核","node":"149ca9f31ff2667efe2c7aa7","date":"2026-12-27","risk":false},{"text":"赛事交付 · 已分享演示提纲，建议先讲用户痛点","node":"97606c983067fb5df27aebeb","date":"2026-12-27","risk":false},{"text":"赛事交付 · 答辩页仍在修改，收尾范围待核","node":"96694487905b1945fca9cc36","date":"2026-12-27","risk":false},{"text":"联调验证 · 离线重试结果已记录，异常提示待复查","node":"90f31cd61f9690be6a97806b","date":"2026-12-27","risk":false},{"text":"联调验证 · 已提交联调报告，演示录屏需要此报告","node":"b69180d9f1f1581352aae4b3","date":"2026-12-26","risk":false},{"text":"参赛产品开发 · 已提交离线原型，云端纠错同步待评估","node":"f9fb1e2162eba4b92aa4a9d1","date":"2026-12-26","risk":false},{"text":"参赛准备 · 已预约研修室，答辩讨论时段待核","node":"e4d72c329ceb7d51e9cd4104","date":"2026-12-26","risk":false},{"text":"项目协作 · 已开放纪要目录，原始文件权限待核","node":"8230474e02ec7c944c90c0ca","date":"2026-12-25","risk":false},{"text":"赛事交付 · 已确定内部演示顺序，需等待联调报告才能录屏","node":"e291322ac9821e25c9624d38","date":"2026-12-25","risk":false},{"text":"参赛产品开发 · 自报我负责冲突检测，正在细化人工裁决交互","node":"95a03dbbf6a8d04ebe59c394","date":"2026-12-25","risk":false},{"text":"产品规划 · 我已发出产品定位讨论稿，等待大家反馈","node":"f66058eb949ce5a59966c309","date":"2026-12-24","risk":false},{"text":"赛事交付 · 已整理产品故事笔记，演示时长待核","node":"c1ad46c47d534015b1cd3782","date":"2026-12-24","risk":false},{"text":"联调验证 · 已复现断网场景，恢复后的数据待核对","node":"7737f84527da8783663de365","date":"2026-12-24","risk":false},{"text":"黑客松报名 · 报名表只可用于内部演示，公开授权待核","node":"803ec883dba93f2229b2d13b","date":"2026-12-24","risk":false},{"text":"黑客松报名 · 我已提交报名表，请同伴核对使用授权","node":"de4cb87d57825cc5f31d8c02","date":"2026-12-23","risk":false},{"text":"赛事交付 · 已列出演示大纲，开场先展示交接问题","node":"3584b9f6d68a09691bc194c9","date":"2026-12-23","risk":false},{"text":"产品规划 · 已分享首页原型，浏览顺序待讨论","node":"2604af3ce3e24ee2af0adf29","date":"2026-12-23","risk":false},{"text":"参赛产品开发 · 已分享信息归纳与存储方案，实施待核","node":"0492f9b07e65af4430224afc","date":"2026-12-23","risk":false},{"text":"项目协作 · 已发出资料库邀请，访问权限待核","node":"454d3ee1c876c554d4aa7d96","date":"2026-12-22","risk":false},{"text":"产品规划 · 访谈已完成，需补充临时交接流程","node":"f06455415b8140b3370992ce","date":"2026-12-22","risk":false},{"text":"参赛产品开发 · 已验证消息导入原型，真实联调待验","node":"aa0f863dc35fff6376c5403d","date":"2026-12-22","risk":false},{"text":"赛题研究 · 已整理双赛道适配方案，兼容性待核","node":"ecbd3f61bfd2cb9299e02e19","date":"2026-12-22","risk":false},{"text":"黑客松报名 · 我来做报名表，今天先核对参赛名单","node":"ff98416a1b099b745a76a02e","date":"2026-12-22","risk":false},{"text":"项目协作 · 已收集资料库协作账号，邀请待核","node":"5d183ca3c1eb4ad12656d97b","date":"2026-12-21","risk":false},{"text":"产品规划 · 初步选定跨团队交接场景，待访谈核实","node":"c765c86ff78cb4ddfbb4e9bc","date":"2026-12-21","risk":false},{"text":"参赛准备 · 已登记参赛设备，投屏效果待测","node":"bfe0a470743b85097677e226","date":"2026-12-21","risk":false},{"text":"黑客松报名 · 建议我整理报名表，先确认参赛名单","node":"e13eb4784afc447bf9f74b4e","date":"2026-12-21","risk":false}],"partial":false},"lines":[{"id":1,"name":"黑客松报名","status":"报名表只可用于内部演示，公开授权待核","nodes":[{"id":"e13eb4784afc447bf9f74b4e","date":"2026-12-21","phrase":"建议我整理报名表，先确认参赛名单","short":"建议我整理报名表，先确认参赛名单","risk":false,"topic":"faa8d2028d8e870baa95fa7d","facts":["ff4421a9254682a525b1e70f"]},{"id":"ff98416a1b099b745a76a02e","date":"2026-12-22","phrase":"我来做报名表，今天先核对参赛名单","short":"我来做报名表，今天先核对参赛名单","risk":false,"topic":"7fbf3048aade8945d8ed4a43","facts":["632db70472ed4f77dfeb950c"]},{"id":"de4cb87d57825cc5f31d8c02","date":"2026-12-23","phrase":"我已提交报名表，请同伴核对使用授权","short":"我已提交报名表，请同伴核对使用授权","risk":false,"topic":"c5fe811c76598c3f48a2acb7","facts":["1a20ede00bbd48166ef55354"]},{"id":"803ec883dba93f2229b2d13b","date":"2026-12-24","phrase":"报名表只可用于内部演示，公开授权待核","short":"报名表只可用于内部演示，公开授权待核","risk":false,"topic":"8ad9407fab4a39bd4aee855c","facts":["85901822b8092c5660431479"]}],"tasks":[{"id":1,"title":"提交报名表"}]},{"id":2,"name":"参赛准备","status":"已预约研修室，答辩讨论时段待核","nodes":[{"id":"bfe0a470743b85097677e226","date":"2026-12-21","phrase":"已登记参赛设备，投屏效果待测","short":"已登记参赛设备，投屏效果待测","risk":false,"topic":"a295d5ca29f685884640074d","facts":["d52f6efa0829fc1dfa35b838"]},{"id":"e4d72c329ceb7d51e9cd4104","date":"2026-12-26","phrase":"已预约研修室，答辩讨论时段待核","short":"已预约研修室，答辩讨论时段待核","risk":false,"topic":"ef2c76b7caa31738332cb1e5","facts":["906918aeab0ffbc3146f0a45"]}],"tasks":[{"id":2,"title":"核实场地和设备"}]},{"id":3,"name":"赛题研究","status":"已整理双赛道适配方案，兼容性待核","nodes":[{"id":"ecbd3f61bfd2cb9299e02e19","date":"2026-12-22","phrase":"已整理双赛道适配方案，兼容性待核","short":"已整理双赛道适配方案，兼容性待核","risk":false,"topic":"8297885463ed789418927479","facts":["1db54f81e9ca7566d14c18e5"]}],"tasks":[{"id":5,"title":"核对双赛道要求"}]},{"id":4,"name":"参赛产品开发","status":"内置助手已可见，功能与联调验收待核","nodes":[{"id":"aa0f863dc35fff6376c5403d","date":"2026-12-22","phrase":"已验证消息导入原型，真实联调待验","short":"已验证消息导入原型，真实联调待验","risk":false,"topic":"53f41e33ebaf50e0a602f5ee","facts":["45a7b85044aaed57a2095885"]},{"id":"0492f9b07e65af4430224afc","date":"2026-12-23","phrase":"已分享信息归纳与存储方案，实施待核","short":"已分享信息归纳与存储方案，实施待核","risk":false,"topic":"85f79c7aebba1867670db879","facts":["ab1820ff435392fb4d4601ab"]},{"id":"95a03dbbf6a8d04ebe59c394","date":"2026-12-25","phrase":"自报我负责冲突检测，正在细化人工裁决交互","short":"自报我负责冲突检测，正在细化人工裁决交互","risk":false,"topic":"7ad70ce78f36d03b3df6262b","facts":["06fd2743172d1c0445b8509f"]},{"id":"f9fb1e2162eba4b92aa4a9d1","date":"2026-12-26","phrase":"已提交离线原型，云端纠错同步待评估","short":"已提交离线原型，云端纠错同步待评估","risk":false,"topic":"ec6903f786b58ce97398c84e","facts":["f60218ecf5edf04c34f81da5"]},{"id":"a0d0d9e4c88ccedb45041489","date":"2026-12-26","phrase":"拟请我完善误判任务的同步方案，职责待核","short":"拟请我完善误判任务的同步方案，职责待核","risk":false,"topic":"11eec5753891d752dd9cd176","facts":["bdc13958ca3e898e66b16d07"]},{"id":"149ca9f31ff2667efe2c7aa7","date":"2026-12-27","phrase":"内置助手已可见，功能与联调验收待核","short":"内置助手已可见，功能与联调验收待核","risk":false,"topic":"abec945d2d8c2f15c8940b01","facts":["38ca513868b76636f435bb1a"]}],"tasks":[{"id":6,"title":"打通项目记忆流程"},{"id":12,"title":"实现冲突检测与人工裁决"},{"id":14,"title":"完善误判任务的云端同步方案"}]},{"id":5,"name":"产品规划","status":"已提交，待验收","nodes":[{"id":"c765c86ff78cb4ddfbb4e9bc","date":"2026-12-21","phrase":"初步选定跨团队交接场景，待访谈核实","short":"初步选定跨团队交接场景，待访谈核实","risk":false,"topic":"08080d65b3fbaff969d860f9","facts":["0b80df84b839a86291a3f2af"]},{"id":"f06455415b8140b3370992ce","date":"2026-12-22","phrase":"访谈已完成，需补充临时交接流程","short":"访谈已完成，需补充临时交接流程","risk":false,"topic":"adce9d355aa2cecb95edd48d","facts":["c8e5e889a0646263905de73d"]},{"id":"2604af3ce3e24ee2af0adf29","date":"2026-12-23","phrase":"已分享首页原型，浏览顺序待讨论","short":"已分享首页原型，浏览顺序待讨论","risk":false,"topic":"af1af1b85f23be7228f32ea1","facts":["c1174ecc1f9faddec5a051d5"]},{"id":"15f524097430aac257d4e08c","date":"2026-12-24","phrase":"拟请我细化场景并同步交接信息，分工待核","short":"拟请我细化场景并同步交接信息，分工待核","risk":false,"topic":"19dc1757cd016106c797d55f","facts":["a928ea1a9a405922a791d7fc"]},{"id":"f66058eb949ce5a59966c309","date":"2026-12-24","phrase":"我已发出产品定位讨论稿，等待大家反馈","short":"我已发出产品定位讨论稿，等待大家反馈","risk":false,"topic":"3ee7a212525f952cfa423c21","facts":["edaec0e40de860da982d712b"]},{"id":"917240c0f49369e5360f47d7","date":"2026-12-25","phrase":"拟请我继续修改界面并核对效果，分工待核","short":"拟请我继续修改界面并核对效果，分工待核","risk":false,"topic":"0d75e5b776084355528016bd","facts":["40b41d1d702a05717ad650a2"]},{"id":"afcedb9cfa8f517f0b5cc0cb","date":"2026-12-25","phrase":"拟请我同步参考截图和分层原型，职责待核","short":"拟请我同步参考截图和分层原型，职责待核","risk":false,"topic":"ee2e222f18d0de141c66487d","facts":["6f36f77c54db42235b47f1c0"]}],"tasks":[{"id":3,"title":"明确参赛产品定位"},{"id":7,"title":"设计插件与网页产品形态"},{"id":9,"title":"细化产品服务与工作流程"},{"id":10,"title":"准备产品定位讨论稿"},{"id":13,"title":"调研任务管理界面设计"}]},{"id":6,"name":"赛事交付","status":"前置条件已满足","nodes":[{"id":"3584b9f6d68a09691bc194c9","date":"2026-12-23","phrase":"已列出演示大纲，开场先展示交接问题","short":"已列出演示大纲，开场先展示交接问题","risk":false,"topic":"bfb5d042f9b7afc73740712a","facts":["94bdd8997435d968c7929852"]},{"id":"c1ad46c47d534015b1cd3782","date":"2026-12-24","phrase":"已整理产品故事笔记，演示时长待核","short":"已整理产品故事笔记，演示时长待核","risk":false,"topic":"631d71b7ac6369cb66f0945e","facts":["d8a4970a2ab27efad1c12024"]},{"id":"e291322ac9821e25c9624d38","date":"2026-12-25","phrase":"已确定内部演示顺序，需等待联调报告才能录屏","short":"已确定内部演示顺序，需等待联调报告才能录屏","risk":false,"topic":"026219e20f237cc9a6b286c1","facts":["f23553619d7c48c89ca48dc9"]},{"id":"96694487905b1945fca9cc36","date":"2026-12-27","phrase":"答辩页仍在修改，收尾范围待核","short":"答辩页仍在修改，收尾范围待核","risk":false,"topic":"6616a019ea88f72345740529","facts":["e22990abe9373d456d247eb0"]},{"id":"97606c983067fb5df27aebeb","date":"2026-12-27","phrase":"已分享演示提纲，建议先讲用户痛点","short":"已分享演示提纲，建议先讲用户痛点","risk":false,"topic":"e4744ece21dae9faf5f34d4c","facts":["936e98a90e680873d61ebc9f"]},{"id":"e780869ed47dcacb41d4d8a1","date":"2026-12-27","phrase":"联调报告已提交，录屏条件待核","short":"录屏条件待核","risk":false,"topic":"d5ffd65b603e5151a5008648","facts":["4e41505c5eba03690ad0bb9f"]}],"tasks":[{"id":8,"title":"准备演示文稿"}]},{"id":7,"name":"项目协作","status":"会议纪要已归档，协作目录待复查","nodes":[{"id":"5d183ca3c1eb4ad12656d97b","date":"2026-12-21","phrase":"已收集资料库协作账号，邀请待核","short":"已收集资料库协作账号，邀请待核","risk":false,"topic":"bc36240baa8dd633b9636521","facts":["555bf613da204f08df2edde7"]},{"id":"454d3ee1c876c554d4aa7d96","date":"2026-12-22","phrase":"已发出资料库邀请，访问权限待核","short":"已发出资料库邀请，访问权限待核","risk":false,"topic":"57f831b2fe369fd4cdfb32da","facts":["a84fa890eb68c203016647ce"]},{"id":"8230474e02ec7c944c90c0ca","date":"2026-12-25","phrase":"已开放纪要目录，原始文件权限待核","short":"已开放纪要目录，原始文件权限待核","risk":false,"topic":"d5454b308caceb3f35b8bb13","facts":["4efccbc62827696c68760d4a"]},{"id":"76beb1f793826730029fb614","date":"2026-12-27","phrase":"会议纪要已归档，协作目录待复查","short":"会议纪要已归档，协作目录待复查","risk":false,"topic":"de33b79ce3c9d8d61b667f16","facts":["27f84f4c198a8e3e9055a402"]}],"tasks":[{"id":4,"title":"核对资料库访问权限"}]},{"id":8,"name":"联调验证","status":"离线重试结果已记录，异常提示待复查","nodes":[{"id":"7737f84527da8783663de365","date":"2026-12-24","phrase":"已复现断网场景，恢复后的数据待核对","short":"已复现断网场景，恢复后的数据待核对","risk":false,"topic":"05af49bbffada55c589f8703","facts":["46c7facce7643e8c0293fd13"]},{"id":"b69180d9f1f1581352aae4b3","date":"2026-12-26","phrase":"已提交联调报告，演示录屏需要此报告","short":"已提交联调报告，演示录屏需要此报告","risk":false,"topic":"8f913f650b864640c0e76dbc","facts":["4e41505c5eba03690ad0bb9f"]},{"id":"90f31cd61f9690be6a97806b","date":"2026-12-27","phrase":"离线重试结果已记录，异常提示待复查","short":"离线重试结果已记录，异常提示待复查","risk":false,"topic":"aeb3b73bbcd1bd044151f737","facts":["354cee46f595ada49bbca903"]}],"tasks":[{"id":11,"title":"核对演示环境"}]}],"detail":null,"proposals":[],"can_manage":false,"nodes":{"0492f9b07e65af4430224afc":{"date":"2026-12-23","changes":[{"text":"已分享信息归纳与存储方案，实施待核","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-23T00:11:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":11,"text":"已分享信息归纳与存储方案，实施待核","decision":"已记录","correction":null,"sources":[{"id":11,"time":"2026-12-23T00:11:00","text":"已分享信息归纳与存储方案，实施待核","material":"","state":""}]}],"proof":[]}]},"149ca9f31ff2667efe2c7aa7":{"date":"2026-12-27","changes":[{"text":"内置助手已可见，功能与联调验收待核","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-27T00:31:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":31,"text":"内置助手已可见，功能与联调验收待核","decision":"已记录","correction":null,"sources":[{"id":31,"time":"2026-12-27T00:31:00","text":"内置助手已可见，功能与联调验收待核","material":"","state":""}]}],"proof":[]}]},"15f524097430aac257d4e08c":{"date":"2026-12-24","changes":[{"text":"拟请我细化场景并同步交接信息，分工待核","task":9,"title":"细化产品服务与工作流程","happened":"","known":"2026-12-24T00:15:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":15,"text":"拟请小禾细化场景并同步交接信息，分工待核","decision":"待确认","correction":null,"sources":[{"id":15,"time":"2026-12-24T00:15:00","text":"拟请小禾细化场景并同步交接信息，分工待核","material":"","state":""}]}],"proof":[]}]},"2604af3ce3e24ee2af0adf29":{"date":"2026-12-23","changes":[{"text":"已分享首页原型，浏览顺序待讨论","task":7,"title":"设计插件与网页产品形态","happened":"","known":"2026-12-23T00:12:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":12,"text":"已分享首页原型，浏览顺序待讨论","decision":"已记录","correction":null,"sources":[{"id":12,"time":"2026-12-23T00:12:00","text":"已分享首页原型，浏览顺序待讨论","material":"","state":""}]}],"proof":[]}]},"3584b9f6d68a09691bc194c9":{"date":"2026-12-23","changes":[{"text":"已列出演示大纲，开场先展示交接问题","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-23T00:13:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":13,"text":"已列出演示大纲，开场先展示交接问题","decision":"已记录","correction":null,"sources":[{"id":13,"time":"2026-12-23T00:13:00","text":"已列出演示大纲，开场先展示交接问题","material":"","state":""}]}],"proof":[]}]},"454d3ee1c876c554d4aa7d96":{"date":"2026-12-22","changes":[{"text":"已发出资料库邀请，访问权限待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-22T00:09:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":9,"text":"已发出资料库邀请，访问权限待核","decision":"已记录","correction":null,"sources":[{"id":9,"time":"2026-12-22T00:09:00","text":"已发出资料库邀请，访问权限待核","material":"","state":""}]}],"proof":[]}]},"5d183ca3c1eb4ad12656d97b":{"date":"2026-12-21","changes":[{"text":"已收集资料库协作账号，邀请待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-21T00:04:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":4,"text":"已收集资料库协作账号，邀请待核","decision":"已记录","correction":null,"sources":[{"id":4,"time":"2026-12-21T00:04:00","text":"已收集资料库协作账号，邀请待核","material":"","state":""}]}],"proof":[]}]},"76beb1f793826730029fb614":{"date":"2026-12-27","changes":[{"text":"会议纪要已归档，协作目录待复查","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-27T00:32:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":32,"text":"会议纪要已归档，协作目录待复查","decision":"已记录","correction":null,"sources":[{"id":32,"time":"2026-12-27T00:32:00","text":"会议纪要已归档，协作目录待复查","material":"","state":""}]}],"proof":[]}]},"7737f84527da8783663de365":{"date":"2026-12-24","changes":[{"text":"已复现断网场景，恢复后的数据待核对","task":11,"title":"核对演示环境","happened":"","known":"2026-12-24T00:17:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":17,"text":"已复现断网场景，恢复后的数据待核对","decision":"已记录","correction":null,"sources":[{"id":17,"time":"2026-12-24T00:17:00","text":"已复现断网场景，恢复后的数据待核对","material":"","state":""}]}],"proof":[]}]},"803ec883dba93f2229b2d13b":{"date":"2026-12-24","changes":[{"text":"报名表只可用于内部演示，公开授权待核","task":1,"title":"提交报名表","happened":"","known":"2026-12-24T00:14:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":14,"text":"报名表只可用于内部演示，公开授权待核","decision":"已记录","correction":null,"sources":[{"id":14,"time":"2026-12-24T00:14:00","text":"报名表只可用于内部演示，公开授权待核","material":"","state":""}]}],"proof":[]}]},"8230474e02ec7c944c90c0ca":{"date":"2026-12-25","changes":[{"text":"已开放纪要目录，原始文件权限待核","task":4,"title":"核对资料库访问权限","happened":"","known":"2026-12-25T00:23:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":23,"text":"已开放纪要目录，原始文件权限待核","decision":"已记录","correction":null,"sources":[{"id":23,"time":"2026-12-25T00:23:00","text":"已开放纪要目录，原始文件权限待核","material":"","state":""}]}],"proof":[]}]},"90f31cd61f9690be6a97806b":{"date":"2026-12-27","changes":[{"text":"离线重试结果已记录，异常提示待复查","task":11,"title":"核对演示环境","happened":"","known":"2026-12-27T00:28:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":28,"text":"离线重试结果已记录，异常提示待复查","decision":"已记录","correction":null,"sources":[{"id":28,"time":"2026-12-27T00:28:00","text":"离线重试结果已记录，异常提示待复查","material":"","state":""}]}],"proof":[]}]},"917240c0f49369e5360f47d7":{"date":"2026-12-25","changes":[{"text":"拟请我继续修改界面并核对效果，分工待核","task":7,"title":"设计插件与网页产品形态","happened":"","known":"2026-12-25T00:20:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":20,"text":"拟请小禾继续修改界面并核对效果，分工待核","decision":"待确认","correction":null,"sources":[{"id":20,"time":"2026-12-25T00:20:00","text":"拟请小禾继续修改界面并核对效果，分工待核","material":"","state":""}]}],"proof":[]}]},"95a03dbbf6a8d04ebe59c394":{"date":"2026-12-25","changes":[{"text":"我负责冲突检测，正在细化人工裁决交互","task":12,"title":"实现冲突检测与人工裁决","happened":"","known":"2026-12-25T00:19:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":19,"text":"我负责冲突检测，正在细化人工裁决交互","decision":"已记录","correction":null,"sources":[{"id":19,"time":"2026-12-25T00:19:00","text":"我负责冲突检测，正在细化人工裁决交互","material":"","state":""}]}],"proof":[]}]},"96694487905b1945fca9cc36":{"date":"2026-12-27","changes":[{"text":"答辩页仍在修改，收尾范围待核","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-27T00:29:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":29,"text":"答辩页仍在修改，收尾范围待核","decision":"已记录","correction":null,"sources":[{"id":29,"time":"2026-12-27T00:29:00","text":"答辩页仍在修改，收尾范围待核","material":"","state":""}]}],"proof":[]}]},"97606c983067fb5df27aebeb":{"date":"2026-12-27","changes":[{"text":"已分享演示提纲，建议先讲用户痛点","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-27T00:30:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":30,"text":"已分享演示提纲，建议先讲用户痛点","decision":"已记录","correction":null,"sources":[{"id":30,"time":"2026-12-27T00:30:00","text":"已分享演示提纲，建议先讲用户痛点","material":"","state":""}]}],"proof":[]}]},"a0d0d9e4c88ccedb45041489":{"date":"2026-12-26","changes":[{"text":"拟请我完善误判任务的同步方案，职责待核","task":14,"title":"完善误判任务的云端同步方案","happened":"","known":"2026-12-26T00:25:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":25,"text":"拟请小禾完善误判任务的同步方案，职责待核","decision":"待确认","correction":null,"sources":[{"id":25,"time":"2026-12-26T00:25:00","text":"拟请小禾完善误判任务的同步方案，职责待核","material":"","state":""}]}],"proof":[]}]},"aa0f863dc35fff6376c5403d":{"date":"2026-12-22","changes":[{"text":"已验证消息导入原型，真实联调待验","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-22T00:07:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":7,"text":"已验证消息导入原型，真实联调待验","decision":"已记录","correction":null,"sources":[{"id":7,"time":"2026-12-22T00:07:00","text":"已验证消息导入原型，真实联调待验","material":"","state":""}]}],"proof":[]}]},"afcedb9cfa8f517f0b5cc0cb":{"date":"2026-12-25","changes":[{"text":"拟请我同步参考截图和分层原型，职责待核","task":13,"title":"调研任务管理界面设计","happened":"","known":"2026-12-25T00:21:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":21,"text":"拟请小禾同步参考截图和分层原型，职责待核","decision":"待确认","correction":null,"sources":[{"id":21,"time":"2026-12-25T00:21:00","text":"拟请小禾同步参考截图和分层原型，职责待核","material":"","state":""}]}],"proof":[]}]},"b69180d9f1f1581352aae4b3":{"date":"2026-12-26","changes":[{"text":"已提交联调报告，演示录屏需要此报告","task":11,"title":"核对演示环境","happened":"","known":"2026-12-26T00:27:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}],"proof":[]}]},"bfe0a470743b85097677e226":{"date":"2026-12-21","changes":[{"text":"已登记参赛设备，投屏效果待测","task":2,"title":"核实场地和设备","happened":"","known":"2026-12-21T00:02:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":2,"text":"已登记参赛设备，投屏效果待测","decision":"已记录","correction":null,"sources":[{"id":2,"time":"2026-12-21T00:02:00","text":"已登记参赛设备，投屏效果待测","material":"","state":""}]}],"proof":[]}]},"c1ad46c47d534015b1cd3782":{"date":"2026-12-24","changes":[{"text":"已整理产品故事笔记，演示时长待核","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-24T00:18:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":18,"text":"已整理产品故事笔记，演示时长待核","decision":"已记录","correction":null,"sources":[{"id":18,"time":"2026-12-24T00:18:00","text":"已整理产品故事笔记，演示时长待核","material":"","state":""}]}],"proof":[]}]},"c765c86ff78cb4ddfbb4e9bc":{"date":"2026-12-21","changes":[{"text":"初步选定跨团队交接场景，待访谈核实","task":3,"title":"明确参赛产品定位","happened":"","known":"2026-12-21T00:03:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":3,"text":"初步选定跨团队交接场景，待访谈核实","decision":"已记录","correction":null,"sources":[{"id":3,"time":"2026-12-21T00:03:00","text":"初步选定跨团队交接场景，待访谈核实","material":"","state":""}]}],"proof":[]}]},"de4cb87d57825cc5f31d8c02":{"date":"2026-12-23","changes":[{"text":"我已提交报名表，请同伴核对使用授权","task":1,"title":"提交报名表","happened":"","known":"2026-12-23T00:10:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":10,"text":"我已提交报名表，请同伴核对使用授权","decision":"已记录","correction":null,"sources":[{"id":10,"time":"2026-12-23T00:10:00","text":"我已提交报名表，请同伴核对使用授权","material":"","state":"已归档"}]}],"proof":[]}]},"e13eb4784afc447bf9f74b4e":{"date":"2026-12-21","changes":[{"text":"建议小禾整理报名表，先确认参赛名单","task":1,"title":"提交报名表","happened":"","known":"2026-12-21T00:01:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":1,"text":"建议小禾整理报名表，先确认参赛名单","decision":"已记录","correction":null,"sources":[{"id":1,"time":"2026-12-21T00:01:00","text":"建议小禾整理报名表，先确认参赛名单","material":"","state":""}]}],"proof":[]}]},"e291322ac9821e25c9624d38":{"date":"2026-12-25","changes":[{"text":"已确定内部演示顺序，需等待联调报告才能录屏","task":8,"title":"准备演示文稿","happened":"","known":"2026-12-25T00:22:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":22,"text":"已确定内部演示顺序，需等待联调报告才能录屏","decision":"已记录","correction":null,"sources":[{"id":22,"time":"2026-12-25T00:22:00","text":"已确定内部演示顺序，需等待联调报告才能录屏","material":"","state":""}]}],"proof":[]}]},"e4d72c329ceb7d51e9cd4104":{"date":"2026-12-26","changes":[{"text":"已预约研修室，答辩讨论时段待核","task":2,"title":"核实场地和设备","happened":"","known":"2026-12-26T00:26:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":26,"text":"已预约研修室，答辩讨论时段待核","decision":"已记录","correction":null,"sources":[{"id":26,"time":"2026-12-26T00:26:00","text":"已预约研修室，答辩讨论时段待核","material":"","state":""}]}],"proof":[]}]},"e780869ed47dcacb41d4d8a1":{"date":"2026-12-27","changes":[{"text":"已提交联调报告，演示录屏需要此报告","task":11,"title":"核对演示环境","happened":"","known":"2026-12-26T00:27:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"录屏需要联调报告","version":"","events":[{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}],"proof":[{"event":22,"text":"已确定内部演示顺序，需等待联调报告才能录屏","decision":"已记录","correction":null,"sources":[{"id":22,"time":"2026-12-25T00:22:00","text":"已确定内部演示顺序，需等待联调报告才能录屏","material":"","state":""}]},{"event":27,"text":"已提交联调报告，演示录屏需要此报告","decision":"已记录","correction":null,"sources":[{"id":27,"time":"2026-12-26T00:27:00","text":"已提交联调报告，演示录屏需要此报告","material":"","state":""}]}]}]},"ecbd3f61bfd2cb9299e02e19":{"date":"2026-12-22","changes":[{"text":"已整理双赛道适配方案，兼容性待核","task":5,"title":"核对双赛道要求","happened":"","known":"2026-12-22T00:06:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":6,"text":"已整理双赛道适配方案，兼容性待核","decision":"已记录","correction":null,"sources":[{"id":6,"time":"2026-12-22T00:06:00","text":"已整理双赛道适配方案，兼容性待核","material":"","state":""}]}],"proof":[]}]},"f06455415b8140b3370992ce":{"date":"2026-12-22","changes":[{"text":"访谈已完成，需补充临时交接流程","task":3,"title":"明确参赛产品定位","happened":"","known":"2026-12-22T00:08:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":8,"text":"访谈已完成，需补充临时交接流程","decision":"已记录","correction":null,"sources":[{"id":8,"time":"2026-12-22T00:08:00","text":"访谈已完成，需补充临时交接流程","material":"","state":""}]}],"proof":[]}]},"f66058eb949ce5a59966c309":{"date":"2026-12-24","changes":[{"text":"我已发出产品定位讨论稿，等待大家反馈","task":10,"title":"准备产品定位讨论稿","happened":"","known":"2026-12-24T00:16:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":16,"text":"我已发出产品定位讨论稿，等待大家反馈","decision":"已记录","correction":null,"sources":[{"id":16,"time":"2026-12-24T00:16:00","text":"我已发出产品定位讨论稿，等待大家反馈","material":"","state":""}]}],"proof":[]}]},"f9fb1e2162eba4b92aa4a9d1":{"date":"2026-12-26","changes":[{"text":"已提交离线原型，云端纠错同步待评估","task":6,"title":"打通项目记忆流程","happened":"","known":"2026-12-26T00:24:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":24,"text":"已提交离线原型，云端纠错同步待评估","decision":"已记录","correction":null,"sources":[{"id":24,"time":"2026-12-26T00:24:00","text":"已提交离线原型，云端纠错同步待评估","material":"","state":""}]}],"proof":[]}]},"ff98416a1b099b745a76a02e":{"date":"2026-12-22","changes":[{"text":"我来做报名表，今天先核对参赛名单","task":1,"title":"提交报名表","happened":"","known":"2026-12-22T00:05:00","parsed":"2026-12-27T12:24:22","effective":"","condition":"","version":"","events":[{"event":5,"text":"我来做报名表，今天先核对参赛名单","decision":"已记录","correction":null,"sources":[{"id":5,"time":"2026-12-22T00:05:00","text":"我来做报名表，今天先核对参赛名单","material":"","state":""}]}],"proof":[]}]}}}},"materials":[{"id":10,"name":"小禾","kind":"file","body":"我已提交报名表，请同伴核对使用授权","state":"已归档","size":0,"time":"2026-12-23 00:10:00","reason":""}]}</script><script>'use strict'
+// The reviewer's copy is a read-only fixture with a per-frame overlay for personal actions.
+// No connection to the current project, no local storage and no network transport.
+const localOps = Object.create(null)
+window.memflowPanel = (() => {
+  const source = $('#replay-data')
+  function $(s) { return document.querySelector(s) }
+  const sample = JSON.parse(source.textContent)
+  source.remove()
+  const {state, messages, reviews, materials, boards} = sample
+  const guide = state.actions.find(a => a.refs.includes(15))
+  const member = messages.find(m => m.id === 19).name
+  const standalone = document.body.dataset.replay === 'standalone'
+  const initial = new Map(state.actions.map(a => [a.id, a.bucket]))
+  const surface = standalone ? (innerWidth < 600 ? 'thread' : 'main') :
+    (new URLSearchParams(location.search).get('surface') === 'thread' ? 'thread' : 'main')
+  let launch
+  const ready = new Promise(resolve => { launch = resolve })
+  const targets = [15, 19, 10]
+  const reasons = [
+    '队友提出了建议。小禾还没答应，需要亲自核对。',
+    '小禾明确说「我负责」，还提到了正在推进的事。',
+    '小禾已经交付。接下来要等同伴核对使用授权。'
+  ]
+  function step(n) {
+    document.body.dataset.phase = n
+    const selected = targets.map(i => messages.find(m => m.id === i))
+    const show = m => `<div class="rp-speech">
+      <span class="rp-face ${m.name === member ? 'rp-mine' : ''}">${esc(m.name.slice(-1))}</span>
+      <div><div class="rp-byline"><b>${esc(m.name)}${m.name === member ? '（我）' : ''}</b><small>${esc(fmt(m.time))} · #${m.id}</small></div>
+      <p>${esc(m.body)}</p></div></div>`
+    function explain(m, k) {
+      const a = state.actions.find(a => a.refs.includes(m.id))
+      return `<article class="rp-event"><div>${tag(buckets[a.bucket], ['warn','info','good'][k])}<small>消息 #${m.id}　→　任务 #${a.task}</small></div>
+        <h3>${esc(a.task_title)}</h3><p>${reasons[k]}</p>${btn('rpSource','查看依据',m.id)}</article>`
+    }
+    $('#main').innerHTML = `<div class="rp-entry">
+       <div class="rp-stages">${['读群聊','看判断','核对待办'].map((t,i) => `<span class="${i+1===n?'rp-now':''}"><i>${i+1}</i>${t}</span>`).join('')}</div>
+       <div class="rp-columns">
+         <div class="rp-story">
+           <p class="rp-label">AI校园黑客松　/　虚构示例回放</p>
+           <h1>${n === 1 ? '群里提到了我，<br>这件事就算我接了？' : '三条消息，<br>三种不同的下一步'}</h1>
+           <p class="rp-desc">${n === 1 ? '你是参赛队员小禾。队友刚提了一项分工，你也有工作在推进，还有一项刚交付。看看接力怎样从群聊里分清这三件事。' :
+             '提到你时先请你判断，明确承接才进入执行。核对后，只有你自己的待办会变化，团队记录保持原样。'}</p>
+           <div class="rp-cta">${btn(n===1?'rpNext':'rpOpen', n===1?'第一批 · 查看事件判断':'第二批 · 打开任务书和待办',0,'primary')}${n===2 ? btn('rpBack','回看群聊') : ''}</div>
+           <p class="rp-note">本次使用预置示例，无需登录。模型与 MemoraX 均停用。操作只保留在当前页面。</p>
+         </div>
+         <div class="rp-evidence">
+          <div class="rp-heading"><b>${n===1?'群聊节选':'事件与任务书'}</b><span>${n===1?'共 32 条 · 选看 3 条':'14 项任务 · 7 项个人行动'}</span></div>
+          ${n===1 ? selected.map(show).join('') + btn('rpAll', '查看全部虚构消息', 0, 'rp-bottom') : selected.map(explain).join('')}
+         </div>
+       </div>
+     </div>`
+    $('#main').scrollTop = 0
+  }
+  function start() {
+    document.body.dataset.entrypoint = surface
+    $('.project').textContent = 'AI校园黑客松 · 虚构示例'
+    $('.project').title = '查看演示说明'
+    const end = document.createElement('button')
+    end.className = 'rp-end outline'
+    end.dataset.act = 'rpRestart'
+    end.textContent = '重新演示'
+    $('header').append(end)
+    if (standalone) {
+      const download = document.createElement('a')
+      download.className = 'rp-download'
+      download.href = 'https://github.com/nihao2333391/memflow-deepseek-harness-v2/releases/tag/v2.0.0-rc.2'
+      download.target = '_blank'
+      download.rel = 'noopener noreferrer'
+      download.innerHTML = '<span>下载</span><span> DSH </span><span>插件</span> ↗'
+      download.title = '下载 DeepSeek Harness Windows 插件 v2.0.0-rc.2'
+      $('header').append(download)
+    } else {
+      const exit = end.cloneNode()
+      exit.dataset.act = 'rpExit'
+      exit.textContent = '退出回放'
+      $('header').append(exit)
+    }
+    step(1)
+  }
+  function intro() {
+    const reviewed = guide.bucket !== 'decide'
+    return `<div class="rp-tip">
+     <div><b>${reviewed ? (guide.bucket==='do' ? '已由你跟进' : guide.bucket==='removed' ? '已移出个人清单' : '个人状态已更新') : '第 3 步 · 这项分工由你跟进吗？'}</b>
+     <p>${reviewed ? '团队分工保持原样。打开项目全景，可以按工作线追溯变化。' : '先看「细化产品服务与工作流程」的任务书，再根据消息 #15 核对归属。'}</p></div>
+     <div>${btn('inspect','查看任务书',guide.task,'outline')}${reviewed ? btn('detail','项目全景',0,'primary') : btn('personal','核对归属',guide.id,'primary')}</div>
+    </div>`
+  }
+  function apply(p) {
+    const a = state.actions.find(x => x.id === p.action_id)
+    if (!a || a.task !== p.task || a.task_ver !== p.ver || a.ver !== p.action_ver) throw Error('该项已更新，请重新打开')
+    if (p.op === 'review_personal' && a.bucket === 'decide' && ['follow','unrelated'].includes(p.decision)) {
+      a.bucket = p.decision === 'follow' ? 'do' : 'removed'
+    } else if (p.op === 'edit_personal' && ['do','wait','later'].includes(p.status) && p.text.trim()) {
+      a.title = p.text.trim().slice(0,200)
+      a.bucket = p.status
+      a.due = p.due.trim().slice(0,80)
+    } else if (p.op === 'restore_personal') {
+      a.bucket = initial.get(a.id)
+    } else if (p.op === 'finish_personal' || p.op === 'remove_personal') {
+      a.bucket = p.op === 'finish_personal' ? 'done' : 'removed'
+    } else {
+      throw Error('请核对待办内容。本次演示只修改个人清单。')
+    }
+    a.ver++
+    state.status.personal_revision++
+    return {ok:true}
+  }
+  function api(path, payload) {
+    const [name, fields] = path.split('?')
+    const q = new URLSearchParams(fields)
+    if (name === 'state') return structuredClone(state)
+    if (name === 'materials') return materials
+    if (name === 'evidence') {
+      const ids = q.get('ids').split(',').map(Number)
+      return messages.filter(m => ids.includes(m.id))
+    }
+    if (name === 'review') {
+      const a = state.actions.find(x => x.id === Number(q.get('ids')) && x.bucket === 'decide')
+      if (a && reviews[a.id]) return {...reviews[a.id],action_ver:a.ver}
+    }
+    if (name === 'action') return apply(payload)
+    if (name === 'overview') {
+      const b = boards[surface === 'thread' ? 4 : 7]
+      const id = q.get('node')
+      if (id && Object.hasOwn(b.nodes, id)) return {detail:b.nodes[id]}
+      if (!id && !q.has('as_of')) return q.get('revision') === b.revision ? {unchanged:true} : b
+    }
+    throw Error('回放仅提供当前示例的本地记录')
+  }
+  Object.assign(localOps, {
+    projects() {
+      modal('AI校园黑客松 · 虚构示例回放', `<p>这是接力在 DeepSeek Harness 中的工作台界面。32 条模拟消息对应 14 项任务、7 项个人行动和 8 条工作线。两批判断来自预置示例。</p>
+      <p>所有操作仅保留在当前页面。不会连接个人项目、模型或 MemoraX。</p>
+      <div class="actions">${btn('rpRestart','重新演示',0,'primary')}${btn('rpAll','查看群聊')}${standalone?'':btn('rpExit','退出回放')}</div>`)
+    },
+    rpNext() { step(2) },
+    rpBack() { step(1) },
+    rpOpen() {
+      document.body.dataset.phase = '3'
+      delete document.body.dataset.intro
+      launch('')
+    },
+    rpRestart() { location.reload() },
+    rpExit() { if (!standalone) location.replace('./?surface='+surface) },
+    rpSource(id) {
+      const m = messages.find(x => x.id === id)
+      modal('消息依据 · #'+id, `<small>${esc(m.name)} · ${esc(m.time)}</small><p>${esc(m.body)}</p>`)
+    },
+    rpAll() {
+      modal('AI校园黑客松 · 32 条虚构消息', messages.map(m =>
+        `<article class="item"><small>#${m.id}　${esc(m.name)} · ${esc(fmt(m.time))}</small><p>${esc(m.body)}</p></article>`).join(''))
+    }
+  })
+  document.body.dataset.intro = 'true'
+  document.addEventListener('DOMContentLoaded',start,{once:true})
+  return {ready,api,intro}
+})()
+</script><script>'use strict'
+const panel=window.memflowPanel
+document.body.dataset.entrypoint=new URLSearchParams(location.search).get('surface')==='thread'?'thread':'main'
+let route='',returnTo='mine',detailedBeforeTask=false,listPosition=null
+function rememberList(actionId=0){
+ if(view==='task')return
+ returnTo=view
+ detailedBeforeTask=detailed
+ listPosition={actionId,sectionFilter,filter,top:$('#main').scrollTop}
+}
+function routePath(){return panel?route:location.hash.slice(1)}
+function go(path){
+ if(panel){route=path;return reroute()}
+ location.hash=path
+}
+const $=s=>document.querySelector(s)
+const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
+const fmt=s=>s?s.replace('T',' ').slice(5,16):'等待首次整理'
+const paths={
+ inbox:'M3 5h18v14H3z M3 13h5l2 3h4l2-3h5',
+ check:'M4 13l5 5L20 6',
+ pending:'M12 3a9 9 0 1 0 0 18 9 9 0 1 0 0-18 M12 7v5l3 2',
+ clock:'M3 11a9 9 0 1 1 2 7 M3 5v6h6 M12 7v5l3 2',
+ file:'M5 3h9l5 5v13H5z M14 3v6h5 M9 13h6 M9 17h5',
+ arrow:'M5 12h14 M13 6l6 6-6 6',
+ chevron:'M9 6l6 6-6 6',
+ person:'M12 4a4 4 0 1 0 0 8 4 4 0 1 0 0-8 M4 21a8 6 0 0 1 16 0',
+ gear:'M12 2l9 5v10l-9 5-9-5V7z M12 8a4 4 0 1 0 0 8 4 4 0 1 0 0-8',
+ search:'M10 3a7 7 0 1 0 0 14 7 7 0 1 0 0-14 M15 15l6 6',
+ sync:'M20 9a8 8 0 0 0-14-3L3 9m0-5v5h5 M4 15a8 8 0 0 0 14 3l3-3m0 5v-5h-5',
+ chat:'M4 4h16v13H9l-5 4z M8 9h8 M8 13h4',
+ flag:'M5 21V4q4-2 8 0t7 0v10q-4 2-7 0t-8 0',
+ close:'M5 5l14 14 M5 19L19 5',
+ tree:'M5 3v14h5 M5 7h5 M11 5h9v4h-9z M11 15h9v4h-9z'
+}
+function icon(name){return `<svg class="ic" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.75" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="${paths[name]}"></path></svg>`}
+const tag=(s,cls='')=>`<span class="tag ${cls}">${esc(s)}</span>`
+const empty=s=>`<p class="empty">${esc(s)}</p>`
+const nav=(path,txt,cls='link')=>`<button class="${cls}" data-nav="${path}">${txt}</button>`
+const btn=(op,txt,id=0,cls='link')=>`<button class="${cls}" data-act="${op}" data-id="${id}">${txt}</button>`
+const art=(title,body,n='')=>`<section><div class="row"><h2>${esc(title)}</h2>${n}</div>${body}</section>`
+const label={image:'图片',voice:'语音',video:'视频',chatHistory:'合并转发',file:'文件',text:'文字',quote:'引用'}
+
+let data={status:{},tasks:[],actions:[]},extra=[],filter='',view='mine',index=0,selected=0,
+ detailed=!!location.hash&&!['#mine','#'].includes(location.hash)&&!location.hash.startsWith('#task/'),noticeTimer,lastKey='',serial=0,sectionFilter='all'
+const buckets={do:'需要我做',decide:'需要我判断',wait:'正在等待',later:'稍后处理'}
+const scopes=['执行','核对','验收','协作','跟进']
+const taskBy=id=>data.tasks.find(t=>t.id===id)
+const current=()=>taskBy(index)
+const active=a=>Object.hasOwn(buckets,a.bucket)
+const own=()=>data.actions.filter(active)
+const changes=()=>data.tasks.flatMap(t=>t.events.map(e=>({...e,title:t.title}))).sort((a,b)=>b.id-a.id)
+const waiting=()=>changes().filter(e=>e.decision==='待确认')
+const pathText=path=>path.map(esc).join('<span class="slash">/</span>')
+const jump=(id,text,cls='link')=>nav('task/'+id,text||esc(taskBy(id)?.title),cls)
+const groupIcon={do:'flag',decide:'pending',wait:'clock',later:'inbox'}
+const score=t=>t.children.length?`<span class="subtotal">${t.rollup.completed}/${t.rollup.children} 子项完成</span>`:''
+const stage=t=>tag(t.status,t.status==='已完成'?'good':t.status==='待核实'?'warn':'info')
+function locationState(){
+ const [v,i,e]=routePath().split('/')
+ view=v|| (detailed?'overview':'mine');index=Number(i)||0;selected=Number(e)||0
+ if(view==='overview'&&typeof overviewPane==='undefined')view='project'
+ if(!detailed&&view!=='sync'&&view!=='mine'&&view!=='task')view='gate'
+}
+function setMode(full,path){
+ detailed=full;
+ filter='';sectionFilter='all';$('#search').value=''
+ document.body.classList.remove('menu')
+ $('#main').replaceChildren()
+ const to=path||(full?'overview':'mine')
+ if(routePath()===to){locationState();load(true)}
+ else go(to)
+}
+function sidebar(){
+ const s=data.status
+ document.body.dataset.view=view
+ $('.project').textContent=(s.project||'微信项目')+ (data.local.key.startsWith('demo')?' · 虚构示例':'')
+ document.body.dataset.mode=detailed?'detail':'compact'
+ document.querySelectorAll('[data-act=simple],[data-act=detail]').forEach(b=>b.setAttribute('aria-pressed',String(detailed===(b.dataset.act==='detail'))))
+ $('#quick').innerHTML=detailed?[['overview','项目全景'],['mine','我的待办'],['pending','团队待核'],['project','任务树']].map(([key,name])=>nav(key,name,view===key?'here':'')).join(''):''
+ if(panel){
+   $('#health').disabled=true
+   $('#settings').parentNode.hidden=true
+   $('#sync').hidden=true
+ }
+ $('.refresh').innerHTML=icon('sync')
+ $('#health').textContent=s.run?.stage&&!s.run.ended?s.run.stage:'本机与设置'
+ $('#sync').textContent=data.local?.busy?'处理中':'分析'
+ $('#sync').disabled=!!data.local?.busy||!s.bound
+ if(!detailed){
+  $('#nav').replaceChildren();$('#tree').replaceChildren();$('#count').textContent='';$('#settings').replaceChildren()
+  return
+ }
+ $('#nav').innerHTML=[['overview','clock','项目全景'],['project','tree','任务树'],['mine','inbox','我的待办',own().length],['pending','pending','团队待核',waiting().length],['recent','clock','最近变化'],['files','file','群聊材料']].map(([v,ic,n,num])=>nav(v,icon(ic)+n+(num&&view!=='overview'?`<b>${num}</b>`:''),view===v?'active':'')).join('')
+ $('#settings').innerHTML=icon('gear')+'整理与记忆'+`<small>${s.paused?'已暂停':s.schedule?'每 '+s.schedule+' 分钟':'手动'}</small>`
+ if(view==='overview')$('#tree').replaceChildren()
+ else tree()
+}
+function roots(){
+ const groups=new Map()
+ for(const t of data.tasks.filter(t=>!t.parent).sort((a,b)=>a.id-b.id)){
+  if(!groups.has(t.area))groups.set(t.area,[])
+  groups.get(t.area).push(t)
+ }
+ return [...groups]
+}
+function tree(){
+ const position=$('#tree').scrollTop
+ const closed=new Set([...document.querySelectorAll('#tree details:not([open])')].map(x=>x.dataset.branch))
+ const match=t=>[t.title,t.area,...t.participants,t.summary,...Object.values(t.book).map(f=>f.text)].join(' ').toLowerCase().includes(filter.toLowerCase())
+ const show=new Set()
+ for(const t of data.tasks.filter(match))for(const n of [...t.ancestors,t.id]) show.add(n)
+ const open=(key,expanded)=>filter||expanded||!closed.has(key)?'open':''
+ function branch(t){
+  if(!show.has(t.id))return ''
+  const children=t.children.map(id=>branch(taskBy(id))).join('')
+  const title=jump(t.id,`<span class="dot ${t.status==='已完成'?'ok':t.pending?'':'blue'}"></span><span title="${esc(t.title)}">${esc(t.title)}</span>`,(t.id===index?'active ':'')+'leaf')
+  if(!children)return title
+  return `<details data-branch="t${t.id}" ${open('t'+t.id,current()?.ancestors.includes(t.id))}><summary>${title}</summary><div class="children">${children}</div></details>`
+ }
+ $('#tree').innerHTML=roots().map(([name,ts],i)=>{
+   const content=ts.map(branch).join('')
+   return content?`<details data-branch="g${i}" ${open('g'+i,ts.some(t=>t.id===index||current()?.ancestors.includes(t.id)))}><summary>${esc(name)}</summary><div class="children">${content}</div></details>`:''
+ }).join('')||empty(filter?'未找到相关工作':'等待分析结果')
+ $('#count').textContent=show.size+' 项'
+ $('#tree').scrollTop=position
+ const activeLeaf=$('#tree .leaf.active')
+ if(activeLeaf&&!filter){
+  const treeBox=$('#tree').getBoundingClientRect()
+  const row=activeLeaf.getBoundingClientRect()
+  if(row.top<treeBox.top||row.bottom>treeBox.bottom)activeLeaf.scrollIntoView({block:'nearest'})
+ }
+}
+function heading(title,desc,back=data.status.project,extra=''){
+ return `<div class="top">${nav('project',esc(back))}<span>${data.status.source==='realtime'?'最新消息':'本机最新消息'} · ${fmt(data.status.latest)}</span></div><div class="row"><h1>${esc(title)}</h1>${extra}</div><div class="meta">${desc}</div>`
+}
+function actionRow(a){
+ const archive=!active(a)
+ const label=archive?'恢复':a.bucket==='decide'?'核对':'更新'
+ return `<div class="todo">
+ <button class="todo-open" data-act="inspect" data-id="${a.task}" data-action-id="${a.id}" aria-label="查看任务书 · ${esc(a.title)}">
+ <strong>${esc(a.title)}</strong>
+ <span class="lineage">${pathText([...a.path,a.task_title])}</span>
+ ${a.notice?`<span class="due-notice">${esc(a.notice)}</span>`:''}
+ ${a.due?`<span class="small">跟进备注 · ${esc(a.due)}</span>`:''}
+ ${archive?tag(a.bucket==='done'?'已完成':'已移出'):''}
+ </button>
+ ${btn(archive?'restore_personal':'personal',label,a.id,'outline')}
+ </div>`
+}
+function dashboard(){
+ const list=own(),s=data.status,archive=data.actions.filter(a=>!active(a))
+ if(sectionFilter==='archive'&&!archive.length)sectionFilter='all'
+ const categories=Object.entries(buckets).filter(([key])=>list.some(a=>a.bucket===key))
+ const notices=list.filter(a=>a.bucket==='decide')
+ const head=`<div class="page-intro"><div><h1>我的待办</h1><p class="sub">${list.length?list.length+' 项个人行动':'当前没有需要你跟进的行动'}${notices.length?'，其中 '+notices.length+' 项需要核对':''}</p></div>
+ ${archive.length?btn('archive',sectionFilter==='archive'?'返回待办':'已结束 '+archive.length):''}</div>`
+ if(sectionFilter==='archive')return head+art('已结束的个人行动',archive.map(actionRow).join('')||empty('暂无已结束的行动'))
+ return head+(panel?.intro?.()||'')+(list.length?categories.map(([k,name])=>{
+  const items=list.filter(a=>a.bucket===k)
+  return `<section class="todo-group ${k}"><div class="group-title">${icon(groupIcon[k])}<h2>${name}</h2><span>${items.length}</span></div>
+  <div class="entries">${items.map(actionRow).join('')}</div></section>`
+ }).join(''):empty('当你承接工作、收到明确的分工或等待反馈时，接力会在这里列出下一步。'))+
+ `<p class="footnote">群消息覆盖至 ${fmt(s.latest)}　·　${s.source==='realtime'?'实时来源':'本机快照'}</p>`
+}
+function project(){
+ const groups=roots()
+ const total=data.tasks
+ const pre=total.reduce((n,t)=>n+t.before.length,0)
+ function node(t){
+  return `<li>${jump(t.id,`<div><strong>${esc(t.title)}</strong>${score(t)}${t.mine?tag('与我有关','info'):''}</div><span>${stage(t)}${icon('chevron')}</span>`,'node')}
+  ${t.before.length?`<div class="depends">前置工作 ${t.before.map(id=>jump(id)).join('')}</div>`:''}
+  ${t.children.length?`<ul>${t.children.map(id=>node(taskBy(id))).join('')}</ul>`:''}</li>`
+ }
+ return heading('项目任务树',`<span>${total.length} 项工作</span><span>${total.filter(t=>t.parent).length} 个子项</span><span>${pre} 条前置关系</span>`)+
+ `<p class="guide">沿树枝查看工作归属。选择一项工作，打开任务书和判断依据。</p>`+
+ (groups.map(([name,ts])=>`<section class="branch"><h2>${esc(name)}</h2><ul>${ts.map(node).join('')}</ul></section>`).join('')||empty('等待项目形成第一项工作。'))
+}
+function refs(events){
+ const ids=[...new Set(events)].filter(id=>changes().some(e=>e.id===id))
+ return ids.length?`<button class="ref" data-act="refs" data-ids="${ids.join(',')}">${icon('file')} 依据 ${ids.length}</button>`:''
+}
+function relation(t){
+ const labels={parent:['上级任务','子任务'],requires:['前置工作','后续工作'],related:['相关工作','相关工作']}
+ const links=t.links.map(l=>{
+  const direct=l.task===t.id,other=direct?l.target:l.task
+  return `<div class="edge"><div class="row">${tag(labels[l.kind][direct?0:1])}${jump(other)}
+  ${l.origin==='user'?tag('本人整理','good'):'<small>接力推断</small>'}</div>
+  <p>${esc(l.reason)} ${refs(l.evidence)}</p></div>`
+ }).join('')
+ const common=t.shared.map(o=>`<div class="row">${jump(o.id)}<small>共用消息 ${o.refs.map(n=>'#'+n).join('、')}</small></div>`).join('')
+ const summary=t.children.length?`<div class="rollup">${score(t)}　${t.rollup.pending} 个子项含待核变化</div>`:''
+ return art('工作关系',summary+(links||'<p class="sub">暂未建立上下级或依赖关系。</p>')+
+ (common?`<details class="fold"><summary>共同来源 · ${t.shared.length} 项工作</summary><p class="small">这些工作引用过相同的群消息。前置关系单独列出。</p>${common}</details>`:''),btn('relations','整理关系',t.id))
+}
+function work(t){
+ if(!t)return empty('这项工作已更新，请回到任务树。')+nav('project','返回任务树')
+ const actions=data.actions.filter(a=>a.task===t.id&&active(a))
+ actions.sort((a,b)=>Number(b.id===listPosition?.actionId)-Number(a.id===listPosition?.actionId))
+ const first=actions[0],f=t.book,r=t.reading||{}
+ const title=first?.title||t.title
+ const checking=first?.bucket==='decide'
+ const badge=first?(checking?'待你确认':buckets[first.bucket]):t.status
+ const fields={goal:'目标',result:'交付成果',requirements:'工作指导',roles:'分工',deadline:'期限',acceptance:'验收',progress:'进展',priority:'优先顺序',next:'团队下一步',blocked:'等待交付',decision:'待决定'}
+ const goal=r.goal||f.goal?.text||''
+ const who=checking?'接力建议由你跟进，等你核对归属。':
+   first?.bucket==='wait'?'你正在等待这项工作的后续反馈。':
+   first?.bucket==='later'?'你已把这项工作留到稍后处理。':
+   first?'你负责跟进这项行动。':(f.roles?.text?.split(/[。；，]/)[0]||'')
+ const description=[who,goal].filter(Boolean).map(t=>/[。！？]$/.test(t)?t:t+'。')
+ const guide=r.steps||[f.requirements?.text,f.result?.text].filter(Boolean)
+ const steps=guide.map(x=>`<li>${esc(x)}${/[。！？]$/.test(x)?'':'。'}</li>`).join('')
+ const arrange=[['分工',f.roles?.text],['期限',f.deadline?.text],['验收',f.acceptance?.text],
+   ['优先顺序',r.priority],['团队下一步',f.next?.text]].filter(x=>x[1])
+ const events=[...t.events].sort((a,b)=>Number(b.id===selected)-Number(a.id===selected)||b.id-a.id)
+ const files=[...new Set(events.filter(e=>!['已排除','已更正'].includes(e.decision)).flatMap(e=>e.refs))].map(id=>extra.find(f=>f.id===id)).filter(Boolean)
+ const records=events.map(e=>{
+   const used=Object.entries(f).filter(([,v])=>v.events.includes(e.id)).map(([k])=>k==='progress'&&r.priority&&!r.progress?'优先顺序':fields[k]).filter(Boolean)
+   if(r.events?.includes(e.id))used.unshift('任务说明')
+   return (used.length?`<small class="source-use">用于${esc([...new Set(used)].join('、'))}</small>`:'')+eventRow(e,true)
+ }).join('')
+ function fold(key,name,body,note='',open=false){
+   return `<details class="drawer" data-fold="${t.id}-${key}" ${open?'open':''}><summary>${icon('chevron')}${name}<small>${esc(note)}</small></summary><div class="drawer-body">${body}</div></details>`
+ }
+ const back={overview:'项目全景',mine:'我的待办',pending:'团队待核',project:'任务树',recent:'最近变化',files:'群聊材料'}
+ const trail=[esc(t.area),...t.ancestors.map(id=>jump(id)),esc(t.title)].filter(Boolean)
+ const controls=actions.map((a,i)=>`<div class="task-actions">${i?'<strong>'+esc(a.title)+'</strong>':''}
+    ${btn('personal',a.bucket==='decide'?'核对':'更新',a.id,i?'outline':'primary')}
+    ${i===0&&t.pending?btn('review','核对变化 · '+t.pending,t.id,'outline'):''}
+    ${i===0&&!t.pending&&events.length?btn('review','查看记录与纠错',t.id):''}</div>`).join('')
+ return `<article class="reader">
+ <div class="crumbs">${btn('returnList','‹ '+esc(back[returnTo]||'返回'))}
+ <span class="lineage" aria-label="任务树位置">${trail.join('<span class="slash">/</span>')}</span></div>
+ <div class="reader-kicker">任务书 #${t.id}<span>·</span>第 ${t.ver} 版 ${tag(badge,checking?'warn':'info')}${t.book_current?'':tag('依据已更新','warn')}</div>
+ <h1>${esc(title)}</h1>
+ ${r.notice?`<p class="alert">${icon('clock')}${esc(r.notice)}</p>`:''}
+ <p class="purpose">${esc([...new Set(description)].join('')||'工作安排还需要补充依据。')}</p>
+ ${first?.due?`<p class="sub">跟进备注 · ${esc(first.due)}</p>`:''}
+ ${steps?`<div class="instructions"><h2>工作指导</h2><ol>${steps}</ol></div>`:''}
+ ${r.progress?`<p class="actual"><strong>工作进展</strong>${esc(r.progress)}</p>`:''}
+ ${controls||`<div class="task-actions">${t.pending?btn('review','核对变化 · '+t.pending,t.id,'primary'):''}${btn('newPersonal','加入我的待办',t.id,'outline')}</div>`}
+ ${fold('arrange','分工、期限与验收安排',arrange.map(([k,v])=>`<p><b>${k}</b>${esc(v)}</p>`).join('')||empty('暂未约定具体安排'))}
+ ${fold('sources','工作依据与核对',records||empty('等待原始依据'),events.length+' 条记录',!!selected)}
+ ${fold('relations','工作关系',relation(t),t.links.length+' 项关联')}
+ ${t.feedback.length?fold('reply','已反馈人员',esc(t.feedback.join('、')),t.feedback.length+' 人'):''}
+ ${files.length?fold('files','相关材料',`<div class="grid">${files.map(fileCard).join('')}</div>`,files.length+' 份'):''}
+ <div class="reader-end">${actions.length?btn('newPersonal','添加其他职责',t.id):''}${panel?'':btn('ask',icon('chat')+' 在 DSH 追问',t.id)}</div>
+ </article>`
+}
+
+function toast(s){clearTimeout(noticeTimer);$('#toast').textContent=s;$('#toast').classList.add('show');noticeTimer=setTimeout(()=>$('#toast').classList.remove('show'),4000)}
+async function api(path,payload,force){
+ if(panel)return panel.api(path,payload,force)
+ const r=await fetch('./api/'+path,payload?{method:'POST',headers:{'Content-Type':'application/json','X-Memflow':data.token},body:JSON.stringify(payload)}:{headers:data.local?{'X-Project':data.local.key}:{}})
+ const d=await r.json();if(!r.ok)throw Error(d.detail||'需要刷新页面');return d
+}
+function eventRow(e,detail=false){
+ const inactive=['已排除','已更正'].includes(e.decision)
+ const to='task/'+e.task+'/'+e.id
+ return `<div class="item" id="ev${e.id}"><div class="row">
+ ${detail?tag(e.kind,'info'):nav(to,esc(e.title))}${e.decision==='已记录'?'':tag(e.decision,e.decision==='待确认'?'warn':'')}
+ <span class="spacer"></span><small>${esc(e.refs.slice(0,4).map(i=>'#'+i).join(' '))}${e.refs.length>4?' 等':''}</small></div>
+ <p>${esc(e.fact)}</p>
+ ${detailed?`<div class="small">${esc(e.actors.join('、'))} · 事件 ${e.id} · v${e.revision} · ${esc(e.memory||'仅本地')} ${esc(e.recall)}</div>`:''}
+ <div class="actions">
+ ${e.decision==='待确认'?(detail?btn('accept','核对变化',e.id,'outline'):nav(to,'核对变化','outline')):''}
+ ${btn('evidence','依据 · '+e.refs.length+' 条',e.id)}
+ ${detail&&!inactive?btn('correct','纠错',e.id)+btn('move','调整归属',e.id)+btn('reject','排除',e.id):''}
+ </div></div>`
+}
+function fileCard(f){
+ return btn('file',`<span class="badge">${icon('file')}</span><div class="main"><h3>${esc(f.kind==='file'?f.body:label[f.kind]+' · #'+f.id)}</h3><small>${fmt(f.time)} · ${esc(f.state)}</small></div>${icon('chevron')}`,f.id,'card')
+}
+function render(){
+ sidebar()
+ const all=changes()
+ const body=!data.status.bound&&view!=='sync'?welcome():view==='gate'?'<div class="page-intro"><h1>项目详情</h1></div><p class="sub">切换到详细模式查看项目关系、任务书和原始依据。</p><div class="actions">'+btn('openGate','切换详细模式',0,'primary')+nav('mine','返回我的待办')+'</div>':
+ view==='project'?project():view==='mine'?(data.tasks.length?'':btn('settings','查看记录与分析设置',0,'outline'))+dashboard():view==='task'?work(current()):
+ view==='sync'?settings():
+ view==='files'?heading('群聊材料',`<span>已登记 ${extra.length} 项</span><span>点击查看提取结果和补齐状态</span>`)+
+ art('需要核对',extra.filter(x=>['待补','图片待核','待授权转写','转写受限','提取受限'].includes(x.state)).map(fileCard).join('')||empty('已全部核对'))+
+ art('全部材料',`<div class="grid">${extra.map(fileCard).join('')}</div>`):
+ view==='pending'?heading('团队待核','这些是全项目的待核变化。个人清单只列出与你有关的行动。')+
+ art('工作变化 · '+waiting().length,waiting().map(e=>eventRow(e)).join('')||empty('暂时没有新的变化需要确认')):
+ heading('最近变化','按接力记录时间排列。点击依据可核对原消息时间。')+art('全项目 · '+all.length,all.map(e=>eventRow(e)).join(''))
+ $('#main').innerHTML=`<div class="content">${body}</div>`
+}
+async function load(force=false){
+ const seq=++serial
+ try{
+ if(view==='overview'){
+  const state=await api('state')
+  if(seq!==serial)return
+  data=state
+  if(state.status.bound)return overviewPane.load(seq,force)
+  view='mine'
+ }
+ const next=await api(detailed||view==='task'?'state':'state?mode=compact',null,force)
+ if(seq!==serial||next.unchanged)return true
+ const requested=!panel&&new URLSearchParams(location.search).get('project')
+ if(requested&&next.local.key!==requested){
+   data=next;sidebar();$('#main').innerHTML=empty('该链接指向另一个项目。请切换到对应项目后再核对任务。')+btn('projects','切换项目',0,'outline');return true
+ }
+ const key=JSON.stringify(next.status)+routePath()+detailed+next.local.key
+ if(!force&&key===lastKey){data.token=next.token;return}
+ const list=view==='files'||view==='task'?await api('materials'):view==='sync'?await api('runs'):[]
+ if(seq!==serial||$('#dialog').open&&!force)return
+ const open=new Set([...document.querySelectorAll('#main details[open][data-fold]')].map(el=>el.dataset.fold))
+ data=next;extra=list;render();lastKey=key
+ if(view==='sync')checkWatch(false).catch(()=>{})
+ const here=new URL(location.href)
+ if(!panel&&here.searchParams.get('analyze')===data.local.key){
+  here.searchParams.delete('analyze');history.replaceState(null,'',here)
+  localOps.sync().catch(e=>toast(e.message))
+ }
+ for(const el of document.querySelectorAll('#main details[data-fold]'))if(open.has(el.dataset.fold))el.open=true
+ return true
+ }catch(e){
+ if(seq!==serial)return
+ const msg=panel?e.message:'读取失败，请刷新工作台。'+e.message
+ if(!lastKey||!$('#main').childElementCount)$('#main').innerHTML=empty(msg)+btn('refresh','重新连接',0,'outline')
+ toast(msg);return false
+ }
+}
+function modal(title,body){
+ const d=$('#dialog')
+ d.innerHTML=`<div class="head row apart"><h2>${esc(title)}</h2><button data-act="close" aria-label="关闭">${icon('close')}</button></div><div class="inner">${body}<p id="err" role="alert"></p></div>`
+ if(!d.open)d.showModal()
+ d.scrollTop=0
+}
+
+let draft
+
+function reviewSources(ctx){
+ const list=ctx.messages
+ const record=m=>`<blockquote><small>${esc(m.name)} · ${esc(fmt(m.time))} · ${esc(label[m.kind]||m.kind)} #${m.id}</small>
+ <p>${esc(m.text||'此条消息只有附件，可在任务书查看。')}</p></blockquote>`
+ if(!list.length)return ctx.events.map(e=>`<p>事件 #${e.id} · ${esc(e.fact)}</p>`).join('')||
+    '<p>原依据已变化，请回到任务书核实。</p>'
+ return record(list[0])+(list.length>1?
+  `<details><summary>其余 ${list.length-1} 条依据</summary>${list.slice(1).map(record).join('')}</details>`:'')
+}
+async function reviewPersonal(a){
+ const request=draft={op:'review_personal',task:a.task,ver:a.task_ver,action_id:a.id,action_ver:a.ver}
+ modal('核对这项工作是否由你跟进',`<div class="review-body">
+ <span class="small">接力建议的行动</span><h3>${esc(a.title)}</h3>
+ <h4>为什么可能与你有关</h4><p>${esc(a.reason||'群聊提到了可能与你相关的分工。')}</p>
+ <h4>群聊或纪要依据</h4><div id="review-source" aria-live="polite">正在读取依据…</div>
+ <fieldset disabled><legend>这项工作由你跟进吗？</legend>
+ <label><input name="review" type="radio" value="follow">由我跟进</label>
+ <label><input name="review" type="radio" value="unrelated">与我无关</label>
+ </fieldset>
+ <div class="actions"><button class="primary" data-act="commit" disabled>保存核对结果</button>${btn('close','取消')}</div></div>`)
+ const source=$('#review-source')
+ let ctx
+ try{ctx=await api('review?ids='+a.id)}catch(error){
+  if(source.isConnected)source.textContent=error.message+' 请关闭后刷新待办。'
+  return
+ }
+ if(request!==draft||!source.isConnected||!$('#dialog').open)return
+ if(ctx.task!==a.task||ctx.ver!==a.task_ver||ctx.action_ver!==a.ver){
+   source.textContent='这项行动已更新，请关闭并刷新待办。'
+   return
+ }
+ source.innerHTML=reviewSources(ctx)
+ const choices=$('.review-body fieldset')
+ choices.disabled=false
+ choices.addEventListener('change',()=>{$('.review-body [data-act=commit]').disabled=false})
+}
+function personalForm(a,t){
+ if(a?.bucket==='decide')return reviewPersonal(a)
+ const used=new Set(data.actions.filter(b=>b.task===t.id&&active(b)).map(b=>b.scope))
+ const available=scopes.filter(s=>!used.has(s))
+ if(!a&&!available.length){toast('各项职责均已有个人行动，请直接更新');return}
+ draft={op:a?'edit_personal':'add_personal',task:t.id,ver:a?a.task_ver:t.ver,action_id:a?.id||0,action_ver:a?.ver||0}
+ const group=a?.bucket||'do'
+ const title=a?'更新个人待办':'加入我的待办'
+ const scope=a?'':`<label>我的职责<select id="scope">${available.map(x=>`<option>${esc(x)}</option>`).join('')}</select></label>`
+ const fields=`<label>我要完成的行动<textarea id="value" maxlength="200" placeholder="写下你要跟进的具体事项">${esc(a?.title||'')}</textarea></label>
+ <label>行动状态<select id="status">${Object.entries(buckets).filter(([k])=>k!=='decide').map(([k,v])=>`<option value="${k}" ${k===group?'selected':''}>${v}</option>`).join('')}</select></label>
+ <label>跟进备注（选填）<input id="due" maxlength="80" value="${esc(a?.due||'')}" placeholder="收到新版原型后核对"></label>`
+ modal(title,`<h3>${esc(t.title)}</h3>${scope}${fields}
+ <p class="small">备注仅供自己查看。团队分工、期限和验收保持原样。</p>
+ <div class="actions">${btn('commit',a?'保存修改':'加入待办',0,'primary')}
+ ${a?btn('finish_personal','标记完成',a.id,'outline')+btn('remove_personal','移出待办',a.id):''}</div>`)
+}
+function relationForm(t){
+ const direct=t.links.filter(l=>l.task===t.id)
+ const existing=direct.map((l,i)=>`<div class="row apart"><span>${esc({parent:'上级',requires:'前置',related:'相关'}[l.kind])} · ${esc(taskBy(l.target).title)}</span>${btn('hideLink','移除',i)}</div>`).join('')
+ draft={op:'set_link',task:t.id,ver:t.ver,action_ver:data.status.book_revision}
+ modal('整理工作关系',`<h3>${esc(t.title)}</h3>${existing}
+ <label>关系<select id="status"><option value="requires">依赖以下工作</option><option value="parent">属于以下上级任务（替换原上级）</option><option value="related">与以下工作相关</option></select></label>
+ <label>另一项工作<select id="target">${data.tasks.filter(o=>o.id!==t.id).map(o=>`<option value="${o.id}">#${o.id}　${esc(o.title)}</option>`).join('')}</select></label>
+ <label>原因<textarea id="value" maxlength="180" placeholder="写明上级目标或需要的成果"></textarea></label>
+ <p class="small">保存在本机项目中。其他任务指向本项的关系可进入对方任务书调整。</p><div class="actions">${btn('commit','保存关系',0,'primary')}${btn('close','取消')}</div>`)
+}
+function showRefs(ids){
+ const records=changes().filter(e=>ids.includes(e.id))
+ modal('判断依据',records.map(e=>`<article class="item"><div class="row">${tag(e.kind,'info')}<span class="small">${esc(e.decision)}　事件 #${e.id}</span></div><p>${esc(e.fact)}</p>
+ <p class="small">${esc(e.actors.join('、'))} ${esc(e.recall)}</p>
+ ${btn('evidence',icon('chat')+' 查看原消息（'+e.refs.length+'）',e.id,'outline')}</article>`).join('')||empty('这条依据已更新，请刷新查看。'))
+}
+async function action(op,id,b){
+ if(localOps[op])return localOps[op](id,b)
+ if(op==='overview')return overviewPane.click(b)
+ const t=current(),e=changes().find(x=>x.id===id)
+ if(op==='detail'||op==='simple'||op==='mode'){setMode(op==='detail'||op==='mode'&&!detailed);return}
+ if(op==='review'){
+   const d=$('[data-fold="'+id+'-sources"]')
+   d.open=true
+   const next=Array.from(d.querySelectorAll('.item')).find(el=>el.querySelector('[data-act=accept]'))
+   ;(next||d).scrollIntoView({block:'center',behavior:'smooth'})
+   return
+ }
+ if(op==='refresh'){if(await load(true))toast('已刷新');return}
+ if(op==='returnList'){setMode(returnTo!=='mine'||detailedBeforeTask,returnTo);return}
+ if(op==='inspect'){
+  rememberList(Number(b.dataset.actionId))
+  if($('#dialog').open)$('#dialog').close()
+  go('task/'+id);return
+ }
+ if(op==='openGate'){setMode(true,routePath());return}
+ if(op==='settings'){if($('#dialog').open)$('#dialog').close();setMode(true,'sync');return}
+ if(op==='archive'){sectionFilter=sectionFilter==='archive'?'all':'archive';render();return}
+ if(op==='refs'){showRefs(b.dataset.ids.split(',').map(Number));return}
+ if(op==='personal'||op==='newPersonal'){
+  const a=op==='personal'?data.actions.find(a=>a.id===id):null
+  return personalForm(a,a?{id:a.task,title:a.task_title}:t)
+ }
+ if(op==='relations'){relationForm(t);return}
+ if(op==='hideLink'){
+  const edge=t.links.filter(l=>l.task===t.id)[id]
+  draft={...draft,op:'hide_link',target:edge.target,status:edge.kind}
+  modal('移除这条关系？',`<p>${esc(t.title)} / ${esc(taskBy(edge.target).title)}</p><div class="actions">${btn('commit','确认移除',0,'primary')}${btn('close','取消')}</div>`);return
+ }
+ if(['finish_personal','remove_personal','restore_personal'].includes(op)){
+  const a=data.actions.find(x=>x.id===id)
+  draft={op,task:a.task,ver:a.task_ver,action_id:a.id,action_ver:a.ver}
+  const title={finish_personal:'完成个人行动',remove_personal:'移出我的待办',restore_personal:'恢复个人行动'}[op]
+  modal(title,`<h3>${esc(a.title)}</h3><p class="sub">只更新你的个人行动。原有团队记录和分工保留。</p><div class="actions">${btn('commit','确认'+title,0,'primary')}${btn('close','取消')}</div>`);return
+ }
+ if(op==='menu'){document.body.classList.toggle('menu');return}
+ if(op==='close'){$('#dialog').close();return}
+ if(op==='key'){
+  modal('连接项目 MemoraX','<p>粘贴本项目独立的 API Key。接力用当前 Windows 用户的凭据保护功能保存在本机。保存后允许主动查询。点击同步后会向 MemoraX 发送提炼的事件。</p><label>项目 API Key<input id="key" type="password" autocomplete="off" maxlength="2048"></label><div class="actions">'+btn('saveKey','保存并启用',0,'primary')+btn('close','取消')+'</div>')
+  return
+ }
+ if(op==='saveKey'){
+ if(panel)return
+  const input=$('#key')
+  const res=await fetch('./api/project-key',{method:'POST',headers:{'Content-Type':'text/plain','X-Memflow':data.token},body:input.value.trim()})
+  input.value=''
+  if(!res.ok)throw Error('保存失败，请核对项目密钥格式')
+  $('#dialog').close();toast('已保存。点击同步后再发送。');await load(true);return
+ }
+ if(op==='ask'){
+ const task=data.tasks.find(t=>t.id===id)
+ const text='请用接力插件查看 微信项目工作 #'+task.id+'「'+task.title+'」的当前版本。告诉我下一步、需要确认的变化和对应群消息依据。'
+ modal('在 DSH 里追问',`<p>把下面的问题带入已安装接力插件的 DSH 对话。</p><textarea id="question" readonly>${esc(text)}</textarea>${btn('copy','复制问题',0,'primary')}`);return
+ }
+ if(op==='copy'){await navigator.clipboard.writeText($('#question').value);$('#dialog').close();toast('已复制，可以粘贴到 DSH');return}
+ if(op==='file'||op==='evidence'){
+ const ids=op==='file'?[id]:e.refs
+ const ms=await api('evidence?ids='+ids.join(','))
+ const f=op==='file'?extra.find(x=>x.id===id):null
+ modal(op==='file'?'材料详情':'群聊依据 · '+ms.length+' 条',ms.map(m=>`<article class="item">
+ <div class="row"><h3>${esc(m.name)}</h3>${tag(label[m.kind]||m.kind)}${m.state?tag(m.state):''}<small>#${m.id} · ${esc(m.time)}</small></div>
+ <p>${esc(m.body)}</p>${m.reply?btn('file','回看引用 #'+m.reply,m.reply):''}
+ ${m.kind==='image'&&['已归档','已识别','图片待核'].includes(m.state)?`<img class="original" ${panel?`data-image="${m.id}"`:`src="./api/image/${m.id}"`} alt="群聊原图 #${m.id}">`:''}
+ ${m.material?`<details open><summary>提取内容</summary><pre>${esc(m.material)}</pre></details>`:''}
+ ${m.state==='待补'?'<p>文件缺失或校验未通过，请重新导入含附件的文件。</p>':''}</article>`).join('')+
+ (f?.reason?`<p>${esc(f.reason)}</p>`:'')+(f&&['待授权转写','暂缓','转写受限','提取受限'].includes(f.state)?btn('sync','选择材料与分析范围',0,'outline'):''));
+ if(panel)for(const img of document.querySelectorAll('[data-image]')){
+   try{img.src=await api('image?ids='+img.dataset.image)}catch(error){img.replaceWith(error.message)}
+ }
+ return
+ }
+ if(['accept','reject','correct','move'].includes(op)){
+ draft={op,task:t.id,ver:t.ver,eid:id}
+ const title={accept:'核对这项变化',reject:'排除这项判断',correct:'更正事件',move:'调整事件归属'}[op]
+ let body=`<h3>${esc(t.title)} · v${t.ver}</h3><p class="sub">团队下一步 · ${esc(t.action)}</p>`
+ body+=`<pre>${esc(e.fact)}</pre>`
+ if(op==='accept'){
+ const personal=e.kind==='个人承诺'&&e.proposal.owner==='我'&&e.actors.includes('我')
+ body+=`<p>涉及 · ${esc(e.actors.join('、')||'待核')}　时间 · ${esc(e.proposal.due||'待核')}</p><p>${personal?'确认后更新我的行动和跟进备注。':'仅记录你已核对。团队分工、正式期限、验收和他人的承接继续待确认。'}</p>`
+ }
+ if(op==='correct')body+='<label>应如何理解这条记录？<textarea id="value" maxlength="400" placeholder="例如，我只是确认收到资料。"></textarea></label>'
+ if(op==='reject')body+='<p>原消息会保留。这条判断退出当前依据，相关任务书将在下一轮更新。</p>'
+ if(op==='move')body+=`<label>调整到<select id="target">${data.tasks.filter(x=>x.id!==t.id).map(x=>`<option value="${x.id}">${esc(x.title)}</option>`).join('')}</select></label>`
+ modal(title,body+`<div class="actions">${btn('commit','确认'+(op==='accept'?'核对':'保存'),0,'primary')}${btn('close','取消')}</div>`);return
+ }
+ let payload={op,eid:id}
+ if(op==='commit'&&draft.op==='review_personal'){
+  const decision=$('input[name=review]:checked')?.value
+  if(!decision)throw Error('请选择是否由你跟进')
+  payload={...draft,decision}
+ }else if(op==='commit'){
+  payload={...draft,text:$('#value')?.value||'',due:$('#due')?.value||'',scope:$('#scope')?.value||'',
+   status:$('#status')?.value||draft.status||'',target:Number($('#target')?.value||draft.target||0)}
+ }
+ if(op==='sync'&&data.status.paused)payload.op='resume'
+ if(panel&&op!=='commit')throw Error('请直接在面板中确认要更新的事项。')
+ const pendingForm=$('#dialog').firstElementChild
+ const r=await api('action',payload)
+ if($('#dialog').open&&pendingForm===$('#dialog').firstElementChild)$('#dialog').close()
+ toast(payload.decision==='follow'?'已移入“需要我做”':payload.decision==='unrelated'?'已移出我的待办':payload.op==='finish_personal'?'已移入“已结束”':r.busy?'后台正在运行':payload.op==='sync'?'整理已启动':'已保存')
+ if(!$('#dialog').open)await load(true)
+ setTimeout(()=>{if(!$('#dialog').open)load()},1600)
+}
+document.addEventListener('click',async ev=>{
+ const b=ev.target.closest('button')
+ if(!b){if(!ev.target.closest('aside'))document.body.classList.remove('menu');return}
+ if(b.dataset.nav){
+   if(b.dataset.nav.startsWith('task/'))rememberList()
+   document.body.classList.remove('menu')
+   if(b.dataset.nav==='sync'&&!detailed){setMode(true,'sync');return}
+   if(routePath()===b.dataset.nav){$('#main').scrollTop=0;return}
+   sectionFilter='all'
+   go(b.dataset.nav);return
+ }
+ if(panel&&!ev.isTrusted)return
+ if(b.dataset.act){b.disabled=true;try{await action(b.dataset.act,Number(b.dataset.id),b)}catch(e){if($('#dialog').open){$('#err').textContent=e.message;$('#err').scrollIntoView({block:'nearest'})}else toast(e.message)}finally{b.disabled=false}}
+})
+$('#search').addEventListener('input',e=>{filter=e.target.value.trim();tree()})
+$('#glass').innerHTML=icon('search')
+async function reroute(){
+ if($('#dialog').open)$('#dialog').close()
+ const from=view
+ if(from==='overview'&&typeof overviewPane!=='undefined')overviewPane.remember()
+ locationState()
+ const restore=from==='task'&&view===returnTo&&listPosition
+ if(restore){
+  sectionFilter=restore.sectionFilter
+  filter=restore.filter
+  $('#search').value=filter
+ }
+ const loaded=await load(true)
+ if(!loaded)return
+ if(view!=='overview')$('#main').scrollTop=restore?.top||0
+ if(restore?.actionId)document.querySelector(`.todo-open[data-action-id="${restore.actionId}"]`)?.focus({preventScroll:true})
+ if(selected)document.getElementById('ev'+selected)?.scrollIntoView({block:'center'})
+}
+if(!panel)window.addEventListener('hashchange',reroute)
+if(!panel&&!location.hash&&detailed)history.replaceState(null,"","#overview")
+if(panel){
+ window.addEventListener('memflow-route',e=>{if(!$('#dialog').open&&route!==e.detail)setMode(true,e.detail)})
+ panel.ready.then(path=>{if(path){detailed=true;route=path}}).catch(()=>{}).then(reroute)
+}else reroute()
+setInterval(()=>{if((!document.hidden||data?.local?.busy)&&!$('#dialog').open&&lastKey)load()},panel?15000:5000)
+</script></body></html>
